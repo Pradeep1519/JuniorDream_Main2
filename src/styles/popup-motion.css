@@ -1,0 +1,40 @@
+.popup-backdrop-enter {
+  animation: popup-backdrop-in 420ms ease-out both;
+}
+
+.popup-panel-enter {
+  animation: popup-panel-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mentor-meet-panel-enter {
+  animation: mentor-meet-panel-in 240ms ease-out both;
+}
+
+@keyframes popup-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mentor-meet-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-backdrop-enter,
+  .popup-panel-enter,
+  .mentor-meet-panel-enter {
+    animation-duration: 1ms;
+  }
+}
