@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { LayoutDashboard, LockKeyhole, LogOut, MoreVertical } from "lucide-react";
+import { ArrowLeftRight, LayoutDashboard, LockKeyhole, LogOut, MoreVertical } from "lucide-react";
 import { navLinks } from "@/data/navLinks";
 import { scrollToTop } from "./ScrollToTop";
 import { useSiteTransition } from "./SiteTransitionProvider";
@@ -16,6 +16,7 @@ const professionalNavLinks = [
   { label: "Career", path: "/professional/career" },
   { label: "About", path: "/professional/about" },
   { label: "Mentors", path: "/professional/mentors" },
+  { label: "Free Aptitude Test", path: "/aptitude-test" },
   { label: "FAQ", path: "/professional/faq" },
   { label: "Contact", path: "/professional/contact" },
 ];
@@ -37,6 +38,7 @@ export function Header() {
   const [scrollProgress, setScrollProgress] = useState(isHome ? 0 : 1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1280);
+  const [isPhone, setIsPhone] = useState(window.innerWidth < 640);
   const rafRef = useRef<number | null>(null);
 
   const handleModeSwitch = () => {
@@ -55,6 +57,7 @@ export function Header() {
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 1280);
+      setIsPhone(window.innerWidth < 640);
       if (window.innerWidth >= 1280) {
         setMenuOpen(false);
       }
@@ -253,8 +256,12 @@ export function Header() {
           )}
 
           {isMobile && (
-            authLoading || profileLoading ? <div className="w-12 flex-shrink-0" aria-hidden="true" /> : (isProfessional ? hasProfessionalAccess : profile) ? <UserAccountMenu profile={profile!} enrollment={enrollment} signOutUser={signOutUser} navigateHome={() => navigate(isProfessional ? "/professional" : "/")} isProfessional={isProfessional} compact /> : (
-              <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
+              {authLoading || profileLoading ? (
+                <div className="w-12 flex-shrink-0" aria-hidden="true" />
+              ) : (isProfessional ? hasProfessionalAccess : profile) ? (
+                <UserAccountMenu profile={profile!} enrollment={enrollment} signOutUser={signOutUser} navigateHome={() => navigate(isProfessional ? "/professional" : "/")} isProfessional={isProfessional} compact />
+              ) : (
                 <Link
                   to={isProfessional ? PROFESSIONAL_LOGIN_ROUTE : "/login"}
                   className="no-underline flex-shrink-0"
@@ -272,6 +279,26 @@ export function Header() {
                 >
                   Login
                 </Link>
+              )}
+              {isPhone ? (
+                <button
+                  type="button"
+                  onClick={handleModeSwitch}
+                  disabled={isTransitioning}
+                  className="group inline-flex h-11 flex-shrink-0 items-center gap-2 rounded-full border border-[#c9ab70]/40 bg-gradient-to-b from-white/[0.09] to-white/[0.025] px-2.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_3px_12px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[#dfc58f]/75 hover:from-white/[0.14] hover:to-white/[0.06] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                  aria-label={isProfessional ? "Switch to academic website" : "Switch to professional website"}
+                >
+                  <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full border border-[#dfc58f]/20 bg-[#dfc58f]/10">
+                    <ArrowLeftRight size={13} strokeWidth={1.7} className="text-[#e2c78f] transition-transform duration-200 group-hover:rotate-180" aria-hidden="true" />
+                  </span>
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="whitespace-nowrap text-[0.48rem] font-medium uppercase tracking-[0.14em] text-white/55">Switch to</span>
+                    <span className="whitespace-nowrap text-[0.7rem] font-semibold tracking-[0.01em]">
+                      {isProfessional ? "Academic" : "Professional"}
+                    </span>
+                  </span>
+                </button>
+              ) : !(isProfessional ? hasProfessionalAccess : profile) && !authLoading && !profileLoading ? (
                 <Link
                   to={isProfessional ? PROFESSIONAL_APPLICATION_ROUTE : "/apply"}
                   className="no-underline flex-shrink-0"
@@ -289,8 +316,8 @@ export function Header() {
                 >
                   Apply
                 </Link>
-              </div>
-            )
+              ) : null}
+            </div>
           )}
 
           {isMobile && (

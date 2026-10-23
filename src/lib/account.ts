@@ -1,5 +1,5 @@
-import { doc, runTransaction, serverTimestamp, setDoc } from "firebase/firestore";
-import { createUserWithEmailAndPassword, deleteUser, updateProfile } from "firebase/auth";
+import { doc, getDoc, runTransaction, serverTimestamp, setDoc } from "firebase/firestore";
+import { createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import type { User } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
@@ -73,6 +73,52 @@ export async function createProfessionalAccount(email: string, password: string,
     throw error;
   }
   return credential.user;
+}
+
+export async function signInWithGoogleProfessional() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  const credential = await signInWithPopup(auth, provider);
+  try {
+    const userDoc = doc(db, FirestoreCollections.USERS, credential.user.uid);
+    const snapshot = await getDoc(userDoc);
+    if (snapshot.exists()) {
+      if (snapshot.data().platform !== "professional") {
+        const error = new Error("This Google account is already associated with an academic account.");
+        Object.assign(error, { code: "professional-account-required" });
+        throw error;
+      }
+      return credential.user;
+    }
+
+    const displayName = credential.user.displayName?.trim() || "Professional Member";
+    const email = credential.user.email;
+    if (!email) throw new Error("The selected Google account does not have an email address.");
+
+    await setDoc(userDoc, {
+      uid: credential.user.uid,
+      name: displayName,
+      email,
+      mobile: "",
+      userType: "student",
+      studentName: displayName,
+      classApplying: "Professional",
+      previousSchool: null,
+      stream: "professional",
+      batchLevel: null,
+      tier: null,
+      applicationId: "",
+      applicationPath: "",
+      applicationStatus: "account-only",
+      platform: "professional",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    return credential.user;
+  } catch (error) {
+    await signOut(auth);
+    throw error;
+  }
 }
 
 export function makeApplicationId(prefix: string) {

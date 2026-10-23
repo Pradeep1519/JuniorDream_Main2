@@ -53,6 +53,8 @@ const ProfessionalLogin = lazy(() => import("@/app/routes/professional/Professio
 const ProfessionalSignup = lazy(() => import("@/app/routes/professional/ProfessionalSignup").then((module) => ({ default: module.ProfessionalSignup })));
 const ProfessionalApply = lazy(() => import("@/app/routes/professional/ProfessionalApply").then((module) => ({ default: module.ProfessionalApply })));
 const ProfessionalDashboard = lazy(() => import("@/app/routes/professional/ProfessionalDashboard").then((module) => ({ default: module.ProfessionalDashboard })));
+const AptitudeTest = lazy(() => import("@/app/routes/AptitudeTest").then((module) => ({ default: module.AptitudeTest })));
+const TestWorkspace = lazy(() => import("@/app/routes/TestWorkspace").then((module) => ({ default: module.TestWorkspace })));
 
 function App() {
   return (
@@ -104,6 +106,8 @@ function App() {
               <Route path="apply/success" element={<ProfessionalApplicationSuccess />} />
               <Route path="dashboard" element={<ProfessionalDashboard />} />
             </Route>
+            <Route path="/aptitude-test" element={<AptitudeTest />} />
+            <Route path="/test-workspace" element={<TestWorkspace />} />
             </Routes>
           </Suspense>
         </SiteTransitionProvider>

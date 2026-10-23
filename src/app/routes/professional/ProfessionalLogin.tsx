@@ -10,6 +10,7 @@ import {
 } from "firebase/auth";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Network, Sparkles } from "lucide-react";
 import { auth } from "@/lib/firebase";
+import { signInWithGoogleProfessional } from "@/lib/account";
 import { useAuth } from "@/components/auth/AuthProvider";
 import {
   PROFESSIONAL_APPLICATION_ROUTE,
@@ -32,9 +33,33 @@ export function ProfessionalLogin() {
   const [emailTouched, setEmailTouched] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [resetBusy, setResetBusy] = useState(false);
   if (!loading && user && !isForgotPassword && profile?.platform === "professional") return <Navigate to={PROFESSIONAL_DASHBOARD_ROUTE} replace />;
+
+  const handleGoogleSignIn = async () => {
+    setError("");
+    setGoogleSubmitting(true);
+    try {
+      await signInWithGoogleProfessional();
+    } catch (loginError) {
+      const code = typeof loginError === "object" && loginError && "code" in loginError ? String(loginError.code) : "";
+      if (code.includes("popup-closed-by-user")) {
+        setError("Google sign-in was cancelled.");
+      } else if (code === "professional-account-required") {
+        setError("This Google account is linked to an academic account. Please use the academic login instead.");
+      } else if (code.includes("network")) {
+        setError("We couldn't connect right now. Please try again.");
+      } else if (code.includes("unauthorized-domain")) {
+        setError("This website domain is not authorized for Google sign-in. Please contact support.");
+      } else {
+        setError("Google sign-in is not available right now. Please try email login instead.");
+      }
+    } finally {
+      setGoogleSubmitting(false);
+    }
+  };
 
   const validateEmail = () => {
     setEmailTouched(true);
@@ -170,9 +195,11 @@ export function ProfessionalLogin() {
                 <Link to={PROFESSIONAL_FORGOT_PASSWORD_ROUTE} className="font-medium text-[#765708] underline underline-offset-4">Forgot password?</Link>
               </div>
               <ErrorMessage message={error} />
-              <button type="submit" disabled={submitting} className="auth-primary">{submitting ? "Signing in..." : "Sign in to your account"}</button>
+              <button type="submit" disabled={submitting || googleSubmitting} className="auth-primary">{submitting ? "Signing in..." : "Sign in to your account"}</button>
               <div className="flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/30"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
-              <button type="button" disabled className="auth-google" title="Google sign-in will be available soon"><span className="inline-flex items-center gap-3"><GoogleMark /> Continue with Google</span><span className="text-[0.65rem] text-black/35">Coming soon</span></button>
+              <button type="button" disabled={googleSubmitting || submitting} onClick={handleGoogleSignIn} className="auth-google" title="Continue with Google">
+                <span className="inline-flex items-center gap-3"><GoogleMark /> {googleSubmitting ? "Connecting..." : "Continue with Google"}</span>
+              </button>
               <p className="pt-2 text-center text-sm text-black/55">New to Junior Dream? <Link to={PROFESSIONAL_SIGNUP_ROUTE} className="font-medium text-[#765708] underline underline-offset-4">Create an account</Link></p>
               <p className="text-center text-xs text-black/45">Ready to enroll in a course? <Link to={PROFESSIONAL_APPLICATION_ROUTE} className="font-medium text-[#765708] underline underline-offset-4">Apply here</Link></p>
             </form>

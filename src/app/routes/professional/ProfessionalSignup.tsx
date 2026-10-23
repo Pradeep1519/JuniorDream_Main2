@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { Link, Navigate } from "react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Eye, EyeOff, LockKeyhole, Mail, Network, Sparkles } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { createProfessionalAccount } from "@/lib/account";
+import { createProfessionalAccount, signInWithGoogleProfessional } from "@/lib/account";
 import { PROFESSIONAL_DASHBOARD_ROUTE, PROFESSIONAL_LOGIN_ROUTE } from "@/lib/professionalRoutes";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,8 +24,10 @@ export function ProfessionalSignup() {
   const [attempted, setAttempted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [accountCreated, setAccountCreated] = useState(false);
   const [error, setError] = useState("");
+  const [googleError, setGoogleError] = useState("");
 
   if (!loading && user && profile?.platform === "professional") {
     return <Navigate to={PROFESSIONAL_DASHBOARD_ROUTE} replace />;
@@ -44,6 +46,7 @@ export function ProfessionalSignup() {
     event.preventDefault();
     setAttempted(true);
     setError("");
+    setGoogleError("");
     if (nameError || emailError || passwordError || confirmPasswordError || !acceptedTerms) return;
 
     setSubmitting(true);
@@ -65,6 +68,33 @@ export function ProfessionalSignup() {
       }
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleGoogleSignUp() {
+    setAttempted(true);
+    setGoogleError("");
+    if (!acceptedTerms) return;
+
+    setGoogleSubmitting(true);
+    try {
+      await signInWithGoogleProfessional();
+      setAccountCreated(true);
+    } catch (signupError) {
+      const code = typeof signupError === "object" && signupError && "code" in signupError ? String(signupError.code) : "";
+      if (code.includes("popup-closed-by-user")) {
+        setGoogleError("Google sign-up was cancelled.");
+      } else if (code === "professional-account-required") {
+        setGoogleError("This Google account is linked to an academic account. Please use the academic login instead.");
+      } else if (code.includes("network")) {
+        setGoogleError("We couldn't connect right now. Please try again.");
+      } else if (code.includes("unauthorized-domain")) {
+        setGoogleError("This website domain is not authorized for Google sign-in. Please contact support.");
+      } else {
+        setGoogleError("We couldn't create your account with Google right now. Please try again.");
+      }
+    } finally {
+      setGoogleSubmitting(false);
     }
   }
 
@@ -177,12 +207,18 @@ export function ProfessionalSignup() {
                 </div>
 
                 {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-3 text-sm leading-6 text-red-700">{error}</div>}
-                <button type="submit" disabled={submitting} className="auth-primary inline-flex items-center justify-center gap-2">
+                <button type="submit" disabled={submitting || googleSubmitting} className="auth-primary inline-flex items-center justify-center gap-2">
                   {submitting ? "Creating account..." : "Create professional account"}
                   {!submitting && <ArrowRight size={15} aria-hidden="true" />}
                 </button>
               </form>
 
+              <div className="my-5 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/30"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
+              <button type="button" disabled={googleSubmitting || submitting} onClick={handleGoogleSignUp} className="auth-google" title="Create an account with Google">
+                <span className="inline-flex items-center gap-3"><GoogleMark /> {googleSubmitting ? "Connecting..." : "Continue with Google"}</span>
+              </button>
+              {attempted && !acceptedTerms && <p className="mt-2 text-xs text-red-700" role="alert">Please accept the Terms and Privacy Policy to continue.</p>}
+              {googleError && <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-3 text-sm leading-6 text-red-700">{googleError}</div>}
               <p className="mt-6 text-center text-sm text-black/55">Already have an account? <Link to={PROFESSIONAL_LOGIN_ROUTE} className="font-medium text-[#765708] underline underline-offset-4">Log in</Link></p>
             </>
           )}
@@ -193,3 +229,7 @@ export function ProfessionalSignup() {
 }
 
 export default ProfessionalSignup;
+
+function GoogleMark() {
+  return <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.23c0-.71-.06-1.4-.18-2.05H12v3.88h5.24a4.48 4.48 0 0 1-1.94 2.94v2.44h3.14c1.84-1.7 2.91-4.2 2.91-7.21Z" /><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.36l-3.14-2.44c-.87.58-1.98.92-3.31.92-2.54 0-4.7-1.72-5.47-4.03H3.29v2.52A9.74 9.74 0 0 0 12 21.75Z" /><path fill="#FBBC05" d="M6.53 13.84A5.85 5.85 0 0 1 6.22 12c0-.64.11-1.26.31-1.84V7.64H3.29A9.74 9.74 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.36l3.24-2.52Z" /><path fill="#EA4335" d="M12 6.13c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.22 14.63 2.25 12 2.25a9.74 9.74 0 0 0-8.71 5.39l3.24 2.52C7.3 7.85 9.46 6.13 12 6.13Z" /></svg>;
+}

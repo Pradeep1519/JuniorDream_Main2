@@ -16,6 +16,7 @@ import {
 import { getProfessionalCourseBySlug } from "@/data/professionalCourses";
 import { PROFESSIONAL_APPLICATION_ROUTE } from "@/lib/professionalRoutes";
 import { ProfessionalMentorMeetModal } from "@/components/forms/ProfessionalMentorMeetForm";
+import { AssessmentEntryModal } from "@/components/test-series/AssessmentEntryModal";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 
@@ -76,6 +77,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [stickyApplySuppressed, setStickyApplySuppressed] = useState(false);
   const [mentorModalOpen, setMentorModalOpen] = useState(false);
+  const [assessmentModalOpen, setAssessmentModalOpen] = useState(false);
 
   useEffect(() => {
     const applyCard = document.querySelector("[data-course-apply-card]");
@@ -184,6 +186,14 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                 </Link>
                 <button
                   type="button"
+                  onClick={() => setAssessmentModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-black transition hover:border-black/35"
+                >
+                  Apply & Take Assessment
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => setMentorModalOpen(true)}
                   className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-[#F8F8F6] px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-black transition hover:border-black/30"
                 >
@@ -226,6 +236,14 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                   Apply now
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => setAssessmentModalOpen(true)}
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white transition hover:bg-white/10"
+                >
+                  Apply & Take Assessment
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
 
                 <div className="mt-5 border-t border-white/10 pt-4 text-center">
                   <p className="m-0 text-xs text-white/50">Not sure if this course is right for you?</p>
@@ -772,6 +790,13 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         isOpen={mentorModalOpen}
         onClose={() => setMentorModalOpen(false)}
       />
+      {assessmentModalOpen && (
+        <AssessmentEntryModal
+          courseId={course.id}
+          courseTitle={course.title}
+          onClose={() => setAssessmentModalOpen(false)}
+        />
+      )}
 
       <div className="h-20 sm:hidden" aria-hidden="true" />
     </div>

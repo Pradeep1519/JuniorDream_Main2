@@ -1,0 +1,57 @@
+[
+  {
+    "question_id": "ds-basic-001",
+    "course_id": "data-science-analytics",
+    "question_text": "Which Python data structure stores an ordered collection that can be changed after creation?",
+    "code_snippet": null,
+    "options": ["Tuple", "List", "String", "Integer"],
+    "correct_option": 1,
+    "difficulty_level": "basic"
+  },
+  {
+    "question_id": "ds-basic-002",
+    "course_id": "data-science-analytics",
+    "question_text": "Which SQL clause is used to filter rows before they are grouped?",
+    "code_snippet": null,
+    "options": ["HAVING", "ORDER BY", "WHERE", "GROUP BY"],
+    "correct_option": 2,
+    "difficulty_level": "basic"
+  },
+  {
+    "question_id": "ds-intermediate-001",
+    "course_id": "data-science-analytics",
+    "question_text": "What does the following Pandas expression return?",
+    "code_snippet": "df.groupby(\"region\")[\"revenue\"].mean()",
+    "options": [
+      "The total revenue for each region",
+      "The average revenue for each region",
+      "The number of rows in each region",
+      "The median revenue across all regions"
+    ],
+    "correct_option": 1,
+    "difficulty_level": "intermediate"
+  },
+  {
+    "question_id": "ds-intermediate-002",
+    "course_id": "data-science-analytics",
+    "question_text": "A model correctly predicts 90 of 100 positive cases. What is its recall?",
+    "code_snippet": null,
+    "options": ["0.70", "0.80", "0.90", "1.00"],
+    "correct_option": 2,
+    "difficulty_level": "intermediate"
+  },
+  {
+    "question_id": "ds-hard-001",
+    "course_id": "data-science-analytics",
+    "question_text": "A dataset has a positive class prevalence of 1%. Why can accuracy be misleading for a classifier that predicts only the negative class?",
+    "code_snippet": null,
+    "options": [
+      "Accuracy cannot be computed for imbalanced datasets.",
+      "It could report 99% accuracy while detecting no positive cases.",
+      "It always overestimates recall.",
+      "It is identical to precision when prevalence is low."
+    ],
+    "correct_option": 1,
+    "difficulty_level": "hard"
+  }
+]

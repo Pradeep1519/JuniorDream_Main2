@@ -133,6 +133,34 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    match /aptitude_test_leads/{leadId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'fullName', 'whatsappNumber', 'collegeName', 'yearOfStudy',
+          'sourcePage', 'status', 'consentGiven', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'fullName', 'whatsappNumber', 'collegeName', 'yearOfStudy',
+          'sourcePage', 'status', 'consentGiven', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.whatsappNumber is string
+        && request.resource.data.whatsappNumber.matches('^\\+91[6-9][0-9]{9}$')
+        && request.resource.data.collegeName is string
+        && request.resource.data.collegeName.size() >= 2
+        && request.resource.data.collegeName.size() <= 150
+        && request.resource.data.yearOfStudy in [
+          '1st year', '2nd year', '3rd year', '4th year', 'Final year', 'Postgraduate', 'Other'
+        ]
+        && request.resource.data.sourcePage == 'aptitude-test'
+        && request.resource.data.status == 'new'
+        && request.resource.data.consentGiven == true
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow read, update, delete: if false;
+    }
+
     function validInterest(expectedStream) {
       return request.resource.data.keys().hasAll([
           'interestId', 'userType', 'applicantName', 'studentName', 'classApplying',
@@ -241,6 +269,18 @@ service cloud.firestore {
         && request.resource.data.paymentStatus in ['initiated', 'failed', 'cancelled']
         && request.resource.data.updatedAt == request.time;
       allow read, delete: if false;
+    }
+
+    match /questions/{questionId} {
+      allow read, write: if false;
+    }
+
+    match /test_attempts/{attemptId} {
+      allow read, write: if false;
+    }
+
+    match /test_users/{uid} {
+      allow read, write: if false;
     }
   }
 }
