@@ -253,7 +253,7 @@ service cloud.firestore {
         && request.resource.data.fullName is string && request.resource.data.fullName.size() >= 2
         && request.resource.data.email is string
         && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
-        && request.resource.data.mobile is string && request.resource.data.mobile.size() >= 6
+        && request.resource.data.mobile.matches('^[6-9][0-9]{9}$')
         && request.resource.data.courseId is string && request.resource.data.courseId.size() > 0
         && request.resource.data.courseName is string && request.resource.data.courseName.size() > 0
         && request.resource.data.applicationStatus == 'new'
@@ -262,13 +262,8 @@ service cloud.firestore {
         && request.resource.data.paymentTransactionId == null
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
-      // Payment-intent updates only: a client may record that a payment attempt was initiated or
-      // failed, never that it succeeded — real success must come from a verified backend/webhook.
-      allow update: if request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['paymentStatus', 'paymentOrderId', 'paymentTransactionId', 'updatedAt'])
-        && request.resource.data.paymentStatus in ['initiated', 'failed', 'cancelled']
-        && request.resource.data.updatedAt == request.time;
-      allow read, delete: if false;
+      // Payment status is written only by a trusted backend (the Admin SDK bypasses these rules).
+      allow read, update, delete: if false;
     }
 
     match /questions/{questionId} {

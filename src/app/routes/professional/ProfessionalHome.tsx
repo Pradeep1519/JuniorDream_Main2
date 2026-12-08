@@ -292,7 +292,7 @@ export function ProfessionalHome() {
                 <Link to="/professional/programs" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-black">
                   Explore programs <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-                <Link to="/professional/mentorship" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white">
+                <Link to="/professional/mentors" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white">
                   Talk to a mentor
                 </Link>
               </div>

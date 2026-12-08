@@ -1,5 +1,6 @@
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { withSubmitTimeout } from "@/lib/validation";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
 
 export interface AptitudeLeadInput {
@@ -10,13 +11,13 @@ export interface AptitudeLeadInput {
 }
 
 export async function saveAptitudeLead(input: AptitudeLeadInput) {
-  const lead = await addDoc(collection(db, FirestoreCollections.APTITUDE_TEST_LEADS), {
+  const lead = await withSubmitTimeout(addDoc(collection(db, FirestoreCollections.APTITUDE_TEST_LEADS), {
     ...input,
     sourcePage: "aptitude-test",
     status: "new",
     consentGiven: true,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  }));
   return lead.id;
 }

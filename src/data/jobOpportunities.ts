@@ -13,16 +13,15 @@ export interface JobOpportunity {
 // Junior Dream hosts these hiring webinars / interview drives itself — no external or invented
 // company names. Open to everyone, not just enrolled course students.
 const featuredTrackTitles = [
-  "Full Stack Web Dev",
+  "Full Stack Web Development",
   "Data Science & Analytics",
   "AI & Machine Learning",
   "Cloud Engineering",
-  "Cybersecurity",
+  "QA & Automation Testing",
   "Software Engineering",
 ];
 
-export const jobOpportunities: JobOpportunity[] = featuredTrackTitles.map((title, index) => {
-  const course = professionalCourses.find((item) => item.title === title) ?? professionalCourses[index];
+export const jobOpportunities: JobOpportunity[] = featuredTrackTitles.flatMap((title) => professionalCourses.filter((item) => item.title === title)).map((course, index) => {
   return {
     id: `${course.slug}-drive`,
     title: `${course.title} — Hiring Webinar`,

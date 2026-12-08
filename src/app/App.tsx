@@ -54,6 +54,7 @@ const ProfessionalSignup = lazy(() => import("@/app/routes/professional/Professi
 const ProfessionalApply = lazy(() => import("@/app/routes/professional/ProfessionalApply").then((module) => ({ default: module.ProfessionalApply })));
 const ProfessionalDashboard = lazy(() => import("@/app/routes/professional/ProfessionalDashboard").then((module) => ({ default: module.ProfessionalDashboard })));
 const AptitudeTest = lazy(() => import("@/app/routes/AptitudeTest").then((module) => ({ default: module.AptitudeTest })));
+const NotFound = lazy(() => import("@/app/routes/NotFound").then((module) => ({ default: module.NotFound })));
 const TestWorkspace = lazy(() => import("@/app/routes/TestWorkspace").then((module) => ({ default: module.TestWorkspace })));
 
 function App() {
@@ -88,6 +89,7 @@ function App() {
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
               <Route path="accessibility" element={<Accessibility />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
 
             <Route path="/professional" element={<ProfessionalLayout />}>
@@ -105,6 +107,7 @@ function App() {
               <Route path="apply" element={<ProfessionalApply />} />
               <Route path="apply/success" element={<ProfessionalApplicationSuccess />} />
               <Route path="dashboard" element={<ProfessionalDashboard />} />
+              <Route path="*" element={<NotFound homePath="/professional" />} />
             </Route>
             <Route path="/aptitude-test" element={<AptitudeTest />} />
             <Route path="/test-workspace" element={<TestWorkspace />} />

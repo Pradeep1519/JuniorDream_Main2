@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { getEmailFormatError } from "@/lib/validation";
 import { getTimeGreeting } from "@/lib/greeting";
 
 export function Login() {
@@ -52,6 +53,11 @@ export function Login() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const loginEmailError = getEmailFormatError(email);
+    if (loginEmailError || !password) {
+      setError(loginEmailError || "Please enter your password.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
@@ -74,8 +80,9 @@ export function Login() {
   const handleResetPassword = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedEmail = email.trim();
-    if (!trimmedEmail) {
-      setResetError("Please enter your email address.");
+    const emailError = getEmailFormatError(trimmedEmail);
+    if (emailError) {
+      setResetError(emailError);
       return;
     }
 

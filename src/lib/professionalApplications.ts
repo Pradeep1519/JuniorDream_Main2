@@ -1,6 +1,7 @@
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { makeApplicationId } from "@/lib/account";
+import { withSubmitTimeout } from "@/lib/validation";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
 
 export type ApplicationStatus = "new" | "under_review" | "accepted" | "rejected";
@@ -34,7 +35,7 @@ export async function createProfessionalApplication(userId: string | null, input
   const applicationId = makeApplicationId("JD-PRO");
   const applicationRef = doc(db, COLLECTION, applicationId);
 
-  await setDoc(applicationRef, {
+  await withSubmitTimeout(setDoc(applicationRef, {
     applicationId,
     userId: userId ?? null,
     ...input,
@@ -48,7 +49,7 @@ export async function createProfessionalApplication(userId: string | null, input
     paymentAmount: input.courseFee ?? null,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  }));
 
   return applicationId;
 }

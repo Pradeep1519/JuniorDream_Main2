@@ -170,16 +170,6 @@ export const startTest = onCall(async (request) => {
       account_created_at: profileSnap.get("account_created_at") ?? FieldValue.serverTimestamp(),
       updated_at: FieldValue.serverTimestamp(),
     }, { merge: true });
-    transaction.set(db.collection("users").doc(uid), {
-      testProfile: {
-        name: profile.fullName,
-        email,
-        whatsappNumber: profile.whatsappNumber,
-        college: profile.college,
-        year: profile.year,
-        updatedAt: FieldValue.serverTimestamp(),
-      },
-    }, { merge: true });
   });
 
   const session = await db.runTransaction(async (transaction) => {

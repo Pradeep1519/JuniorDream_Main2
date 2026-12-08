@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, useRef, useState } from "react";
+import { Children, cloneElement, isValidElement, useRef, useState } from "react";
 import type { FormEvent, ReactElement } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router";
 import { deleteUser } from "firebase/auth";
@@ -9,12 +9,14 @@ import { db } from "@/lib/firebase";
 import { createApplicantAccount, makeApplicationId, saveApplicantRecords } from "@/lib/account";
 import type { ApplicantType } from "@/lib/account";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { focusFirstInvalid, getEmailError, getNameError, getStudentDobError, getTextError, verifyEmailDomain, withSubmitTimeout } from "@/lib/validation";
 
 const inputClass = "w-full rounded-md border border-border bg-input-background px-4 py-3 text-sm outline-none transition focus:border-black/50 focus:ring-2 focus:ring-black/10";
 const labelClass = "mb-2 block text-sm font-medium";
 
 type FormStatus = "idle" | "submitting" | "error";
-type FieldName = "applicantName" | "studentName" | "fatherName" | "motherName" | "email" | "password" | "mobile" | "alternateMobile" | "dob" | "gender" | "classApplying" | "address";
+type FieldName = "applicantName" | "studentName" | "fatherName" | "motherName" | "email" | "password" | "mobile" | "alternateMobile" | "dob" | "gender" | "classApplying" | "address" | "previousSchool" | "location";
 
 const initialForm = {
   userType: "" as ApplicantType | "",
@@ -39,17 +41,19 @@ const initialForm = {
 
 function validateField(name: FieldName, value: string) {
   const cleaned = value.trim();
-  if (name === "applicantName" && cleaned.length < 2) return "Please enter your name.";
-  if (name === "studentName" && cleaned.length < 2) return "Please enter the student’s name.";
-  if ((name === "fatherName" || name === "motherName") && cleaned.length < 2) return "Please enter a name.";
-  if (name === "email" && !/^\S+@\S+\.\S+$/.test(cleaned)) return "Please enter a valid email address.";
+  if (name === "applicantName") return getNameError(value, "your name");
+  if (name === "studentName") return getNameError(value, "the student’s name");
+  if (name === "fatherName" || name === "motherName") return getNameError(value, "a name");
+  if (name === "previousSchool" && cleaned) return getTextError(value, "Please enter a valid school name.");
+  if (name === "location") return getTextError(value, "Please enter your location.", { max: 200 });
+  if (name === "email") return getEmailError(value);
   if (name === "password" && value.length < 8) return "Use at least 8 characters for the account password.";
-  if (name === "mobile" && !/^[6-9]\d{9}$/.test(value)) return "Please enter a valid 10-digit Indian mobile number.";
-  if (name === "alternateMobile" && value && !/^[6-9]\d{9}$/.test(value)) return "Please enter a valid 10-digit Indian mobile number.";
+  if (name === "mobile") return getIndianMobileError(value);
+  if (name === "alternateMobile" && value) return getIndianMobileError(value);
   if (name === "classApplying" && !cleaned) return "Please select a class.";
-  if (name === "dob" && !cleaned) return "Please enter the student's date of birth.";
+  if (name === "dob") return getStudentDobError(cleaned);
   if (name === "gender" && !cleaned) return "Please select an option.";
-  if (name === "address" && cleaned.length < 5) return "Please enter your residential address.";
+  if (name === "address") return getTextError(value, "Please enter your full residential address.", { min: 10, max: 500 });
   return "";
 }
 
@@ -95,42 +99,53 @@ export function ApplicationForm() {
     }
   };
 
-  const fieldError = (name: FieldName) => touched[name] || attempted ? validateField(name, formData[name]) : "";
+  const fieldError = (name: FieldName) => {
+    if (!touched[name] && !attempted) return "";
+    if (name === "email" && isInterestRegistration && !formData.email.trim()) return "";
+    return validateField(name, formData[name]);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formElement = event.currentTarget;
     if (submissionLock.current) return;
     setAttempted(true);
     setErrorMessage("");
 
     if (!formData.userType) {
       setErrorMessage("Please select whether you are a Student or Parent.");
-      document.getElementById("applicant-type")?.focus();
+      document.getElementById("applicant-type")?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
 
     const requiredFields: FieldName[] = isInterestRegistration
-      ? ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : []), "mobile", "classApplying"]
-      : ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : ["fatherName" as const, "motherName" as const]), "email", "password", "mobile", "classApplying", "dob", "gender", "address"];
-    if (requiredFields.some((field) => validateField(field, formData[field]))) return;
-    if (!isInterestRegistration && !formData.agreedTerms) {
-      setErrorMessage("Please accept the terms to continue.");
+      ? ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : []), ...(formData.email.trim() ? ["email" as const] : []), "mobile", "alternateMobile", "classApplying", "location"]
+      : ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : ["fatherName" as const, "motherName" as const]), "email", "password", "mobile", "alternateMobile", "classApplying", "dob", "gender", "previousSchool", "address"];
+    if (requiredFields.some((field) => validateField(field, formData[field]))) {
+      setErrorMessage("Please correct the highlighted fields.");
+      focusFirstInvalid(formElement);
       return;
     }
-    if (isInterestRegistration && (!formData.location.trim() || !formData.agreedTerms)) {
-      setErrorMessage("Please enter your location and accept the terms to continue.");
+    if (!formData.agreedTerms) {
+      setErrorMessage("Please accept the terms to continue.");
       return;
     }
 
     submissionLock.current = true;
     setStatus("submitting");
     try {
+      if (formData.email.trim() && !await verifyEmailDomain(formData.email)) {
+        setErrorMessage("Please correct the highlighted fields.");
+        focusFirstInvalid(formElement);
+        return;
+      }
       if (isInterestRegistration) {
         const interestId = makeApplicationId(prefix);
         const applicantName = formData.applicantName.trim();
         const studentName = formData.userType === "student" ? applicantName : formData.studentName.trim();
-        await setDoc(doc(db, collectionName, interestId), {
-          applicationId: interestId,
+        // These keys must match validInterest() in firestore.rules exactly, or the write is refused.
+        await withSubmitTimeout(setDoc(doc(db, collectionName, interestId), {
+          interestId,
           userType: formData.userType,
           applicantName,
           studentName,
@@ -140,11 +155,10 @@ export function ApplicationForm() {
           location: formData.location.trim(),
           stream,
           status: "interest_registered",
-          applicationStatus: "new",
           agreedTerms: formData.agreedTerms,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
-        });
+        }));
         navigate("/application-success", {
           state: {
             interest: true,
@@ -274,7 +288,7 @@ export function ApplicationForm() {
         {formData.userType === "parent" && <Field label="Child / Student Name *" error={fieldError("studentName")}>
           <input name="studentName" value={formData.studentName} onChange={(event) => updateField("studentName", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, studentName: true }))} placeholder="Student's full name" className={inputClass} maxLength={100} />
         </Field>}
-        <Field label={`Email Address${isInterestRegistration ? "" : " *"}`} error={isInterestRegistration ? undefined : fieldError("email")}>
+        <Field label={`Email Address${isInterestRegistration ? "" : " *"}`} error={fieldError("email")}>
           <input type="email" name="email" autoComplete="email" value={formData.email} onChange={(event) => updateField("email", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, email: true }))} placeholder="you@example.com" className={inputClass} maxLength={254} />
         </Field>
         {!isInterestRegistration && (
@@ -298,7 +312,7 @@ export function ApplicationForm() {
         <Field label="Mobile Number *" error={fieldError("mobile")}>
           <div className="flex">
             <span className="flex items-center border border-r-0 border-border bg-[#F6F6F4] px-3 text-sm text-black/50">+91</span>
-            <input type="tel" inputMode="numeric" autoComplete="tel-national" name="mobile" value={formData.mobile} onChange={(event) => updateField("mobile", event.target.value.replace(/\D/g, "").slice(0, 10))} onBlur={() => setTouched((previous) => ({ ...previous, mobile: true }))} placeholder="10-digit number" className={`${inputClass} rounded-l-none`} maxLength={10} />
+            <input type="tel" inputMode="numeric" autoComplete="tel-national" name="mobile" value={formData.mobile} onChange={(event) => updateField("mobile", normalizeIndianMobile(event.target.value))} onBlur={() => setTouched((previous) => ({ ...previous, mobile: true }))} placeholder="10-digit number" className={`${inputClass} rounded-l-none`} maxLength={18} />
           </div>
         </Field>
         <Field label="Class Applying For *" error={fieldError("classApplying")}>
@@ -324,20 +338,20 @@ export function ApplicationForm() {
               <input name="motherName" value={formData.motherName} onChange={(event) => updateField("motherName", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, motherName: true }))} className={inputClass} />
             </Field>
           </>}
-          <Field label="Previous School" error={undefined}>
+          <Field label="Previous School" error={fieldError("previousSchool")}>
             <input name="previousSchool" value={formData.previousSchool} onChange={(event) => updateField("previousSchool", event.target.value)} className={inputClass} />
           </Field>
         </>}
         <Field label="Alternate Number" error={fieldError("alternateMobile")}>
           <div className="flex">
             <span className="flex items-center border border-r-0 border-border bg-[#F6F6F4] px-3 text-sm text-black/50">+91</span>
-            <input type="tel" inputMode="numeric" name="alternateMobile" value={formData.alternateMobile} onChange={(event) => updateField("alternateMobile", event.target.value.replace(/\D/g, "").slice(0, 10))} onBlur={() => setTouched((previous) => ({ ...previous, alternateMobile: true }))} placeholder="Optional" className={`${inputClass} rounded-l-none`} maxLength={10} />
+            <input type="tel" inputMode="numeric" name="alternateMobile" value={formData.alternateMobile} onChange={(event) => updateField("alternateMobile", normalizeIndianMobile(event.target.value))} onBlur={() => setTouched((previous) => ({ ...previous, alternateMobile: true }))} placeholder="Optional" className={`${inputClass} rounded-l-none`} maxLength={18} />
           </div>
         </Field>
       </div>
 
       {isInterestRegistration ? (
-        <Field label="Location *" error={attempted && !formData.location.trim() ? "Please enter your location." : undefined}>
+        <Field label="Location *" error={fieldError("location")}>
           <input name="location" value={formData.location} onChange={(event) => updateField("location", event.target.value)} placeholder="City, State" className={inputClass} />
         </Field>
       ) : <>
@@ -373,13 +387,19 @@ export function ApplicationForm() {
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   const id = `application-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
-  const control = isValidElement(children)
-    ? cloneElement(children as ReactElement<Record<string, unknown>>, {
-      id,
-      "aria-invalid": Boolean(error),
-      "aria-describedby": error ? `${id}-error` : undefined,
-    })
-    : children;
+  const controlProps = {
+    id,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error ? `${id}-error` : undefined,
+  };
+  // The control may be wrapped (e.g. the +91 prefix), so attach the props to the real input, not its wrapper.
+  const attach = (node: React.ReactNode): React.ReactNode => {
+    if (!isValidElement(node)) return node;
+    const element = node as ReactElement<Record<string, unknown> & { children?: React.ReactNode }>;
+    if (element.type === "input" || element.type === "select" || element.type === "textarea") return cloneElement(element, controlProps);
+    return element.props.children ? cloneElement(element, {}, Children.map(element.props.children, attach)) : element;
+  };
+  const control = attach(children);
 
   return (
     <div className="min-w-0">

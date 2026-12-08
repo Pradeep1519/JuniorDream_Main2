@@ -1,5 +1,6 @@
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { withSubmitTimeout } from "@/lib/validation";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
 
 export type ContactUserType = "student" | "parent" | "other";
@@ -16,14 +17,14 @@ export interface ContactSubmissionInput {
 }
 
 export async function saveContactSubmission(input: ContactSubmissionInput) {
-  const submission = await addDoc(collection(db, FirestoreCollections.CONTACT_SUBMISSIONS), {
+  const submission = await withSubmitTimeout(addDoc(collection(db, FirestoreCollections.CONTACT_SUBMISSIONS), {
     ...input,
     sourcePage: "contact",
     status: "new",
     consentGiven: true,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  }));
 
   return submission.id;
 }

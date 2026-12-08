@@ -4,6 +4,8 @@ import { sendSignInLinkToEmail } from "firebase/auth";
 import { ArrowRight, X } from "lucide-react";
 import { auth } from "@/lib/firebase";
 import { startTest, type TestProfile } from "@/lib/testSeries";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { getEmailError, getNameError, getTextError, verifyEmailDomain } from "@/lib/validation";
 import "@/styles/test-series.css";
 
 const PENDING_EMAIL_KEY = "jd-test-series-email";
@@ -54,21 +56,27 @@ export function AssessmentEntryModal({ courseId, courseTitle, onClose }: Assessm
       ...profile,
       fullName: profile.fullName.trim(),
       email: profile.email.trim().toLowerCase(),
-      whatsappNumber: `+91${profile.whatsappNumber.replace(/\D/g, "").slice(-10)}`,
+      whatsappNumber: `+91${normalizeIndianMobile(profile.whatsappNumber)}`,
       college: profile.college.trim(),
     };
-    if (cleaned.fullName.length < 2 || cleaned.college.length < 2 || !/^[6-9]\d{9}$/.test(cleaned.whatsappNumber.slice(3))) {
-      setError("Enter your name, college, and a valid 10-digit Indian WhatsApp number.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned.email) || !cleaned.year) {
-      setError("Enter a valid email address and select your year of study.");
+    const currentUser = auth.currentUser;
+    const emailAlreadyVerified = Boolean(currentUser?.emailVerified) && currentUser?.email?.toLowerCase() === cleaned.email;
+    const fieldError = getNameError(profile.fullName)
+      || (emailAlreadyVerified ? "" : getEmailError(profile.email))
+      || getIndianMobileError(profile.whatsappNumber)
+      || getTextError(profile.college, "Please enter your college name.")
+      || (cleaned.year ? "" : "Please select your year of study.");
+    if (fieldError) {
+      setError(fieldError);
       return;
     }
     setBusy(true);
     try {
-      const currentUser = auth.currentUser;
-      if (currentUser?.emailVerified && currentUser.email?.toLowerCase() === cleaned.email) {
+      if (!emailAlreadyVerified && !await verifyEmailDomain(cleaned.email)) {
+        setError(getEmailError(cleaned.email));
+        return;
+      }
+      if (emailAlreadyVerified) {
         await startVerifiedAssessment(cleaned);
         return;
       }
@@ -123,7 +131,7 @@ export function AssessmentEntryModal({ courseId, courseTitle, onClose }: Assessm
             <DialogPrimitive.Description asChild>
               <p className="jd-assessment-intro">Share your details to create your student profile. We’ll verify your email with a secure sign-in link before opening the test.</p>
             </DialogPrimitive.Description>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <div className="jd-assessment-fields">
                 <label>Full name
                   <input autoComplete="name" required maxLength={100} value={profile.fullName} onChange={(event) => update("fullName", event.target.value)} />
@@ -132,7 +140,7 @@ export function AssessmentEntryModal({ courseId, courseTitle, onClose }: Assessm
                   <input type="email" autoComplete="email" required maxLength={254} disabled={!!auth.currentUser?.emailVerified} value={profile.email} onChange={(event) => update("email", event.target.value)} />
                 </label>
                 <label>WhatsApp number
-                  <div className="jd-phone-input"><span>+91</span><input type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" maxLength={10} placeholder="98765 43210" value={profile.whatsappNumber.replace(/\D/g, "").slice(-10)} onChange={(event) => update("whatsappNumber", event.target.value)} /></div>
+                  <div className="jd-phone-input"><span>+91</span><input type="tel" inputMode="numeric" autoComplete="tel-national" required maxLength={18} placeholder="98765 43210" value={profile.whatsappNumber} onChange={(event) => update("whatsappNumber", normalizeIndianMobile(event.target.value))} /></div>
                 </label>
                 <label>College name
                   <input autoComplete="organization" required maxLength={150} value={profile.college} onChange={(event) => update("college", event.target.value)} />

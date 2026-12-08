@@ -8,6 +8,8 @@ import {
   ContactUserType,
   saveContactSubmission,
 } from "@/lib/contactSubmissions";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { focusFirstInvalid, getEmailError, getMessageError, getNameError, verifyEmailDomain } from "@/lib/validation";
 
 type ContactField = keyof ContactSubmissionInput;
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
@@ -25,18 +27,13 @@ const initialForm: ContactSubmissionInput = {
 const inputClass = "min-h-12 w-full border border-black/15 bg-[#FAFAF8] px-4 py-3 text-sm text-black outline-none transition-colors placeholder:text-black/35 focus:border-black/60 focus:ring-2 focus:ring-black/10";
 const labelClass = "mb-2 block text-xs font-medium text-black/75";
 
-function normalizeIndianMobile(value: string) {
-  const digits = value.replace(/\D/g, "");
-  return digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-}
-
 function getFieldError(field: ContactField, value: string) {
   const trimmed = value.trim();
-  if (field === "name" && (trimmed.length < 2 || trimmed.length > 100)) return "Enter a name between 2 and 100 characters.";
-  if (field === "email" && (trimmed.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed))) return "Enter a valid email address.";
-  if (field === "mobile" && !/^[6-9]\d{9}$/.test(normalizeIndianMobile(value))) return "Enter a valid 10-digit Indian mobile number.";
+  if (field === "name") return getNameError(value, "your name");
+  if (field === "email") return getEmailError(value);
+  if (field === "mobile") return getIndianMobileError(value);
   if (field === "interestedIn" && !trimmed) return "Choose a topic so we can direct your enquiry.";
-  if (field === "message" && (trimmed.length < 10 || trimmed.length > 2000)) return "Your message must be between 10 and 2,000 characters.";
+  if (field === "message") return getMessageError(value);
   return "";
 }
 
@@ -59,16 +56,25 @@ export function ContactForm() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const formElement = event.currentTarget;
     if (submitLock.current) return;
     setAttempted(true);
     setConsentTouched(true);
 
     const invalid = (Object.keys(form) as ContactField[]).some((field) => getFieldError(field, String(form[field])));
-    if (invalid || !consent) return;
+    if (invalid || !consent) {
+      focusFirstInvalid(formElement);
+      return;
+    }
 
     submitLock.current = true;
     setStatus("submitting");
     try {
+      if (!await verifyEmailDomain(form.email)) {
+        setStatus("idle");
+        focusFirstInvalid(formElement);
+        return;
+      }
       await saveContactSubmission({
         ...form,
         name: form.name.trim(),

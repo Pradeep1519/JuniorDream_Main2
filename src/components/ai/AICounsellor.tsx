@@ -17,6 +17,8 @@ import {
   UserType,
 } from "@/data/aiCounsellor";
 import { AILeadContact, saveAILead } from "@/lib/aiLeads";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { getEmailError, getNameError, verifyEmailDomain } from "@/lib/validation";
 
 interface ChatMessage {
   id: number;
@@ -62,12 +64,6 @@ export function AICounsellor() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const messageId = useRef(0);
-  const leadId = useRef(
-    typeof window === "undefined"
-      ? "ai-session"
-      : window.sessionStorage.getItem("junior-dream-ai-lead-id") ?? crypto.randomUUID(),
-  );
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     const updateViewport = () => {
@@ -82,10 +78,6 @@ export function AICounsellor() {
       window.removeEventListener("resize", updateViewport);
       window.visualViewport?.removeEventListener("resize", updateViewport);
     };
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") window.sessionStorage.setItem("junior-dream-ai-lead-id", leadId.current);
   }, []);
 
   useEffect(() => {
@@ -174,7 +166,10 @@ export function AICounsellor() {
       addMessage("assistant", copy.class);
     } else if (!nextProfile.classNumber) {
       addMessage("assistant", copy.class);
-    } else if (!nextProfile.subjectInterest || uncertain) {
+    } else if (!profile.classNumber && !nextProfile.subjectInterest) {
+      // This message answered the class question, so it must not also be read as the subject.
+      addMessage("assistant", copy.interest);
+    } else if (!nextProfile.subjectInterest || nextProfile.subjectInterest === "unknown" || uncertain) {
       if (uncertain) {
         nextProfile.subjectInterest = "unknown";
         nextProfile.careerInterest = "unknown";
@@ -183,7 +178,7 @@ export function AICounsellor() {
         nextProfile.subjectInterest = text.trim();
         addMessage("assistant", copy.goal);
       }
-    } else if (!nextProfile.learningGoal || !nextProfile.careerInterest) {
+    } else if (!nextProfile.learningGoal || nextProfile.learningGoal === "unknown" || !nextProfile.careerInterest) {
       if (uncertain) {
         nextProfile.learningGoal = "unknown";
         nextProfile.careerInterest = "unknown";
@@ -191,7 +186,7 @@ export function AICounsellor() {
       } else {
         nextProfile.learningGoal = text.trim();
         nextProfile.careerInterest = text.trim();
-        nextProfile.engineeringInterest = includesQuestion(lower, ["engineering", "jee", "tech", "coding", "computer"]) ? "yes" : "unknown";
+        nextProfile.engineeringInterest = includesQuestion(lower, ["engineering", "jee", "tech", "coding", "computer", "both", "dono"]) ? "yes" : "no";
         const confidence = getRecommendationConfidence(nextProfile);
         if (confidence === "insufficient_information") {
           addMessage("assistant", copy.goal);
@@ -235,6 +230,7 @@ export function AICounsellor() {
 
   const submitLead = async (event: FormEvent) => {
     event.preventDefault();
+    if (leadStatus === "saving") return;
     setLeadStatus("idle");
     setLeadError("");
     if (!consent) {
@@ -242,14 +238,20 @@ export function AICounsellor() {
       return;
     }
     const normalizedMobile = normalizeIndianMobile(contact.mobile);
-    if (!contact.name.trim() || !/^\S+@\S+\.\S+$/.test(contact.email) || !/^\d{10}$/.test(normalizedMobile) || !/^[6-9]\d{9}$/.test(normalizedMobile)) {
-      setLeadError("Please enter a valid name, email and 10-digit Indian mobile number.");
+    const contactError = getNameError(contact.name, "your name") || getIndianMobileError(contact.mobile) || getEmailError(contact.email);
+    if (contactError) {
+      setLeadError(contactError);
       return;
     }
     setLeadStatus("saving");
     try {
+      if (!await verifyEmailDomain(contact.email)) {
+        setLeadStatus("idle");
+        setLeadError(getEmailError(contact.email));
+        return;
+      }
       const summary = messages.map((message) => `${message.role}: ${message.text}`).join(" | ").slice(-3000);
-      await saveAILead(leadId.current, profile, { ...contact, name: contact.name.trim(), mobile: normalizedMobile }, recommendations, summary, consent);
+      await saveAILead(crypto.randomUUID(), profile, { name: contact.name.trim(), email: contact.email.trim().toLowerCase(), mobile: normalizedMobile }, recommendations, summary, consent);
       setLeadStatus("saved");
       addMessage("assistant", "Thank you. Your details have been saved for Junior Dream counselling follow-up. You can continue exploring the recommended course or start the application when ready.");
     } catch (error) {
@@ -316,7 +318,7 @@ export function AICounsellor() {
               <button type="button" onClick={openLeadForm} className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black transition hover:bg-black hover:text-white">Request counselling follow-up <ChevronRight size={14} /></button>
             )}
             {showLeadForm && leadStatus !== "saved" && (
-              <form onSubmit={submitLead} className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
+              <form onSubmit={submitLead} noValidate className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
                 <div className="mb-3 text-sm font-medium text-black">Save counselling details</div>
                 <div className="space-y-2">
                   <input value={contact.name} onChange={(event) => setContact({ ...contact, name: event.target.value })} placeholder="Your name" className="w-full rounded-xl border border-black/10 bg-[#F9F9F9] px-3 py-2 text-sm outline-none focus:border-black" />
@@ -366,11 +368,6 @@ function RecommendationCard({ recommendation }: { recommendation: CourseRecommen
       </div>
     </article>
   );
-}
-
-function normalizeIndianMobile(value: string) {
-  const digits = value.replace(/\D/g, "");
-  return digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
 }
 
 function includesQuestion(value: string, words: string[]) {

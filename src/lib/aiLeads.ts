@@ -1,6 +1,7 @@
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
 import { CounsellorProfile, CourseRecommendation } from "@/data/aiCounsellor";
+import { withSubmitTimeout } from "@/lib/validation";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
 
 export interface AILeadContact {
@@ -19,7 +20,7 @@ export async function saveAILead(
 ) {
   if (!consentGiven) throw new Error("Consent is required before saving contact details.");
   const leadRef = doc(db, FirestoreCollections.AI_LEADS, leadId);
-  await setDoc(leadRef, {
+  await withSubmitTimeout(setDoc(leadRef, {
     ...contact,
     userType: profile.userType,
     parentName: profile.userType === "parent" ? contact.name : "",
@@ -42,7 +43,7 @@ export async function saveAILead(
     sourcePage: profile.sourcePage,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  }));
   return leadRef.id;
 }
 

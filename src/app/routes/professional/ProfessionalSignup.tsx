@@ -4,9 +4,8 @@ import { Link, Navigate } from "react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Eye, EyeOff, LockKeyhole, Mail, Network, Sparkles } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { createProfessionalAccount, signInWithGoogleProfessional } from "@/lib/account";
+import { focusFirstInvalid, getEmailError, getNameError, verifyEmailDomain } from "@/lib/validation";
 import { PROFESSIONAL_DASHBOARD_ROUTE, PROFESSIONAL_LOGIN_ROUTE } from "@/lib/professionalRoutes";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const signupSteps = [
   { number: "01", title: "Choose your direction", description: "Explore professional courses and compare learning paths." },
@@ -33,24 +32,29 @@ export function ProfessionalSignup() {
     return <Navigate to={PROFESSIONAL_DASHBOARD_ROUTE} replace />;
   }
 
-  const nameError = name.trim().length >= 2 ? "" : "Please enter your full name.";
-  const emailError = !email.trim()
-    ? "Please enter your email address."
-    : emailPattern.test(email.trim())
-      ? ""
-      : "Please enter a valid email address.";
+  const nameError = getNameError(name);
+  const emailError = getEmailError(email);
   const passwordError = password.length >= 8 ? "" : "Use at least 8 characters for your password.";
   const confirmPasswordError = password === confirmPassword ? "" : "Passwords do not match.";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    if (submitting) return;
     setAttempted(true);
     setError("");
     setGoogleError("");
-    if (nameError || emailError || passwordError || confirmPasswordError || !acceptedTerms) return;
+    if (nameError || emailError || passwordError || confirmPasswordError || !acceptedTerms) {
+      focusFirstInvalid(formElement);
+      return;
+    }
 
     setSubmitting(true);
     try {
+      if (!await verifyEmailDomain(email)) {
+        focusFirstInvalid(formElement);
+        return;
+      }
       await createProfessionalAccount(email.trim().toLowerCase(), password, name.trim());
       setAccountCreated(true);
     } catch (signupError) {

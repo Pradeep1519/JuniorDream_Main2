@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert, Clock, MessageCircle, X } from "lucide-react";
 import { saveContactSubmission } from "@/lib/contactSubmissions";
-import { isValidIndianMobile, normalizeIndianMobile } from "@/lib/indianMobile";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { focusFirstInvalid, getEmailError, getNameError, verifyEmailDomain } from "@/lib/validation";
 
 const discussionTopics = [
   "Course fit and prerequisites",
@@ -26,9 +27,9 @@ export function ProfessionalMentorMeetForm({ courseName, className = "", compact
   const [submitted, setSubmitted] = useState(false);
 
   const normalizedMobile = normalizeIndianMobile(mobile);
-  const nameError = name.trim().length < 2 ? "Enter your name." : "";
-  const emailError = !/^[^\s@]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.trim()) ? "Enter a valid email address." : "";
-  const mobileError = !isValidIndianMobile(normalizedMobile) ? "Enter a valid 10-digit Indian mobile number starting with 6-9." : "";
+  const nameError = getNameError(name, "your name");
+  const emailError = getEmailError(email);
+  const mobileError = getIndianMobileError(mobile);
 
   function toggleTopic(topic: string) {
     setTopics((current) => current.includes(topic) ? current.filter((item) => item !== topic) : [...current, topic]);
@@ -36,12 +37,21 @@ export function ProfessionalMentorMeetForm({ courseName, className = "", compact
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    if (submitting) return;
     setAttempted(true);
     setError(false);
-    if (nameError || emailError || mobileError || !availability || topics.length === 0 || !consent) return;
+    if (nameError || emailError || mobileError || !availability || topics.length === 0 || !consent) {
+      focusFirstInvalid(formElement);
+      return;
+    }
 
     setSubmitting(true);
     try {
+      if (!await verifyEmailDomain(email)) {
+        focusFirstInvalid(formElement);
+        return;
+      }
       const discussion = [
         `20-minute mentor meeting request for ${courseName}`,
         `Preferred contact window: ${availability}`,
@@ -100,7 +110,7 @@ export function ProfessionalMentorMeetForm({ courseName, className = "", compact
         </label>
         <label className="text-xs font-medium text-black/65 sm:col-span-2">
           Mobile number <span aria-hidden="true">*</span>
-          <input className={`${fieldClass} mt-2`} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit Indian mobile number" value={mobile} onChange={(event) => setMobile(normalizeIndianMobile(event.target.value))} maxLength={10} aria-invalid={attempted && Boolean(mobileError)} aria-describedby={attempted && mobileError ? "mentor-mobile-error" : undefined} />
+          <input className={`${fieldClass} mt-2`} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit Indian mobile number" value={mobile} onChange={(event) => setMobile(normalizeIndianMobile(event.target.value))} maxLength={18} aria-invalid={attempted && Boolean(mobileError)} aria-describedby={attempted && mobileError ? "mentor-mobile-error" : undefined} />
           {attempted && mobileError && <span id="mentor-mobile-error" className="mt-1 block text-xs text-red-700">{mobileError}</span>}
         </label>
       </div>

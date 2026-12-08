@@ -22,6 +22,8 @@ import {
 import type { AptitudeQuestion } from "@/data/aptitudeQuestions";
 import { saveAptitudeLead } from "@/lib/aptitudeLeads";
 import type { AptitudeLeadInput } from "@/lib/aptitudeLeads";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { getNameError, getTextError } from "@/lib/validation";
 import "@/styles/aptitude-test.css";
 
 const TEST_DURATION_SECONDS = 10 * 60;
@@ -40,11 +42,6 @@ function makeScorecardId() {
   crypto.getRandomValues(bytes);
   const token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
   return `JD-APT-${new Date().getFullYear()}-${token}`;
-}
-
-function normalizeWhatsAppNumber(value: string) {
-  const digits = value.replace(/\D/g, "");
-  return digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
 }
 
 function formatTime(seconds: number) {
@@ -116,9 +113,13 @@ export function AptitudeTest() {
     event.preventDefault();
     if (captureLock.current) return;
     setFormError("");
-    const normalizedNumber = normalizeWhatsAppNumber(lead.whatsappNumber);
-    if (!/^[6-9]\d{9}$/.test(normalizedNumber)) {
-      setFormError("Enter a valid 10-digit Indian WhatsApp number.");
+    const normalizedNumber = normalizeIndianMobile(lead.whatsappNumber);
+    const leadError = getNameError(lead.fullName)
+      || getIndianMobileError(lead.whatsappNumber)
+      || getTextError(lead.collegeName, "Please enter your college name.")
+      || (lead.yearOfStudy ? "" : "Please select your year of study.");
+    if (leadError) {
+      setFormError(leadError);
       return;
     }
     if (!consent) {
@@ -359,9 +360,9 @@ export function AptitudeTest() {
             <p className="aptitude-eyebrow">BEFORE YOU BEGIN</p>
             <h2 id="aptitude-modal-title">Your scorecard starts here.</h2>
             <p className="aptitude-modal-intro">Share a few details so we can prepare your free practice test.</p>
-            <form onSubmit={handleLeadSubmit} className="aptitude-lead-form">
+            <form onSubmit={handleLeadSubmit} noValidate className="aptitude-lead-form">
               <label>Full name<input autoFocus name="fullName" autoComplete="name" value={lead.fullName} onChange={(event) => setLead((previous) => ({ ...previous, fullName: event.target.value }))} minLength={2} maxLength={100} placeholder="Enter your full name" required /></label>
-              <label>WhatsApp number<div className="aptitude-phone-input"><span>+91</span><input name="whatsappNumber" type="tel" inputMode="numeric" autoComplete="tel-national" value={lead.whatsappNumber} onChange={(event) => setLead((previous) => ({ ...previous, whatsappNumber: event.target.value.replace(/\D/g, "").slice(0, 10) }))} pattern="[6-9][0-9]{9}" maxLength={10} placeholder="10-digit number" required /></div></label>
+              <label>WhatsApp number<div className="aptitude-phone-input"><span>+91</span><input name="whatsappNumber" type="tel" inputMode="numeric" autoComplete="tel-national" value={lead.whatsappNumber} onChange={(event) => setLead((previous) => ({ ...previous, whatsappNumber: normalizeIndianMobile(event.target.value) }))} maxLength={18} placeholder="10-digit number" required /></div></label>
               <label>College name<input name="collegeName" value={lead.collegeName} onChange={(event) => setLead((previous) => ({ ...previous, collegeName: event.target.value }))} minLength={2} maxLength={150} placeholder="Your college or university" required /></label>
               <label>Year of study<select name="yearOfStudy" value={lead.yearOfStudy} onChange={(event) => setLead((previous) => ({ ...previous, yearOfStudy: event.target.value }))} required><option value="" disabled>Select your current year</option>{yearsOfStudy.map((year) => <option key={year} value={year}>{year}</option>)}</select></label>
               <label className="aptitude-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required /><span>I agree to Junior Dream processing these details to provide my scorecard and contact me about placement preparation. Read our <Link to="/privacy" target="_blank">Privacy Policy</Link>.</span></label>

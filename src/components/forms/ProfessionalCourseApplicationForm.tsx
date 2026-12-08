@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
 import { getProfessionalCourseBySlug } from "@/data/professionalCourses";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { createProfessionalApplication } from "@/lib/professionalApplications";
 import type { PaymentPlan } from "@/lib/paymentService";
-import { isValidIndianMobile, normalizeIndianMobile } from "@/lib/indianMobile";
+import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { focusFirstInvalid, getEmailError, getNameError, getTextError, verifyEmailDomain } from "@/lib/validation";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 
@@ -46,32 +47,32 @@ const steps = ["Basic info", "Education", "Your goals", "Review & payment"] as c
 function getFieldError(field: keyof FormState, value: string) {
   switch (field) {
     case "fullName":
-      return value.trim().length >= 2 ? "" : "Please enter your full name.";
+      return getNameError(value);
     case "email":
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "Please enter a valid email address.";
+      return getEmailError(value);
     case "mobile":
-      return isValidIndianMobile(value) ? "" : "Enter a valid 10-digit mobile number starting with 6-9.";
+      return getIndianMobileError(value);
     case "city":
-      return value.trim().length >= 2 ? "" : "City is required.";
+      return getTextError(value, "Please enter your city.", { max: 100 });
     case "state":
-      return value.trim().length >= 2 ? "" : "State is required.";
+      return getTextError(value, "Please enter your state.", { max: 100 });
     case "educationLevel":
-      return value.trim().length >= 2 ? "" : "Education level is required.";
+      return getTextError(value, "Please enter your education level.");
     case "college":
-      return value.trim().length >= 2 ? "" : "College or university name is required.";
+      return getTextError(value, "Please enter your college or university name.");
     case "degree":
-      return value.trim().length >= 2 ? "" : "Degree or course name is required.";
+      return getTextError(value, "Please enter your degree or course name.");
     case "graduationYear":
       if (!/^\d{4}$/.test(value.trim())) return "Enter a valid 4-digit graduation year.";
       const year = Number(value.trim());
       const currentYear = new Date().getFullYear();
       return year >= 1980 && year <= currentYear + 8 ? "" : "Graduation year must be realistic.";
     case "experienceLevel":
-      return value.trim().length >= 2 ? "" : "Please share your current experience level.";
+      return getTextError(value, "Please share your current experience level.");
     case "technicalExperience":
-      return value.trim().length >= 2 ? "" : "Please tell us your technical background.";
+      return getTextError(value, "Please tell us your technical background.", { max: 500 });
     case "careerGoal":
-      return value.trim().length >= 10 ? "" : "Tell us your career goal in a bit more detail.";
+      return getTextError(value, "Tell us your career goal in a bit more detail.", { min: 10, max: 1000 });
     default:
       return "";
   }
@@ -90,6 +91,8 @@ export function ProfessionalCourseApplicationForm() {
   const [selectedPlan, setSelectedPlan] = useState<"full" | number>("full");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const submitLock = useRef(false);
   const [stepError, setStepError] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<keyof FormState, boolean>>({
     fullName: false,
@@ -115,7 +118,7 @@ export function ProfessionalCourseApplicationForm() {
 
   const update = (field: keyof FormState) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const nextValue = field === "mobile"
-      ? event.target.value.replace(/\D/g, "").slice(0, 10)
+      ? normalizeIndianMobile(event.target.value)
       : event.target.value;
 
     setForm((prev) => ({ ...prev, [field]: nextValue }));
@@ -151,8 +154,22 @@ export function ProfessionalCourseApplicationForm() {
     && !getFieldError("technicalExperience", form.technicalExperience)
     && !getFieldError("careerGoal", form.careerGoal);
 
-  function continueTo(nextStep: Step, isValid: boolean) {
-    if (!isValid) {
+  async function continueTo(nextStep: Step, isValid: boolean) {
+    if (checking) return;
+    let valid = isValid;
+    if (valid && step === 1) {
+      setChecking(true);
+      valid = await verifyEmailDomain(form.email);
+      setChecking(false);
+    }
+    if (!valid) {
+      const stepFields: Partial<Record<Step, Array<keyof FormState>>> = {
+        1: ["fullName", "email", "mobile", "city", "state"],
+        2: ["educationLevel", "college", "degree", "graduationYear"],
+        3: ["experienceLevel", "technicalExperience", "careerGoal"],
+      };
+      (stepFields[step] ?? []).forEach(markTouched);
+      focusFirstInvalid();
       setStepError(step === 1
         ? "Check your details: full name, valid email, 10-digit mobile number, city and state."
         : step === 2
@@ -171,28 +188,29 @@ export function ProfessionalCourseApplicationForm() {
   };
 
   async function handleSubmit() {
-    if (!course) return;
+    if (!course || submitLock.current) return;
+    submitLock.current = true;
     setSubmitting(true);
     setError(null);
     try {
       const applicationId = await createProfessionalApplication(user?.uid ?? null, {
-        fullName: form.fullName,
-        email: form.email,
+        fullName: form.fullName.trim(),
+        email: form.email.trim().toLowerCase(),
         mobile: normalizeIndianMobile(form.mobile),
-        city: form.city,
-        state: form.state,
-        educationLevel: form.educationLevel,
-        college: form.college,
-        degree: form.degree,
-        graduationYear: form.graduationYear,
+        city: form.city.trim(),
+        state: form.state.trim(),
+        educationLevel: form.educationLevel.trim(),
+        college: form.college.trim(),
+        degree: form.degree.trim(),
+        graduationYear: form.graduationYear.trim(),
         courseId: course.slug,
         courseName: course.title,
         courseDuration: course.duration,
         courseFee: course.fee?.amount,
         emiPlan: selectedPlanLabel,
-        experienceLevel: form.experienceLevel,
-        technicalExperience: form.technicalExperience,
-        careerGoal: form.careerGoal,
+        experienceLevel: form.experienceLevel.trim(),
+        technicalExperience: form.technicalExperience.trim(),
+        careerGoal: form.careerGoal.trim(),
         sourcePage: `professional/programs/${course.slug}`,
       });
 
@@ -207,8 +225,10 @@ export function ProfessionalCourseApplicationForm() {
         },
       });
     } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : "Something went wrong submitting your application. Please try again.");
+      console.error("Professional application could not be saved.", submitError);
+      setError("We couldn't submit your application. Please check your internet and try again, or contact us at info@juniordream.com.");
     } finally {
+      submitLock.current = false;
       setSubmitting(false);
     }
   }
@@ -384,7 +404,7 @@ function Field({ label, value, onChange, onBlur, type = "text", inputMode, autoC
         value={value}
         onChange={onChange}
         onBlur={onBlur}
-        maxLength={type === "tel" ? 10 : undefined}
+        maxLength={type === "tel" ? 18 : undefined}
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
         className={`mt-2 block w-full rounded-[12px] border bg-white/80 px-4 py-3 text-sm font-normal normal-case tracking-normal text-black outline-none transition focus-visible:ring-2 ${error ? "border-red-300 focus-visible:border-red-400 focus-visible:ring-red-200" : "border-[#F0E3D8] bg-[#fffdfb] focus-visible:border-[#CCB39A] focus-visible:ring-[#F5EBDD]"}`}
