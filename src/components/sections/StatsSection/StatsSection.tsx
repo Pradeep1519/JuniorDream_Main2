@@ -4,8 +4,8 @@ import { AnimatedStat } from "@/components/common/CountUp";
 const stats = [
   { label: "Students Mentored", value: "500+" },
   { label: "Expert Mentors", value: "25+" },
-  { label: "Success Stories", value: "150+" },
-  { label: "Years of Excellence", value: "5+" },
+  { label: "Classes Covered", value: "6–12" },
+  { label: "Batch Levels", value: "3" },
 ];
 
 export function StatsSection() {

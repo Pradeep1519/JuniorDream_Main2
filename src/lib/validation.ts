@@ -144,6 +144,14 @@ export function getNameError(value: string, label = "your full name") {
   return "";
 }
 
+/** For new passwords only. Never use it at login, where an older password must keep working. */
+export function getNewPasswordError(value: string) {
+  if (value.length < 8) return "Use at least 8 characters for your password.";
+  if (!/\p{L}/u.test(value) || !/\d/.test(value)) return "Use both letters and numbers in your password.";
+  if (new Set(value.toLowerCase()).size < 4) return "This password is too easy to guess. Use a wider mix of characters.";
+  return "";
+}
+
 /** Short free text such as a city, college, degree or address. */
 export function getTextError(value: string, message: string, { min = 2, max = 150 } = {}) {
   const text = value.trim();

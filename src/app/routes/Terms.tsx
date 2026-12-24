@@ -34,7 +34,7 @@ export function Terms() {
           Terms of Service
         </h1>
         <p className="text-black/40 mb-12" style={{ ...sans, fontSize: "0.8rem" }}>
-          Last updated: August 2026 &nbsp;·&nbsp; Junior Dream Private Limited
+          Last updated: December 2026 &nbsp;·&nbsp; Junior Dream Private Limited
         </p>
 
         <Section title="1. Acceptance of Terms">
@@ -47,15 +47,16 @@ export function Terms() {
         <Section title="2. Enrollment & Batches">
           <p>
             Students are placed into one of three batches based on their class: Dream Foundation
-            (Class 6–8), Dream Explorer (Class 9–10), or Dream Achiever (Class 11–12). Batches run
-            on an academic cycle from September through February. Enrollment is confirmed only
-            after the first month's fee is received.
+            (Class 6–8), Dream Explorer (Class 9–10), or Dream Achiever (Class 11–12). Batches start
+            in September and run for the duration shown on the course page: 9 months for Dream
+            Foundation, 10 months for Dream Explorer, and 12 months for Dream Achiever.
+            Enrollment is confirmed only after the first month's fee is received.
           </p>
         </Section>
 
         <Section title="3. Fees & Payment">
           <p>
-            Fees are billed monthly for the duration of the batch cycle, as shown on the relevant
+            Fees are billed monthly for the duration of the batch, as shown on the relevant
             class page at the time of application. Fees must be paid by the 5th of each month to
             maintain uninterrupted access to classes. We do not require any lump-sum or annual
             payment upfront.

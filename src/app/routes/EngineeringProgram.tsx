@@ -134,21 +134,14 @@ export function EngineeringProgram() {
                     {batch.customName}
                   </p>
 
-                  <p className="mt-4 text-sm leading-6 text-black/65">{batch.shortDescription}</p>
+                  <p className="mt-4 text-sm leading-6 text-black/65">{batch.planSummary}</p>
 
-                  {/* Single row of pills: scrolls sideways when they don't fit, with a fade hinting at more */}
-                  <div
-                    className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 [&::-webkit-scrollbar]:hidden"
-                    style={{
-                      scrollbarWidth: "none",
-                      maskImage: "linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%)",
-                      WebkitMaskImage: "linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%)",
-                    }}
-                  >
-                    {batch.highlights.slice(0, 3).map((highlight) => (
+                  {/* What this plan adds. Wraps so every difference is visible (JD_UI_036). */}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {batch.planHighlights.map((highlight) => (
                       <span
                         key={highlight}
-                        className="shrink-0 whitespace-nowrap rounded-full border border-black/10 bg-[#F7F7F7] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.08em] text-black/60"
+                        className="rounded-full border border-black/10 bg-[#F7F7F7] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.08em] text-black/60"
                       >
                         {highlight}
                       </span>

@@ -10,7 +10,7 @@ import { createApplicantAccount, makeApplicationId, saveApplicantRecords } from 
 import type { ApplicantType } from "@/lib/account";
 import { FirestoreCollections } from "@/lib/firestoreSchema";
 import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
-import { focusFirstInvalid, getEmailError, getNameError, getStudentDobError, getTextError, verifyEmailDomain, withSubmitTimeout } from "@/lib/validation";
+import { focusFirstInvalid, getEmailError, getNameError, getNewPasswordError, getStudentDobError, getTextError, verifyEmailDomain, withSubmitTimeout } from "@/lib/validation";
 
 const inputClass = "w-full rounded-md border border-border bg-input-background px-4 py-3 text-sm outline-none transition focus:border-black/50 focus:ring-2 focus:ring-black/10";
 const labelClass = "mb-2 block text-sm font-medium";
@@ -53,7 +53,7 @@ function validateField(name: FieldName, value: string, form?: { mobile: string }
   if (name === "previousSchool" && cleaned) return getTextError(value, "Please enter a valid school name.", { max: 150 });
   if (name === "location") return getTextError(value, "Please enter your location.", { max: 200 });
   if (name === "email") return getEmailError(value);
-  if (name === "password" && value.length < 8) return "Use at least 8 characters for the account password.";
+  if (name === "password") return getNewPasswordError(value);
   if (name === "mobile") return getIndianMobileError(value);
   if (name === "alternateMobile" && value) {
     const mobileError = getIndianMobileError(value);
@@ -307,7 +307,7 @@ export function ApplicationForm() {
         {!isInterestRegistration && (
           <Field label={`${passwordLabel} *`} error={fieldError("password")}>
             <div>
-              <input type="password" name="password" autoComplete="new-password" value={formData.password} onChange={(event) => updateField("password", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, password: true }))} placeholder="At least 8 characters" className={inputClass} minLength={8} />
+              <input type="password" name="password" autoComplete="new-password" value={formData.password} onChange={(event) => updateField("password", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, password: true }))} placeholder="8+ characters, letters and numbers" className={inputClass} minLength={8} />
               {formData.password && (
                 <div className="mt-2">
                   <div className="mb-1 flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/50">

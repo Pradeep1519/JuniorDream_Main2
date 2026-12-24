@@ -7,8 +7,8 @@ import { CountUp } from "@/components/common/CountUp";
 const stats = [
   { value: 500, suffix: "+", label: "Active Students" },
   { value: 92, suffix: "%", label: "Parent NPS Score" },
-  { value: 3, suffix: "", label: "Live Programs" },
-  { value: 25, suffix: "+", label: "MNC Mentors" },
+  { value: 1, suffix: "", label: "Live Program" },
+  { value: 25, suffix: "+", label: "Expert Mentors" },
 ];
 
 // Programs Data
@@ -17,19 +17,21 @@ const programs = [
     icon: "🏗️",
     title: "Engineering Excellence",
     subtitle: "JEE Advanced + Tech Careers",
-    desc: "Weekly coding bootcamps, LeetCode mastery, system design foundations with FAANG mentors.",
+    desc: "Weekly coding bootcamps, LeetCode mastery, system design foundations with industry mentors.",
   },
   {
     icon: "🏛️",
     title: "Civil Services Leadership",
     subtitle: "IAS / IPS / UPSC CSE",
-    desc: "GS paper mastery, essay frameworks, personality test simulations with serving officers.",
+    desc: "Planned focus: GS papers, essay frameworks, and personality test practice.",
+    comingSoon: true,
   },
   {
     icon: "🏥",
     title: "Medical Foundations",
     subtitle: "NEET UG / AIIMS / JIPMER",
-    desc: "NCERT mastery, clinical case analysis, diagnostic reasoning with AIIMS consultants.",
+    desc: "Planned focus: NCERT mastery, clinical case analysis, and diagnostic reasoning.",
+    comingSoon: true,
   },
 ];
 
@@ -158,14 +160,13 @@ export function AboutSection() {
                 <strong className="text-black">
                   Mentor Precision Matching™
                 </strong>{" "}
-                connects students with domain experts from Amazon, Google,
-                Microsoft, AIIMS, and civil services—professionals with 4+ years
-                of experience who mentor from foundation to mastery.
+                connects students with working industry professionals who mentor
+                them from foundation to mastery.
               </p>
               <p>
-                Founded in 2025, headquartered in Gurugram, we've already
-                achieved: 15+ Olympiad qualifiers, 8 MNC internships secured,
-                and 22 students in JEE/NEET top 1000 ranks.
+                Founded in 2025 and headquartered in Gurugram, we currently run
+                our Engineering program for Classes 6–12. Medical and Civil
+                Services programs are coming soon.
               </p>
             </div>
 
@@ -392,6 +393,7 @@ export function AboutSection() {
                     }}
                   >
                     {program.subtitle}
+                    {program.comingSoon && " · Coming soon"}
                   </span>
 
                   {/* Description */}
@@ -456,11 +458,10 @@ export function AboutSection() {
               lineHeight: 1.7,
             }}
           >
-            No generic faculty. A Class 9 student targeting Google Software
-            Engineering receives weekly mentorship from{" "}
-            <strong className="text-black">Google Senior Engineers</strong>, not
-            school teachers. This includes custom career roadmaps, live doubt
-            resolution on enterprise tools, and direct referral networks.
+            A Class 9 student interested in software engineering learns the
+            school syllabus from our faculty and gets weekly guidance from{" "}
+            <strong className="text-black">working industry professionals</strong>
+            {" "}on the Advantage and Elite plans.
           </p>
         </div>
       </Container>

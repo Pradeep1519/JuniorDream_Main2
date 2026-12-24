@@ -78,7 +78,7 @@ export function Privacy() {
             <li>Process enrollment applications and contact you regarding admission</li>
             <li>Respond to questions and requests submitted through the Contact page</li>
             <li>Assign students to the correct batch and class-level curriculum</li>
-            <li>Share progress updates with parents through our Parent Portal</li>
+            <li>Share progress updates with parents, including through our Parent Portal once it launches</li>
             <li>Send important updates about classes, schedules, and mentorship sessions</li>
             <li>Improve our programs based on aggregate, anonymized usage patterns</li>
           </ul>

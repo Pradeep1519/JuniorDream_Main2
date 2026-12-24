@@ -9,6 +9,8 @@ import type { PaymentPlan } from "@/lib/paymentService";
 import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
 import { focusFirstInvalid, getEmailError, getNameError, getTextError, verifyEmailDomain } from "@/lib/validation";
 
+type PlanOption = PaymentPlan & { schedule: string };
+
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 
 type Step = 1 | 2 | 3 | 4;
@@ -111,10 +113,10 @@ export function ProfessionalCourseApplicationForm() {
     careerGoal: false,
   });
 
-  const planOptions = useMemo((): PaymentPlan[] => {
+  const planOptions = useMemo((): PlanOption[] => {
     if (!course?.fee) return [];
-    const full: PaymentPlan = { label: "Full Payment", amount: course.fee.amount, months: 1 };
-    const emis = (course.emiOptions ?? []).map((emi) => ({ label: emi.label, amount: emi.amount, months: emi.months }));
+    const full: PlanOption = { label: "Full Payment", amount: course.fee.amount, schedule: course.fee.display, months: 1 };
+    const emis = (course.emiOptions ?? []).map((emi) => ({ label: emi.label, amount: emi.amount, schedule: emi.scheduleDisplay, months: emi.months }));
     return [full, ...emis];
   }, [course]);
 
@@ -347,7 +349,7 @@ export function ProfessionalCourseApplicationForm() {
                       >
                         <p className="m-0 text-xs font-medium uppercase tracking-[0.08em] opacity-70">{plan.label}</p>
                         <p className="mt-1 text-base font-medium">
-                          {plan.months > 1 ? `₹${plan.amount.toLocaleString("en-IN")}/month × ${plan.months}` : `₹${plan.amount.toLocaleString("en-IN")}`}
+                          {plan.schedule}
                         </p>
                       </button>
                     );

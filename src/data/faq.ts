@@ -73,7 +73,7 @@ const existingFAQData: FAQItem[] = [
     id: "5",
     question: "What is the free mentorship program?",
     answer:
-      "Every week, working professionals from companies like TCS and American Express meet students online at no additional cost. They explain current technology in simple terms, share what their day-to-day work looks like, and give students a realistic, up-to-date view of the field — something textbooks alone can't provide.",
+      "Every week, working industry professionals meet students online at no additional cost. They explain current technology in simple terms, share what their day-to-day work looks like, and give students a realistic, up-to-date view of the field — something textbooks alone can't provide.",
     category: "mentorship",
     keywords: ["mentor", "industry", "weekly", "professionals", "guidance"],
     featured: true,
@@ -101,7 +101,7 @@ const existingFAQData: FAQItem[] = [
     id: "8",
     question: "When does the academic cycle run?",
     answer:
-      "Our batches run from September through February, with monthly billing throughout that period. There's no requirement to pay for the full cycle in advance.",
+      `Batches start in September. ${engineeringBatches.map((batch) => `${batch.batchLevel} (Class ${batch.classRange}) runs for ${batch.duration}`).join(", ")}. Fees are billed monthly while the batch runs, and there's no requirement to pay for the full course in advance.`,
     category: "batches",
     keywords: ["academic cycle", "months", "billing", "payment"],
   },
@@ -126,7 +126,7 @@ const existingFAQData: FAQItem[] = [
     id: "11",
     question: "How can parents track progress?",
     answer:
-      "Through our Parent Portal, parents can see attendance, test scores, and mentor feedback in one place, along with direct notifications — instead of waiting for a periodic report card.",
+      "Every plan includes a monthly progress report, and mentors and teachers speak with parents regularly. A Parent Portal, where parents can see attendance, test scores, and mentor feedback in one place, is coming soon for the Advantage and Elite plans. There is no separate parent login yet.",
     category: "assessment",
     keywords: ["parents", "parent portal", "attendance", "test scores", "feedback", "progress"],
     featured: true,

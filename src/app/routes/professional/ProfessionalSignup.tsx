@@ -4,7 +4,7 @@ import { Link, Navigate } from "react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Eye, EyeOff, LockKeyhole, Mail, Network, Sparkles } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { createProfessionalAccount, signInWithGoogleProfessional } from "@/lib/account";
-import { focusFirstInvalid, getEmailError, getNameError, verifyEmailDomain } from "@/lib/validation";
+import { focusFirstInvalid, getEmailError, getNameError, getNewPasswordError, verifyEmailDomain } from "@/lib/validation";
 import { PROFESSIONAL_DASHBOARD_ROUTE, PROFESSIONAL_LOGIN_ROUTE } from "@/lib/professionalRoutes";
 
 const signupSteps = [
@@ -34,7 +34,7 @@ export function ProfessionalSignup() {
 
   const nameError = getNameError(name);
   const emailError = getEmailError(email);
-  const passwordError = password.length >= 8 ? "" : "Use at least 8 characters for your password.";
+  const passwordError = getNewPasswordError(password);
   const confirmPasswordError = password === confirmPassword ? "" : "Passwords do not match.";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -62,7 +62,7 @@ export function ProfessionalSignup() {
       if (code.includes("email-already-in-use")) {
         setError("An account already exists with this email. Please log in instead.");
       } else if (code.includes("weak-password")) {
-        setError("Choose a stronger password with at least 8 characters.");
+        setError("Choose a stronger password with at least 8 characters, including letters and numbers.");
       } else if (code.includes("invalid-email")) {
         setError("Please enter a valid email address.");
       } else if (code.includes("network")) {
@@ -186,7 +186,7 @@ export function ProfessionalSignup() {
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <label htmlFor="professional-signup-password" className="text-xs font-medium uppercase tracking-[0.1em] text-black/60">Password</label>
-                    <span className="text-[0.68rem] text-black/40">At least 8 characters</span>
+                    <span className="text-[0.68rem] text-black/40">8+ characters, letters and numbers</span>
                   </div>
                   <div className="relative">
                     <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/35" size={16} aria-hidden="true" />

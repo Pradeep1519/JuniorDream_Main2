@@ -220,7 +220,7 @@ export function buildKnowledgeReply(question: string, profile: CounsellorProfile
 
   // "...and when does the batch start?" — answered alongside the main reply (JD_FUNC_024).
   const asksStart = /(when|kab).*(start|begin|shuru)|start date|starting date|batch start|commence/i.test(lower);
-  const startNote = asksStart ? ` Batches start in ${BATCH_CYCLE.startMonth} and run through ${BATCH_CYCLE.endMonth}.` : "";
+  const startNote = asksStart ? ` Batches start in ${BATCH_CYCLE.startMonth}.` : "";
 
   if (/(fee|fees|price|cost|kitna|kitni|paisa|monthly fee)/i.test(lower)) {
     if (currentCourse) {

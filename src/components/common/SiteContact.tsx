@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Globe, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
-import { DEFAULT_LOGO, useSiteSettings } from "@/lib/siteSettings";
+import { DEFAULT_LOCATION, DEFAULT_LOGO, useSiteSettings } from "@/lib/siteSettings";
 import type { SocialLink } from "@/lib/siteSettings";
 import { BRAND_LABELS, BRAND_PLATFORMS, BrandIcon, isBrandPlatform } from "./BrandIcons";
 
@@ -15,10 +15,10 @@ export function BrandSocialLinks({ className, size = 20 }: { className?: string;
   const { brandSocialLinks } = useSiteSettings();
   return (
     <>
-      {BRAND_PLATFORMS.map((platform) => (
+      {BRAND_PLATFORMS.filter((platform) => brandSocialLinks[platform]).map((platform) => (
         <a
           key={platform}
-          href={brandSocialLinks[platform]}
+          href={brandSocialLinks[platform] ?? undefined}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={BRAND_LABELS[platform]}
@@ -83,8 +83,8 @@ export function ContactMethods() {
     <>
       <MapPin size={18} className={iconClass} aria-hidden="true" />
       <span>
-        <span className={labelClass}>Visit us</span>
-        {address && <span className="mt-1 block whitespace-pre-line text-sm leading-6">{address}</span>}
+        <span className={labelClass}>{address ? "Visit us" : "Head office"}</span>
+        <span className="mt-1 block whitespace-pre-line text-sm leading-6">{address ?? DEFAULT_LOCATION}</span>
         {mapsUrl && <span className="mt-1 block text-sm underline underline-offset-4">Open in Maps</span>}
       </span>
     </>
@@ -104,7 +104,7 @@ export function ContactMethods() {
       </a>
       {mapsUrl
         ? <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={rowClass}>{place}</a>
-        : address && <div className="flex items-start gap-4 py-5">{place}</div>}
+        : <div className="flex items-start gap-4 py-5">{place}</div>}
       {socialLinks.length > 0 && (
         <div className="flex flex-wrap items-center gap-5 py-5">
           <SocialLinks links={socialLinks} size={18} className="text-black/50 transition-colors hover:text-black" />

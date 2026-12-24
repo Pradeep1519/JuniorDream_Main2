@@ -9,6 +9,7 @@ import {
   ContactUserType,
   saveContactSubmission,
 } from "@/lib/contactSubmissions";
+import { professionalCourses } from "@/data/professionalCourses";
 import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
 import { focusFirstInvalid, getEmailError, getMessageError, getNameError, verifyEmailDomain } from "@/lib/validation";
 
@@ -25,6 +26,36 @@ const initialForm: ContactSubmissionInput = {
   message: "",
 };
 
+const professionalRoles = ["College student", "Recent graduate", "Working professional", "Career switcher", "Other"];
+const experienceLevels = ["No work experience yet", "Less than 1 year", "1–3 years", "More than 3 years"];
+const professionalTopics: Array<{ value: ContactInterest; label: string }> = [
+  { value: "general", label: "General information" },
+  { value: "mentorship", label: "Mentorship" },
+  { value: "admissions", label: "Application / enrollment" },
+];
+const initialProfessional = { role: professionalRoles[0], experience: "", topic: "general" };
+
+/**
+ * The enquiry API only accepts the academic form's user types and topics, so the professional answers
+ * are mapped to the closest value and written out in full at the top of the message.
+ */
+function toProfessionalSubmission(form: ContactSubmissionInput, professional: typeof initialProfessional): ContactSubmissionInput {
+  const course = professionalCourses.find((item) => item.slug === professional.topic);
+  const topic = professionalTopics.find((item) => item.value === professional.topic);
+  const details = [
+    `I am a: ${professional.role}`,
+    professional.experience && `Work experience: ${professional.experience}`,
+    `Interested in: ${course?.title ?? topic?.label ?? "General information"}`,
+  ].filter(Boolean).join("\n");
+  return {
+    ...form,
+    userType: professional.role === "College student" ? "student" : "other",
+    classLevel: professional.role,
+    interestedIn: topic?.value ?? "admissions",
+    message: `${details}\n\n${form.message}`,
+  };
+}
+
 const inputClass = "min-h-12 w-full border border-black/15 bg-[#FAFAF8] px-4 py-3 text-sm text-black outline-none transition-colors placeholder:text-black/35 focus:border-black/60 focus:ring-2 focus:ring-black/10";
 const labelClass = "mb-2 block text-xs font-medium text-black/75";
 
@@ -40,6 +71,8 @@ function getFieldError(field: ContactField, value: string) {
 
 export function ContactForm({ audience }: { audience: ContactAudience }) {
   const [form, setForm] = useState<ContactSubmissionInput>(initialForm);
+  const [professional, setProfessional] = useState(initialProfessional);
+  const isProfessional = audience === "professional";
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -76,13 +109,14 @@ export function ContactForm({ audience }: { audience: ContactAudience }) {
         focusFirstInvalid(formElement);
         return;
       }
-      await saveContactSubmission(audience, {
+      const submission = {
         ...form,
         name: form.name.trim(),
         email: form.email.trim().toLowerCase(),
         mobile: normalizeIndianMobile(form.mobile),
         message: form.message.trim(),
-      });
+      };
+      await saveContactSubmission(audience, isProfessional ? toProfessionalSubmission(submission, professional) : submission);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -98,9 +132,9 @@ export function ContactForm({ audience }: { audience: ContactAudience }) {
         <h2 className="mt-5 text-2xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Message received</h2>
         <p className="mt-3 text-sm leading-7 text-black/60">Thank you for reaching out to Junior Dream. Your enquiry has been submitted for the team to review.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/" className="inline-flex min-h-11 items-center bg-black px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-white no-underline hover:bg-black/80">Back to home</Link>
-          <Link to="/programs" className="inline-flex min-h-11 items-center gap-2 border border-black/20 px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-black no-underline hover:border-black">Explore courses <ArrowRight size={14} aria-hidden="true" /></Link>
-          <button type="button" onClick={() => { setForm(initialForm); setConsent(false); setTouched({}); setAttempted(false); setConsentTouched(false); setStatus("idle"); }} className="min-h-11 px-3 text-xs font-medium text-black/60 underline underline-offset-4 hover:text-black">Send another message</button>
+          <Link to={isProfessional ? "/professional" : "/"} className="inline-flex min-h-11 items-center bg-black px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-white no-underline hover:bg-black/80">Back to home</Link>
+          <Link to={isProfessional ? "/professional/programs" : "/programs"} className="inline-flex min-h-11 items-center gap-2 border border-black/20 px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-black no-underline hover:border-black">Explore courses <ArrowRight size={14} aria-hidden="true" /></Link>
+          <button type="button" onClick={() => { setForm(initialForm); setProfessional(initialProfessional); setConsent(false); setTouched({}); setAttempted(false); setConsentTouched(false); setStatus("idle"); }} className="min-h-11 px-3 text-xs font-medium text-black/60 underline underline-offset-4 hover:text-black">Send another message</button>
         </div>
       </section>
     );
@@ -132,6 +166,30 @@ export function ContactForm({ audience }: { audience: ContactAudience }) {
           <input id="contact-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" value={form.mobile} onChange={(event) => updateField("mobile", event.target.value.slice(0, 16))} onBlur={() => setTouched((previous) => ({ ...previous, mobile: true }))} className={inputClass} placeholder="+91 98765 43210" maxLength={16} aria-invalid={Boolean(fieldError("mobile"))} aria-describedby={fieldError("mobile") ? "contact-mobile-error" : undefined} required />
           {fieldError("mobile") && <p id="contact-mobile-error" className="mt-1.5 text-xs text-red-700">{fieldError("mobile")}</p>}
         </div>
+        {isProfessional ? <>
+        <div>
+          <label htmlFor="contact-role" className={labelClass}>I am a <span aria-hidden="true">*</span></label>
+          <select id="contact-role" name="role" value={professional.role} onChange={(event) => setProfessional((previous) => ({ ...previous, role: event.target.value }))} className={inputClass}>
+            {professionalRoles.map((role) => <option key={role} value={role}>{role}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="contact-experience" className={labelClass}>Work experience</label>
+          <select id="contact-experience" name="experience" value={professional.experience} onChange={(event) => setProfessional((previous) => ({ ...previous, experience: event.target.value }))} className={inputClass}>
+            <option value="">Select if relevant</option>
+            {experienceLevels.map((level) => <option key={level} value={level}>{level}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="contact-topic" className={labelClass}>Interested in <span aria-hidden="true">*</span></label>
+          <select id="contact-topic" name="topic" value={professional.topic} onChange={(event) => setProfessional((previous) => ({ ...previous, topic: event.target.value }))} className={inputClass} required>
+            {professionalTopics.map((topic) => <option key={topic.value} value={topic.value}>{topic.label}</option>)}
+            <optgroup label="Professional courses">
+              {professionalCourses.map((course) => <option key={course.slug} value={course.slug}>{course.title}</option>)}
+            </optgroup>
+          </select>
+        </div>
+        </> : <>
         <div>
           <label htmlFor="contact-user-type" className={labelClass}>I am a <span aria-hidden="true">*</span></label>
           <select id="contact-user-type" name="userType" value={form.userType} onChange={(event) => updateField("userType", event.target.value as ContactUserType)} className={inputClass}>
@@ -160,6 +218,7 @@ export function ContactForm({ audience }: { audience: ContactAudience }) {
           </select>
           {fieldError("interestedIn") && <p className="mt-1.5 text-xs text-red-700">{fieldError("interestedIn")}</p>}
         </div>
+        </>}
       </div>
 
       <div className="mt-5">
@@ -174,7 +233,7 @@ export function ContactForm({ audience }: { audience: ContactAudience }) {
       <div className="mt-5">
         <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-black/60">
           <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setConsentTouched(true); }} onBlur={() => setConsentTouched(true)} className="mt-1 h-4 w-4 shrink-0 accent-black" aria-describedby={consentError ? "contact-consent-error" : undefined} />
-          <span>By submitting this form, you agree that Junior Dream may use the information provided to respond to your enquiry. If you’re under 18, please ask a parent or guardian to submit with you. Read our <Link to="/privacy" className="text-black underline underline-offset-2">Privacy Policy</Link>.</span>
+          <span>By submitting this form, you agree that Junior Dream may use the information provided to respond to your enquiry.{!isProfessional && " If you’re under 18, please ask a parent or guardian to submit with you."} Read our <Link to="/privacy" className="text-black underline underline-offset-2">Privacy Policy</Link>.</span>
         </label>
         {consentError && <p id="contact-consent-error" className="mt-1.5 text-xs text-red-700">{consentError}</p>}
       </div>

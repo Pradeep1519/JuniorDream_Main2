@@ -228,6 +228,9 @@ export function Login() {
               <p className="text-center text-sm text-black/55">
                 New to Junior Dream? <Link to="/apply" className="font-medium text-black underline underline-offset-4">Apply now</Link>
               </p>
+              <p className="border-t border-black/10 pt-4 text-center text-xs leading-5 text-black/55">
+                <span className="font-medium text-black/75">Parent Portal: coming soon.</span> Until then, parents receive a monthly progress report.
+              </p>
             </form>
           ) : (
             <div className="mt-7">

@@ -205,7 +205,7 @@ export function About() {
             <h2 className="mt-4 text-3xl font-light leading-tight" style={serif}>A clearer view of what a student is learning.</h2>
           </div>
           <div className="text-sm leading-7 text-white/65 sm:text-base sm:leading-8" style={sans}>
-            <p>Parents are part of the learning journey. Published course plans list progress reports, assessments, and Parent Portal access in selected tiers; the exact features depend on the class and plan.</p>
+            <p>Parents are part of the learning journey. Every plan includes a monthly progress report, and selected plans add assessments. A Parent Portal is coming soon for the Advantage and Elite plans.</p>
             <p className="mt-4">The course pages show the current batch and plan details. For questions about a learner’s fit or enrollment, families can also contact the team directly.</p>
             <div className="mt-6 flex flex-wrap gap-5">
               <Link to="/programs/engineering" className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Compare course plans <ArrowRight size={14} aria-hidden="true" /></Link>

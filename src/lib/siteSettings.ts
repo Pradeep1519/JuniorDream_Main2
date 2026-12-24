@@ -22,22 +22,26 @@ export const DEFAULT_LOGO = "/assets/images/logos/logo-256.webp";
 const DEFAULT_EMAIL = "info@juniordream.com";
 const DEFAULT_PHONE = "+91 84487 77696";
 
-/**
- * Fallback profile URLs for the footer's social icons, used until the admin panel sets them.
- * TODO: replace with the official Junior Dream profile URLs.
- */
-const DEFAULT_SOCIAL_URLS: Record<"instagram" | "youtube" | "facebook", string> = {
-  instagram: "https://www.instagram.com/",
-  youtube: "https://www.youtube.com/",
-  facebook: "https://www.facebook.com/",
-};
+const DEFAULT_INSTAGRAM = "https://www.instagram.com/juniordream_pvt_ltd/";
+/** Shown on the contact pages until the full office address is set in the admin panel. */
+export const DEFAULT_LOCATION = "Gurugram, Haryana, India";
 
-const isWebUrl =(url: unknown): url is string => typeof url === "string" && /^https?:\/\//i.test(url);
+/** True for links such as https://www.youtube.com/ that open the platform's homepage instead of a profile. */
+function isPlatformHomepage(url: string) {
+  try {
+    const { pathname, search } = new URL(url);
+    return pathname === "/" && !search && /(^|\/\/|\.)(instagram|youtube|facebook|linkedin|twitter|x)\.com/i.test(url);
+  } catch {
+    return true;
+  }
+}
+
+const isWebUrl = (url: unknown): url is string => typeof url === "string" && /^https?:\/\//i.test(url);
 
 export function toSocialLinks(links: ApiSocialLinks | undefined): SocialLink[] {
   if (!links) return [];
   const list = Array.isArray(links) ? links : Object.entries(links).map(([platform, url]) => ({ platform, url }));
-  return list.filter((link) => isWebUrl(link.url));
+  return list.filter((link) => isWebUrl(link.url) && !isPlatformHomepage(link.url));
 }
 
 /** Contact details from the admin panel. Anything left blank there, or an unreachable API, uses the defaults above. */
@@ -60,12 +64,12 @@ export function useSiteSettings() {
     phone,
     phoneHref: `tel:${phone.replace(/[^\d+]/g, "")}`,
     socialLinks,
-    /** Instagram, YouTube, WhatsApp, Facebook — admin-panel URL when set, otherwise a fallback. */
+    /** Admin-panel URLs. A platform with no profile URL is null, and its icon is hidden. */
     brandSocialLinks: {
-      instagram: findSocial("instagram") ?? DEFAULT_SOCIAL_URLS.instagram,
-      youtube: findSocial("youtube") ?? DEFAULT_SOCIAL_URLS.youtube,
+      instagram: findSocial("instagram") ?? DEFAULT_INSTAGRAM,
+      youtube: findSocial("youtube") ?? null,
       whatsapp: findSocial("whatsapp") ?? `https://wa.me/${whatsappDigits}`,
-      facebook: findSocial("facebook") ?? DEFAULT_SOCIAL_URLS.facebook,
+      facebook: findSocial("facebook") ?? null,
     },
     address: settings?.address?.trim() || null,
     mapsUrl: isWebUrl(mapsUrl) ? mapsUrl : null,

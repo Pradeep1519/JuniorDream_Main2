@@ -12,8 +12,12 @@ export interface CourseProjectDetail {
 export interface CourseEmiOption {
   label: string;
   months: number;
+  /** Regular monthly instalment. */
   amount: number;
-  perMonthDisplay: string;
+  /** Final instalment. Absorbs the rounding, so the instalments always add up to exactly the course fee. */
+  lastAmount: number;
+  /** Full schedule, e.g. "₹8,750/month × 4" or "₹11,667/month × 2, then ₹11,666". */
+  scheduleDisplay: string;
 }
 
 export interface CourseFee {
@@ -45,7 +49,7 @@ export interface ProfessionalCourse {
   emiRule?: string;
 }
 
-export const professionalCourses: ProfessionalCourse[] = [
+const courseCatalog: Omit<ProfessionalCourse, "emiOptions" | "emiRule">[] = [
   {
     id: "data-science-analytics",
     slug: "data-science-analytics",
@@ -77,11 +81,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Basic computer literacy and school-level math are enough. Python, SQL, and statistics are taught from the ground up.",
     targetRoles: ["Data Analyst", "Business Analyst", "Product Analyst", "Junior Data Scientist"],
     fee: { amount: 35000, display: "₹35,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 5834, perMonthDisplay: "₹5,834/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 11667, perMonthDisplay: "₹11,667/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Foundations",
@@ -166,11 +165,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Python basics and a strong interest in logic and problem solving. A bridge module is included for learners who need it.",
     targetRoles: ["ML Engineer", "AI Engineer", "Applied Scientist", "Computer Vision / NLP Engineer"],
     fee: { amount: 42000, display: "₹42,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 7000, perMonthDisplay: "₹7,000/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 14000, perMonthDisplay: "₹14,000/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Math & Python for ML",
@@ -246,11 +240,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Python basics are helpful, and a bridge module is included for learners who are new to AI tooling.",
     targetRoles: ["GenAI Engineer", "AI Application Developer", "LLM Engineer", "AI Automation Engineer"],
     fee: { amount: 45000, display: "₹45,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 7500, perMonthDisplay: "₹7,500/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 15000, perMonthDisplay: "₹15,000/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "LLM Foundations",
@@ -326,11 +315,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "No advanced coding experience is required. Basic digital literacy and a willingness to build are enough.",
     targetRoles: ["Frontend Developer", "Backend Developer", "Full Stack Developer", "Product Engineer"],
     fee: { amount: 36000, display: "₹36,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 6000, perMonthDisplay: "₹6,000/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 12000, perMonthDisplay: "₹12,000/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Web Foundations",
@@ -406,11 +390,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Comfort with basic computer systems and willingness to learn operations, automation, and networking concepts.",
     targetRoles: ["Cloud Engineer", "DevOps Engineer", "Platform Engineer", "Infrastructure Analyst"],
     fee: { amount: 32000, display: "₹32,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 5334, perMonthDisplay: "₹5,334/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 10667, perMonthDisplay: "₹10,667/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Core Cloud Fundamentals",
@@ -486,11 +465,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "No prior .NET experience is necessary. Basic programming understanding helps, but the curriculum is beginner-friendly.",
     targetRoles: ["Backend Developer", ".NET Developer", "Application Developer", "Cloud Application Engineer"],
     fee: { amount: 34000, display: "₹34,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 5667, perMonthDisplay: "₹5,667/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 11333, perMonthDisplay: "₹11,333/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "C# & .NET Foundations",
@@ -566,11 +540,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Some coding familiarity is helpful, but the course focuses on building strong fundamentals from the ground up.",
     targetRoles: ["Software Engineer", "Product Engineer", "Junior Engineer", "Backend/Frontend Engineer"],
     fee: { amount: 26000, display: "₹26,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 4334, perMonthDisplay: "₹4,334/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 8667, perMonthDisplay: "₹8,667/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Problem Solving",
@@ -645,11 +614,6 @@ export const professionalCourses: ProfessionalCourse[] = [
     prerequisites: "Basic software familiarity is enough. The curriculum is beginner-friendly and practical.",
     targetRoles: ["QA Engineer", "Automation Tester", "Manual Tester", "Product Quality Analyst"],
     fee: { amount: 22000, display: "₹22,000" },
-    emiOptions: [
-      { label: "6-Month EMI", months: 6, amount: 3667, perMonthDisplay: "₹3,667/month" },
-      { label: "3-Month Fast Track", months: 3, amount: 7334, perMonthDisplay: "₹7,334/month" },
-    ],
-    emiRule: "EMI closes 2 months before the program ends — the final 2 months are EMI-free.",
     phases: [
       {
         title: "Quality Foundations",
@@ -694,6 +658,41 @@ export const professionalCourses: ProfessionalCourse[] = [
     ],
   },
 ];
+
+/** The EMI plan closes this many months before the program ends. */
+const EMI_FREE_MONTHS = 2;
+const FAST_TRACK_MONTHS = 3;
+
+const formatRupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+
+export const getDurationMonths = (duration?: string) => Number(/^(\d+)\s*months?$/i.exec(duration ?? "")?.[1] ?? 0);
+
+function createEmiOption(label: string, fee: number, months: number): CourseEmiOption {
+  const amount = Math.ceil(fee / months);
+  const lastAmount = fee - amount * (months - 1);
+  const scheduleDisplay = lastAmount === amount
+    ? `${formatRupees(amount)}/month × ${months}`
+    : `${formatRupees(amount)}/month × ${months - 1}, then ${formatRupees(lastAmount)}`;
+  return { label, months, amount, lastAmount, scheduleDisplay };
+}
+
+/** Payment plans come from the fee and duration, so they can never outlast the course or exceed its fee. */
+function withPaymentPlans(course: (typeof courseCatalog)[number]): ProfessionalCourse {
+  const emiMonths = getDurationMonths(course.duration) - EMI_FREE_MONTHS;
+  if (!course.fee || emiMonths < 2) return course;
+
+  const emiOptions = [createEmiOption(`${emiMonths}-Month EMI`, course.fee.amount, emiMonths)];
+  if (emiMonths > FAST_TRACK_MONTHS) {
+    emiOptions.push(createEmiOption(`${FAST_TRACK_MONTHS}-Month Fast Track`, course.fee.amount, FAST_TRACK_MONTHS));
+  }
+  return {
+    ...course,
+    emiOptions,
+    emiRule: `EMI closes ${EMI_FREE_MONTHS} months before the program ends — the final ${EMI_FREE_MONTHS} months are EMI-free. Instalments add up to exactly the course fee.`,
+  };
+}
+
+export const professionalCourses: ProfessionalCourse[] = courseCatalog.map(withPaymentPlans);
 
 export function getProfessionalCourseBySlug(slug: string) {
   if (slug === "data-analyst") {

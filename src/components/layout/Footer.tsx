@@ -115,10 +115,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4 - Connect */}
+          {/* Col 4 - Legal and Connect */}
           <div>
             <div className="text-[10px] tracking-[0.35em] uppercase font-bold text-white mb-6" style={sans}>
-              Connect
+              Legal
             </div>
             <ul className="space-y-3 mb-8">
               {footerLinks.legal.map((item) => {
@@ -149,6 +149,9 @@ export function Footer() {
                 );
               })}
             </ul>
+            <div className="text-[10px] tracking-[0.35em] uppercase font-bold text-white mb-3" style={sans}>
+              Connect
+            </div>
             {/* 44px tap targets around 20px icons (JD_UI_009) */}
             <div className="-ml-3 flex flex-wrap items-center">
               <BrandSocialLinks className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" />

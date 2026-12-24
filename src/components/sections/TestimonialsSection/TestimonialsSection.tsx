@@ -10,6 +10,8 @@ const MIN_ITEMS_PER_HALF = 8;
 const SECONDS_PER_CARD = 7;
 
 export function TestimonialsSection() {
+  if (testimonials.length === 0) return null;
+
   const repeats = Math.max(1, Math.ceil(MIN_ITEMS_PER_HALF / Math.max(testimonials.length, 1)));
   const half = Array.from({ length: repeats }, () => testimonials).flat();
   // Two identical halves: animating to -50% lands exactly where it started -> seamless loop.
@@ -22,7 +24,7 @@ export function TestimonialsSection() {
         <SectionTitle
           label="Testimonials"
           title="What Our Students <em>Say</em>"
-          description="Real stories from students who have transformed their lives through our programs."
+          description="Real stories from Junior Dream students and parents."
         />
       </Container>
       <div className="testimonials-marquee mt-12" style={style}>

@@ -148,9 +148,9 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
     { q: "What projects will I build?", a: course.projectsDetailed?.length ? `Projects include ${course.projectsDetailed.map((project) => project.title.toLowerCase()).join(", ")}.` : `Projects include ${course.projects.join(", ")}.` },
     { q: "Will I get mentor support?", a: "Yes — mentor support is built into the program for doubts, project feedback, and career-direction conversations." },
     { q: "Can I speak with a mentor before applying?", a: "Yes. You can schedule a focused 20-minute mentor conversation before deciding — it helps you compare the track with your goals and readiness." },
-    { q: "What is the course fee?", a: course.fee ? `${course.fee.display} total. ${course.emiOptions?.map((e) => `${e.label}: ${e.perMonthDisplay} × ${e.months} months`).join(". ")}. ${course.emiRule ?? ""}` : "Ask your mentor for the current fee breakdown." },
+    { q: "What is the course fee?", a: course.fee ? `${course.fee.display} total. ${course.emiOptions?.map((e) => `${e.label}: ${e.scheduleDisplay}`).join(". ")}. ${course.emiRule ?? ""}` : "Ask your mentor for the current fee breakdown." },
     { q: "How do I apply?", a: "Use the Apply Now button on this page to start the Professional Application Form." },
-    { q: "Is a certificate provided?", a: "The certificate issuer, completion criteria, and accreditation details are not finalized in the published course information. Please confirm these in writing before enrolling." },
+    { q: "Is a certificate provided?", a: "Our team will confirm the certificate for this program, including who issues it and what you need to complete, before you enroll." },
     { q: "Does Junior Dream guarantee placement?", a: "No. Placement support may be available to enrolled learners, but course completion does not guarantee a job, company, salary, or hiring timeline. The employer makes the final hiring decision." },
   ];
 
@@ -223,9 +223,9 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                     <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-white/65">EMI available</p>
                     <div className="mt-3 space-y-3">
                       {course.emiOptions.map((emi) => (
-                        <div key={emi.label} className="flex items-center justify-between rounded-[14px] border border-white/10 bg-white/5 px-4 py-3">
+                        <div key={emi.label} className="flex items-center justify-between gap-3 rounded-[14px] border border-white/10 bg-white/5 px-4 py-3">
                           <span className="text-xs font-medium uppercase tracking-[0.06em] text-white/60">{emi.label}</span>
-                          <span className="text-sm font-medium">{emi.perMonthDisplay}</span>
+                          <span className="text-right text-sm font-medium">{emi.scheduleDisplay}</span>
                         </div>
                       ))}
                     </div>
@@ -665,7 +665,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                 {course.emiOptions.map((emi) => (
                   <div key={emi.label} className="rounded-[18px] border border-black/10 bg-[#F8F8F6] p-4">
                     <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">{emi.label}</p>
-                    <p className="mt-1.5 text-base font-medium text-black/80">{emi.perMonthDisplay} × {emi.months} months</p>
+                    <p className="mt-1.5 text-base font-medium text-black/80">{emi.scheduleDisplay}</p>
                   </div>
                 ))}
               </div>

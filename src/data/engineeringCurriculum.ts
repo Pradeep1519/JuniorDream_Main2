@@ -59,6 +59,9 @@ export interface EngineeringCourseVariant {
   fee: string;
   originalFee?: string;
   features: string[];
+  /** What this plan adds over the one below it. */
+  planSummary: string;
+  planHighlights: string[];
   isPopular?: boolean;
 }
 
@@ -69,8 +72,8 @@ const commonCoreFeatures = [
   "Printable notes & practice sheets",
 ];
 
-const mentorshipFeature = "Free weekly mentorship from MNC industry professionals (TCS, American Express & more)";
-const parentPortalFeature = "Parent Portal access — track attendance, marks & progress";
+const mentorshipFeature = "Free weekly mentorship from industry professionals";
+const parentPortalFeature = "Parent Portal (coming soon) — attendance, marks & progress";
 
 export const engineeringBatches: EngineeringBatch[] = [
   {
@@ -435,7 +438,7 @@ export const engineeringBatches: EngineeringBatch[] = [
       "Industry Mentorship Certificate",
     ],
     outcomes:
-      "Portfolio-ready projects, MNC-mentor guidance, and strong prep for JEE + tech careers.",
+      "Portfolio-ready projects, industry-mentor guidance, and strong prep for JEE + tech careers.",
     shortDescription:
       "A high-impact engineering preparation track for Classes 11 and 12 focused on advanced concepts, projects, and career readiness.",
     description:
@@ -587,6 +590,24 @@ export const engineeringBatches: EngineeringBatch[] = [
   },
 ];
 
+function describePlan(tier: Tier, batch: EngineeringBatch) {
+  if (tier.id === "essential") {
+    return {
+      planSummary: "The core plan: live classes, recorded lectures, weekly doubt-clearing, and practice sheets.",
+      planHighlights: ["Live classes", "Recorded lectures", "Monthly progress report"],
+    };
+  }
+  if (tier.id === "advantage") {
+    return {
+      planSummary: "Everything in Essential, plus free weekly mentorship and monthly assessment tests.",
+      planHighlights: ["Weekly mentorship", "Monthly tests", "Parent Portal (coming soon)"],
+    };
+  }
+  const advantage = batch.tiers.find((item) => item.id === "advantage");
+  const extras = tier.features.filter((feature) => !advantage?.features.includes(feature));
+  return { planSummary: "Everything in Advantage, plus one-to-one support and the extras below.", planHighlights: extras };
+}
+
 export const engineeringCourseCatalog: EngineeringCourseVariant[] = engineeringBatches.flatMap((batch) =>
   batch.classes.flatMap((classNumber) =>
     batch.tiers.map((tier) => ({
@@ -620,6 +641,7 @@ export const engineeringCourseCatalog: EngineeringCourseVariant[] = engineeringB
       fee: tier.monthlyFee,
       originalFee: tier.originalMonthlyFee,
       features: tier.features,
+      ...describePlan(tier, batch),
       isPopular: tier.highlight,
     })),
   ),
@@ -627,7 +649,5 @@ export const engineeringCourseCatalog: EngineeringCourseVariant[] = engineeringB
 
 export const BATCH_CYCLE = {
   startMonth: "September",
-  endMonth: "February",
-  note: "Fees are billed monthly, September through February. No lump-sum payment required.",
 };
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Link } from "react-router";
 import { usePrograms } from "@/lib/catalog";
+import { streams } from "@/data/streams";
 
 interface ProgramTab {
   id: string;
@@ -20,7 +21,7 @@ const programsData = [
     title: "Engineering Excellence",
     subtitle: "JEE Advanced + Tech Careers",
     target: "JEE Advanced, 20+ Tech Specializations",
-    mentors: "Amazon SDE-II, Google L4, Microsoft Engineers",
+    mentors: "Working software and technology professionals",
     subFields: [
       "Software Development",
       "Data Engineering",
@@ -36,7 +37,7 @@ const programsData = [
       "System design foundations",
       "Internship pipelines",
     ],
-    outcomes: "Portfolio development, MNC internship placements, top-100 JEE ranks",
+    outcomes: "Build a project portfolio, prepare for JEE, and get ready for technology careers",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop&auto=format",
   },
   {
@@ -45,7 +46,7 @@ const programsData = [
     title: "Civil Services Leadership",
     subtitle: "IAS / IPS / UPSC CSE",
     target: "UPSC CSE (Prelims, Mains, Interview)",
-    mentors: "Serving/Retired IAS, IPS, IRS Officers",
+    mentors: "To be announced at launch",
     subFields: [
       "SDM / ASP (Entry Level)",
       "DM / SP (Mid Level)",
@@ -59,7 +60,7 @@ const programsData = [
       "Personality test simulations",
       "Governance case studies",
     ],
-    outcomes: "85%+ Prelims clearance rate, interview shortlists",
+    outcomes: "Build a strong base for UPSC Prelims, Mains, and the interview",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=500&fit=crop&auto=format",
   },
   {
@@ -68,7 +69,7 @@ const programsData = [
     title: "Medical Foundations",
     subtitle: "NEET UG / AIIMS / JIPMER",
     target: "NEET UG, AIIMS, JIPMER",
-    mentors: "AIIMS, Apollo, Fortis Consultants (4+ years)",
+    mentors: "To be announced at launch",
     subFields: [
       "Radiology",
       "Cardiology",
@@ -86,7 +87,7 @@ const programsData = [
       "Medical ethics",
       "Mock NEET environment",
     ],
-    outcomes: "Top 100 NEET ranks, AIIMS shortlists",
+    outcomes: "Build a strong base for NEET UG and a career in medicine",
     image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=500&fit=crop&auto=format",
   },
 ];
@@ -125,6 +126,7 @@ export function ProgramsSection() {
   const mono = { fontFamily: "'Space Mono', 'JetBrains Mono', 'Courier New', monospace" } as const;
 
   const active = tabs[activeTab] ?? tabs[0];
+  const comingSoon = streams.some((stream) => stream.id === active.id && !stream.active);
 
   return (
     <section className="bg-[#FAFAFA]" style={{ paddingTop: 100, paddingBottom: 120 }}>
@@ -225,6 +227,14 @@ export function ProgramsSection() {
                 >
                   {active.subtitle}
                 </p>
+                {comingSoon && (
+                  <span
+                    className="mt-3 inline-block border border-black/15 px-3 py-1 uppercase text-black/60"
+                    style={{ ...sans, fontSize: "0.62rem", letterSpacing: "0.12em" }}
+                  >
+                    Coming soon
+                  </span>
+                )}
               </div>
 
               {active.details && <>
@@ -315,7 +325,7 @@ export function ProgramsSection() {
                   className="block uppercase tracking-wider text-black/55 mb-1"
                   style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                 >
-                  Outcomes
+                  {comingSoon ? "Program goals (not launched yet)" : "Program goals"}
                 </span>
                 <span style={{ ...sans, fontSize: "0.8rem", color: "rgba(0,0,0,0.7)", lineHeight: 1.5 }}>
                   {active.details.outcomes}

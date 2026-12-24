@@ -27,6 +27,9 @@ interface ChatMessage {
   recommendations?: CourseRecommendation[];
 }
 
+const GREETING_SEEN_KEY = "junior-dream-ai-greeting-seen";
+const GREETING_MS = 6000;
+
 const emptyProfile = (sourcePage: string): CounsellorProfile => ({
   language: "en",
   userType: "unknown",
@@ -49,6 +52,10 @@ export function AICounsellor() {
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === "undefined") return false;
     return !window.sessionStorage.getItem("junior-dream-ai-intro-seen");
+  });
+  const [showGreeting, setShowGreeting] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !window.sessionStorage.getItem(GREETING_SEEN_KEY);
   });
   const [hasIntroduced, setHasIntroduced] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -94,6 +101,22 @@ export function AICounsellor() {
     }, 3200);
     return () => window.clearTimeout(introTimer);
   }, [showIntro]);
+
+  const dismissGreeting = () => {
+    window.sessionStorage.setItem(GREETING_SEEN_KEY, "true");
+    setShowGreeting(false);
+  };
+
+  // Shown once per visit, then hidden so it never stays on top of page content (JD_UI_042).
+  useEffect(() => {
+    if (!showGreeting) return;
+    if (open) {
+      dismissGreeting();
+      return;
+    }
+    const greetingTimer = window.setTimeout(dismissGreeting, GREETING_MS);
+    return () => window.clearTimeout(greetingTimer);
+  }, [open, showGreeting]);
 
   useEffect(() => {
     setProfile((previous) => ({ ...previous, sourcePage: location.pathname }));
@@ -273,9 +296,14 @@ export function AICounsellor() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-[#111111] text-2xl shadow-lg" aria-hidden="true">🧒</div>
             </div>
           )}
-          <div className="hidden max-w-[190px] rounded-2xl border border-black/10 bg-white px-4 py-3 text-xs leading-5 text-black/70 shadow-xl sm:block">
-            <span className="font-medium text-black">Hi, I’m Junior Dream AI.</span><br />Find the right course with me.
-          </div>
+          {showGreeting && (
+            <div className="relative hidden max-w-[210px] rounded-2xl border border-black/10 bg-white py-3 pl-4 pr-9 text-xs leading-5 text-black/70 shadow-xl sm:block">
+              <span className="font-medium text-black">Hi, I’m Junior Dream AI.</span><br />Find the right course with me.
+              <button type="button" onClick={dismissGreeting} aria-label="Close greeting" className="absolute right-1 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-black/50 transition hover:bg-black/5 hover:text-black">
+                <X size={14} aria-hidden="true" />
+              </button>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => setOpen(true)}

@@ -13,8 +13,7 @@ export function CTASection() {
             Ready to Start Your <em>Journey?</em>
           </h2>
           <p className="text-foreground/60 mt-4 max-w-xl mx-auto" style={sans}>
-            Join thousands of students who have transformed their lives through our mentorship
-            and education programs.
+            Join 500+ students learning through our mentorship and education programs.
           </p>
           <div className="flex flex-wrap gap-4 justify-center mt-8">
             <Button href="/apply" size="lg">

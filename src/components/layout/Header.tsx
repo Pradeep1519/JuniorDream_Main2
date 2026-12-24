@@ -264,7 +264,7 @@ export function Header() {
                 <div className="w-12 flex-shrink-0" aria-hidden="true" />
               ) : (isProfessional ? hasProfessionalAccess : profile) ? (
                 <UserAccountMenu profile={profile!} enrollment={enrollment} signOutUser={signOutUser} navigateHome={() => navigate(isProfessional ? "/professional" : "/")} isProfessional={isProfessional} compact />
-              ) : (
+              ) : !menuOpen && (
                 <Link
                   to={isProfessional ? PROFESSIONAL_LOGIN_ROUTE : "/login"}
                   className="no-underline flex-shrink-0"
@@ -283,7 +283,8 @@ export function Header() {
                   Login
                 </Link>
               )}
-              {isPhone ? (
+              {/* The open menu has its own Login, Apply and site-switch buttons (JD_UI_040). */}
+              {menuOpen ? null : isPhone ? (
                 <button
                   type="button"
                   onClick={handleModeSwitch}
@@ -410,7 +411,7 @@ export function Header() {
             >
               {modeSwitchLabel}
             </button>
-            <Link
+            {!(isProfessional ? hasProfessionalAccess : profile) && <Link
               to={isProfessional ? PROFESSIONAL_LOGIN_ROUTE : "/login"}
               className="no-underline mt-2"
               style={{
@@ -425,7 +426,7 @@ export function Header() {
               }}
             >
               Login
-            </Link>
+            </Link>}
             <Link
               to={(isProfessional ? hasProfessionalAccess : profile) ? (isProfessional ? PROFESSIONAL_DASHBOARD_ROUTE : "/dashboard") : (isProfessional ? PROFESSIONAL_APPLICATION_ROUTE : "/apply")}
               className="no-underline mt-4"

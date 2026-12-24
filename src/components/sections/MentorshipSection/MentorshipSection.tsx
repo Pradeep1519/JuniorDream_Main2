@@ -3,7 +3,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { SectionTitle } from "@/components/common/SectionTitle";
 import { MentorCard } from "./MentorCard";
-import { mentors } from "@/data/mentors";
+import { mentors as allMentors } from "@/data/mentors";
+
+// The section stays hidden until real profiles replace the placeholders.
+const mentors = allMentors.filter((mentor) => !mentor.placeholder);
 
 const GAP_PX = 24;
 
@@ -24,6 +27,7 @@ export function MentorshipSection() {
     return () => window.removeEventListener("resize", update);
   }, []);
 
+  const hasMentors = mentors.length > 0;
   const maxIndex = Math.max(0, mentors.length - perView);
   const slideCount = maxIndex + 1;
 
@@ -34,6 +38,8 @@ export function MentorshipSection() {
 
   const goPrev = () => setIndex((current) => Math.max(0, current - 1));
   const goNext = () => setIndex((current) => Math.min(maxIndex, current + 1));
+
+  if (!hasMentors) return null;
 
   const cardBasis = `calc((100% - ${(perView - 1) * GAP_PX}px) / ${perView})`;
   const offset = `calc(-${index} * (100% + ${GAP_PX}px) / ${perView})`;

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ChevronDown, CircleHelp } from "lucide-react";
 import { Link } from "react-router";
 import { Container } from "@/components/common/Container";
-import { professionalCourses } from "@/data/professionalCourses";
+import { getDurationMonths, professionalCourses } from "@/data/professionalCourses";
 
 type FAQItem = { id: string; question: string; answer: ReactNode };
 type FAQGroup = { title: string; description: string; items: FAQItem[] };
@@ -12,8 +12,13 @@ const coursePriceRows = professionalCourses.map((course) => ({
   name: course.title,
   duration: course.duration ?? "See course page",
   fee: course.fee?.display ?? "Contact us for current fees",
-  emi: course.emiOptions?.map((option) => option.perMonthDisplay).join(" or ") ?? "See course page",
+  emi: course.emiOptions?.map((option) => `${option.label}: ${option.scheduleDisplay}`).join(" · ") ?? "See course page",
 }));
+
+const courseMonths = professionalCourses.map((course) => getDurationMonths(course.duration)).filter(Boolean);
+const durationRange = `${Math.min(...courseMonths)} to ${Math.max(...courseMonths)} months`;
+
+const contactLink = <Link to="/professional/contact" className="text-black underline underline-offset-4">Contact the team</Link>;
 
 const groups: FAQGroup[] = [
   {
@@ -43,28 +48,28 @@ const groups: FAQGroup[] = [
       {
         id: "duration-curriculum",
         question: "How long are the programs, and what will I study?",
-        answer: <>Listed program durations currently range from 4 to 8 months. Each course page contains its phase-by-phase curriculum, technologies, and project outlines. Review the individual syllabus for the exact topics and pacing before you enroll.</>,
+        answer: <>Programs run for {durationRange}, depending on the course. Each course page contains its phase-by-phase curriculum, technologies, and project outlines. Review the individual syllabus for the exact topics and pacing before you enroll.</>,
       },
       {
         id: "projects",
         question: "Will I work on practical projects?",
-        answer: <>The course catalog includes project briefs and capstone ideas for each track, such as analytics dashboards, web applications, AI workflows, cloud deployments, and QA test suites. The project scope and feedback format depend on the program; ask the team what is included in your specific cohort.</>,
+        answer: <>The course catalog includes project briefs and capstone ideas for each track, such as analytics dashboards, web applications, AI workflows, cloud deployments, and QA test suites. The project scope depends on the program.</>,
       },
     ],
   },
   {
     title: "Fees & enrollment",
-    description: "Review the listed costs and confirm the terms that apply to your selected cohort before paying.",
+    description: "What each program costs, how you can pay, and what happens after you apply.",
     items: [
       {
         id: "course-fees",
         question: "What are the current listed course fees?",
-        answer: <><p className="m-0">These are the fees currently shown in the course catalog. Confirm the amount and any applicable terms with the team before making a payment.</p><div className="mt-4 divide-y divide-black/10 border-y border-black/10">{coursePriceRows.map((course) => <div key={course.name} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-center"><div><div className="text-sm font-medium text-black">{course.name}</div><div className="mt-1 text-xs text-black/50">{course.duration}</div></div><div className="text-left sm:text-right"><div className="text-sm font-medium text-black">{course.fee}</div><div className="mt-1 text-xs text-black/50">{course.emi}</div></div></div>)}</div><p className="mb-0 mt-3 text-xs leading-5 text-black/50">Monthly installment options are shown only where they are listed for that course. Final payment terms should be confirmed before enrollment.</p></>,
+        answer: <><p className="m-0">These are the current fees and payment plans for each program.</p><div className="mt-4 divide-y divide-black/10 border-y border-black/10">{coursePriceRows.map((course) => <div key={course.name} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-center"><div><div className="text-sm font-medium text-black">{course.name}</div><div className="mt-1 text-xs text-black/50">{course.duration}</div></div><div className="text-left sm:text-right"><div className="text-sm font-medium text-black">{course.fee}</div><div className="mt-1 text-xs text-black/50">{course.emi}</div></div></div>)}</div><p className="mb-0 mt-3 text-xs leading-5 text-black/50">The installments for each plan add up to exactly the course fee.</p></>,
       },
       {
         id: "emi",
         question: "Are installment or EMI options available?",
-        answer: <>Several course pages list full-payment and installment options. The catalog states that the listed EMI plan closes two months before the program ends, leaving the final two months EMI-free. Check the selected course page and confirm the exact schedule and total payable amount with the team before choosing a plan.</>,
+        answer: <>Yes. You can pay in full or in monthly installments. The EMI plan closes two months before the program ends, so the final two months are EMI-free, and the installments add up to exactly the course fee. Each course page shows its full schedule.</>,
       },
       {
         id: "application-process",
@@ -74,7 +79,7 @@ const groups: FAQGroup[] = [
       {
         id: "refunds",
         question: "What is the cancellation or refund policy?",
-        answer: <>A detailed cancellation and refund policy is not published in the course catalog. Please request the current written policy, including any deadlines or deductions, and read it before paying. We do not want you to rely on assumptions about refunds.</>,
+        answer: <>Applying is free: no payment is taken on the application form, so you can withdraw before paying at no cost. Our team will share the cancellation and refund terms for your program with you before you make a payment. {contactLink} if you would like them now.</>,
       },
       {
         id: "mentor-meeting",
@@ -90,12 +95,12 @@ const groups: FAQGroup[] = [
       {
         id: "mentorship",
         question: "What does mentor support include?",
-        answer: <>The professional site describes guidance around course fit, learning direction, project thinking, and career orientation. A fixed meeting cadence, one-to-one mentor assignment, and response-time commitment are not specified for every course. Ask the team to confirm the support available in your chosen program before enrolling.</>,
+        answer: <>Mentors help with course fit, learning direction, project feedback, doubts, and career orientation. The session schedule depends on your program and batch, and our team will share it with you before you enroll.</>,
       },
       {
         id: "schedule-format",
         question: "Are classes live, recorded, online, or in person?",
-        answer: <>The public course catalog describes curriculum and duration but does not consistently specify delivery format, weekly timetable, or recording access. Please get the format, cohort start date, weekly time commitment, and attendance expectations confirmed for your selected batch.</>,
+        answer: <>The class format, start date, and weekly timetable are set for each batch. Our team will share the schedule for your batch before you enroll. {contactLink} to ask about upcoming batches.</>,
       },
       {
         id: "job-outcomes",
@@ -120,12 +125,12 @@ const groups: FAQGroup[] = [
       {
         id: "certificate",
         question: "Will I receive a certificate, and is it accredited?",
-        answer: <>Certificate details and accreditation status are not specified in the published professional course information. Before enrolling, ask who issues the certificate, what completion criteria apply, and whether any external recognition is formally documented. Do not assume accreditation unless it is confirmed in writing.</>,
+        answer: <>Our team will confirm the certificate for your program before you enroll, including who issues it, what you need to complete, and whether it carries any external accreditation. {contactLink} for the details of a specific course.</>,
       },
       {
         id: "tools-costs",
         question: "Are software, cloud, or other tool costs included in the fee?",
-        answer: <>The catalog lists technologies used in the curriculum but does not say that paid software subscriptions, cloud usage, or exam fees are included. Ask for a written list of any required third-party tools and additional costs before you commit.</>,
+        answer: <>The course fee covers the program itself. Many of the tools we teach, such as Python and Git, are free to use. If your course needs a paid tool, cloud usage, or an external exam, our team will tell you the cost before you enroll.</>,
       },
     ],
   },
@@ -145,7 +150,7 @@ export function ProfessionalFAQ() {
                 Clear answers. Confident decisions.
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-black/60">
-                Explore the programs, understand the process, and know what to confirm before you commit. We keep published details distinct from policies that still need confirmation.
+                Explore the programs, understand the process, and see how fees, projects, and career support work.
               </p>
             </div>
             <div className="border-t border-black/15 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
