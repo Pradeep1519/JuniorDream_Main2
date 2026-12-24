@@ -1,0 +1,44 @@
+/* Infinite right-to-left testimonials marquee */
+.testimonials-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.testimonials-track {
+  display: flex;
+  width: max-content;
+  animation: testimonials-scroll var(--testimonials-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.testimonials-marquee:hover .testimonials-track,
+.testimonials-marquee:focus-within .testimonials-track {
+  animation-play-state: paused;
+}
+
+.testimonials-item {
+  flex: 0 0 auto;
+  width: min(360px, 80vw);
+  /* spacing via padding (not gap) so both halves are exactly equal width -> seamless loop */
+  padding-right: 1.5rem;
+}
+
+.testimonials-item > * {
+  height: 100%;
+}
+
+@keyframes testimonials-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-track {
+    animation: none;
+  }
+  .testimonials-marquee {
+    overflow-x: auto;
+  }
+}

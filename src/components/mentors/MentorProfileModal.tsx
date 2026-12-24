@@ -26,7 +26,7 @@ export function MentorProfileModal({ mentor, onClose }: MentorProfileModalProps)
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Mentor profile</div>
+            <div className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Mentor profile</div>
             <h2 id="mentor-profile-title" className="mt-2 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{mentor.name}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Close mentor profile" className="rounded-full p-2 text-black/50 transition hover:bg-black/5 hover:text-black">
@@ -48,7 +48,7 @@ export function MentorProfileModal({ mentor, onClose }: MentorProfileModalProps)
               {mentor.specialization.map((item) => <span key={item} className="rounded-full border border-black/10 bg-[#F8F8F8] px-3 py-1.5 text-xs text-black/60">{item}</span>)}
             </div>
             <div className="mt-6 border-t border-black/10 pt-5">
-              <div className="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/40">Professional perspective</div>
+              <div className="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/60">Professional perspective</div>
               <p className="mt-3 text-sm leading-7 text-black/70">{mentor.bio}</p>
             </div>
           </div>
@@ -56,15 +56,15 @@ export function MentorProfileModal({ mentor, onClose }: MentorProfileModalProps)
 
         <div className="mt-7 grid gap-4 border-t border-black/10 pt-6 sm:grid-cols-2">
           <div className="rounded-2xl bg-[#F8F8F8] p-4">
-            <div className="text-[0.62rem] uppercase tracking-[0.16em] text-black/40">How they guide learners</div>
+            <div className="text-[0.62rem] uppercase tracking-[0.16em] text-black/60">How they guide learners</div>
             <p className="mt-2 text-sm leading-6 text-black/65">{mentor.mentoringFocus}</p>
           </div>
           <div className="rounded-2xl bg-[#F8F8F8] p-4">
-            <div className="text-[0.62rem] uppercase tracking-[0.16em] text-black/40">Profile note</div>
+            <div className="text-[0.62rem] uppercase tracking-[0.16em] text-black/60">Profile note</div>
             <p className="mt-2 text-sm leading-6 text-black/65">
               {mentor.profileStatus ?? (mentor.verified ? "Verified industry profile" : "Profile details will be published after verification.")}
             </p>
-            {mentor.location && <div className="mt-3 text-xs uppercase tracking-[0.12em] text-black/45">{mentor.location}</div>}
+            {mentor.location && <div className="mt-3 text-xs uppercase tracking-[0.12em] text-black/60">{mentor.location}</div>}
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert, Clock, MessageCircle, X } from "lucide-react";
 import { saveContactSubmission } from "@/lib/contactSubmissions";
 import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
+import { useSiteSettings } from "@/lib/siteSettings";
 import { focusFirstInvalid, getEmailError, getNameError, verifyEmailDomain } from "@/lib/validation";
 
 const discussionTopics = [
@@ -15,6 +16,7 @@ const discussionTopics = [
 const fieldClass = "min-h-10 w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black outline-none transition focus:border-black/60 focus:ring-2 focus:ring-black/10";
 
 export function ProfessionalMentorMeetForm({ courseName, className = "", compact = false }: { courseName: string; className?: string; compact?: boolean }) {
+  const { email: supportEmail } = useSiteSettings();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
@@ -58,7 +60,7 @@ export function ProfessionalMentorMeetForm({ courseName, className = "", compact
         `Topics: ${topics.join(", ")}`,
       ].join("\n");
 
-      await saveContactSubmission({
+      await saveContactSubmission("professional", {
         name: name.trim(),
         email: email.trim().toLowerCase(),
         mobile: normalizedMobile,
@@ -147,7 +149,7 @@ export function ProfessionalMentorMeetForm({ courseName, className = "", compact
       </label>
       {attempted && !consent && <p className="mt-1 text-xs text-red-700">Please confirm consent to continue.</p>}
 
-      {error && <p role="alert" className="mt-4 flex items-start gap-2 text-sm text-red-700"><CircleAlert size={16} className="mt-0.5 shrink-0" aria-hidden="true" />We couldn’t send the request. Please retry, or email info@juniordream.com.</p>}
+      {error && <p role="alert" className="mt-4 flex items-start gap-2 text-sm text-red-700"><CircleAlert size={16} className="mt-0.5 shrink-0" aria-hidden="true" />We couldn’t send the request. Please retry, or email {supportEmail}.</p>}
 
       <button type="submit" disabled={submitting} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-black px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-white transition hover:bg-black/80 disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
         {submitting ? "Sending request…" : "Request a 20-minute meet"}
@@ -209,7 +211,7 @@ export function ProfessionalMentorMeetModal({
 
         <div className="grid gap-4 rounded-[20px] bg-[#efeeea] lg:grid-cols-[0.9fr_1.1fr]">
           <div className="order-2 rounded-[20px] border border-black/10 bg-[#efeeea] p-4 sm:p-5 lg:order-1">
-            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">
+            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">
               <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-black/20 bg-white/80 text-[0.55rem] text-black/60">◌</span>
               A useful first conversation
             </p>

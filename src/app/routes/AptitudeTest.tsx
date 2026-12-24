@@ -23,7 +23,7 @@ import type { AptitudeQuestion } from "@/data/aptitudeQuestions";
 import { saveAptitudeLead } from "@/lib/aptitudeLeads";
 import type { AptitudeLeadInput } from "@/lib/aptitudeLeads";
 import { getIndianMobileError, normalizeIndianMobile } from "@/lib/indianMobile";
-import { getNameError, getTextError } from "@/lib/validation";
+import { focusFirstInvalid, getNameError, getTextError } from "@/lib/validation";
 import "@/styles/aptitude-test.css";
 
 const TEST_DURATION_SECONDS = 10 * 60;
@@ -63,6 +63,7 @@ export function AptitudeTest() {
   const [lead, setLead] = useState<AptitudeLeadInput>(emptyLead);
   const [consent, setConsent] = useState(false);
   const [formError, setFormError] = useState("");
+  const [leadErrors, setLeadErrors] = useState<Partial<Record<"fullName" | "whatsappNumber" | "collegeName" | "yearOfStudy", string>>>({});
   const [savingLead, setSavingLead] = useState(false);
   const [questions, setQuestions] = useState<AptitudeQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -114,12 +115,16 @@ export function AptitudeTest() {
     if (captureLock.current) return;
     setFormError("");
     const normalizedNumber = normalizeIndianMobile(lead.whatsappNumber);
-    const leadError = getNameError(lead.fullName)
-      || getIndianMobileError(lead.whatsappNumber)
-      || getTextError(lead.collegeName, "Please enter your college name.")
-      || (lead.yearOfStudy ? "" : "Please select your year of study.");
-    if (leadError) {
-      setFormError(leadError);
+    // One red message under each field, like the Contact and Apply forms (JD_UI_035).
+    const errors = {
+      fullName: getNameError(lead.fullName),
+      whatsappNumber: getIndianMobileError(lead.whatsappNumber),
+      collegeName: getTextError(lead.collegeName, "Please enter your college name."),
+      yearOfStudy: lead.yearOfStudy ? "" : "Please select your year of study.",
+    };
+    setLeadErrors(errors);
+    if (Object.values(errors).some(Boolean)) {
+      focusFirstInvalid(event.currentTarget);
       return;
     }
     if (!consent) {
@@ -260,7 +265,7 @@ export function AptitudeTest() {
               <div><span className="aptitude-skill-dot aptitude-skill-dot--blue" /><span>Logical reasoning</span><strong>04</strong></div>
               <div><span className="aptitude-skill-dot aptitude-skill-dot--green" /><span>Verbal ability</span><strong>02</strong></div>
             </div>
-            <div className="aptitude-preview-card__note"><ShieldCheck size={14} aria-hidden="true" /><span>No account required</span><span className="aptitude-preview-card__note-divider">·</span><span>Start when you're ready</span></div>
+            <div className="aptitude-preview-card__note"><ShieldCheck size={14} aria-hidden="true" /><span>No sign-up required</span><span className="aptitude-preview-card__note-divider">·</span><span>Start when you're ready</span></div>
           </div>
         </section>
       )}
@@ -361,10 +366,10 @@ export function AptitudeTest() {
             <h2 id="aptitude-modal-title">Your scorecard starts here.</h2>
             <p className="aptitude-modal-intro">Share a few details so we can prepare your free practice test.</p>
             <form onSubmit={handleLeadSubmit} noValidate className="aptitude-lead-form">
-              <label>Full name<input autoFocus name="fullName" autoComplete="name" value={lead.fullName} onChange={(event) => setLead((previous) => ({ ...previous, fullName: event.target.value }))} minLength={2} maxLength={100} placeholder="Enter your full name" required /></label>
-              <label>WhatsApp number<div className="aptitude-phone-input"><span>+91</span><input name="whatsappNumber" type="tel" inputMode="numeric" autoComplete="tel-national" value={lead.whatsappNumber} onChange={(event) => setLead((previous) => ({ ...previous, whatsappNumber: normalizeIndianMobile(event.target.value) }))} maxLength={18} placeholder="10-digit number" required /></div></label>
-              <label>College name<input name="collegeName" value={lead.collegeName} onChange={(event) => setLead((previous) => ({ ...previous, collegeName: event.target.value }))} minLength={2} maxLength={150} placeholder="Your college or university" required /></label>
-              <label>Year of study<select name="yearOfStudy" value={lead.yearOfStudy} onChange={(event) => setLead((previous) => ({ ...previous, yearOfStudy: event.target.value }))} required><option value="" disabled>Select your current year</option>{yearsOfStudy.map((year) => <option key={year} value={year}>{year}</option>)}</select></label>
+              <label><span>Full name <span className="aptitude-required" aria-hidden="true">*</span></span><input autoFocus name="fullName" autoComplete="name" value={lead.fullName} onChange={(event) => { setLead((previous) => ({ ...previous, fullName: event.target.value })); setLeadErrors((previous) => ({ ...previous, fullName: "" })); }} minLength={2} maxLength={100} placeholder="Enter your full name" required aria-invalid={Boolean(leadErrors.fullName)} aria-describedby={leadErrors.fullName ? "aptitude-fullName-error" : undefined} />{leadErrors.fullName && <span id="aptitude-fullName-error" className="aptitude-field-error">{leadErrors.fullName}</span>}</label>
+              <label><span>WhatsApp number <span className="aptitude-required" aria-hidden="true">*</span></span><div className="aptitude-phone-input"><span>+91</span><input name="whatsappNumber" type="tel" inputMode="numeric" autoComplete="tel-national" value={lead.whatsappNumber} onChange={(event) => { setLead((previous) => ({ ...previous, whatsappNumber: normalizeIndianMobile(event.target.value) })); setLeadErrors((previous) => ({ ...previous, whatsappNumber: "" })); }} maxLength={18} placeholder="10-digit number" required aria-invalid={Boolean(leadErrors.whatsappNumber)} aria-describedby={leadErrors.whatsappNumber ? "aptitude-whatsapp-error" : undefined} /></div>{leadErrors.whatsappNumber && <span id="aptitude-whatsapp-error" className="aptitude-field-error">{leadErrors.whatsappNumber}</span>}</label>
+              <label><span>College name <span className="aptitude-required" aria-hidden="true">*</span></span><input name="collegeName" value={lead.collegeName} onChange={(event) => { setLead((previous) => ({ ...previous, collegeName: event.target.value })); setLeadErrors((previous) => ({ ...previous, collegeName: "" })); }} minLength={2} maxLength={150} placeholder="Your college or university" required aria-invalid={Boolean(leadErrors.collegeName)} aria-describedby={leadErrors.collegeName ? "aptitude-college-error" : undefined} />{leadErrors.collegeName && <span id="aptitude-college-error" className="aptitude-field-error">{leadErrors.collegeName}</span>}</label>
+              <label><span>Year of study <span className="aptitude-required" aria-hidden="true">*</span></span><select name="yearOfStudy" value={lead.yearOfStudy} onChange={(event) => { setLead((previous) => ({ ...previous, yearOfStudy: event.target.value })); setLeadErrors((previous) => ({ ...previous, yearOfStudy: "" })); }} required aria-invalid={Boolean(leadErrors.yearOfStudy)} aria-describedby={leadErrors.yearOfStudy ? "aptitude-year-error" : undefined}><option value="" disabled>Select your current year</option>{yearsOfStudy.map((year) => <option key={year} value={year}>{year}</option>)}</select>{leadErrors.yearOfStudy && <span id="aptitude-year-error" className="aptitude-field-error">{leadErrors.yearOfStudy}</span>}</label>
               <label className="aptitude-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required /><span>I agree to Junior Dream processing these details to provide my scorecard and contact me about placement preparation. Read our <Link to="/privacy" target="_blank">Privacy Policy</Link>.</span></label>
               {formError && <p className="aptitude-form-error" role="alert">{formError}</p>}
               <button type="submit" disabled={savingLead} className="aptitude-primary-button">{savingLead ? "Saving your details..." : "Continue to free test"} <ArrowRight size={16} aria-hidden="true" /></button>

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
 import { getProfessionalCourseBySlug } from "@/data/professionalCourses";
+import { useSiteSettings } from "@/lib/siteSettings";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { createProfessionalApplication } from "@/lib/professionalApplications";
 import type { PaymentPlan } from "@/lib/paymentService";
@@ -81,6 +82,7 @@ function getFieldError(field: keyof FormState, value: string) {
 // Reusable for every professional course — which course is used only depends on the ?course= slug.
 export function ProfessionalCourseApplicationForm() {
   const [searchParams] = useSearchParams();
+  const { email: supportEmail } = useSiteSettings();
   const navigate = useNavigate();
   const { user } = useAuth();
   const courseSlug = searchParams.get("course") ?? "";
@@ -128,7 +130,7 @@ export function ProfessionalCourseApplicationForm() {
   if (!courseSlug || !course) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-        <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Professional application</p>
+        <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Professional application</p>
         <h1 className="mt-4 text-3xl font-light text-black" style={serif}>Choose a course to apply for.</h1>
         <p className="mt-4 max-w-md text-sm leading-7 text-black/60">
           Pick a professional program first, then come back here with its "Apply now" button so we know exactly which course your application is for.
@@ -226,7 +228,7 @@ export function ProfessionalCourseApplicationForm() {
       });
     } catch (submitError) {
       console.error("Professional application could not be saved.", submitError);
-      setError("We couldn't submit your application. Please check your internet and try again, or contact us at info@juniordream.com.");
+      setError(`We couldn't submit your application. Please check your internet and try again, or contact us at ${supportEmail}.`);
     } finally {
       submitLock.current = false;
       setSubmitting(false);
@@ -238,7 +240,7 @@ export function ProfessionalCourseApplicationForm() {
       <div className="rounded-[28px] border border-[#F1EAE1] bg-[linear-gradient(180deg,#fffdfb_0%,#faf7f3_100%)] p-4 shadow-[0_16px_48px_rgba(20,18,16,0.02)] sm:p-6">
         <div className="flex flex-col gap-4 border-b border-[#F3EDE5] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/30">Professional application</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/55">Professional application</p>
             <h1 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={serif}>Applying for: {course.title}</h1>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#F0E7DF] bg-white/70 px-3 py-2 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/50 backdrop-blur-sm">
@@ -276,7 +278,7 @@ export function ProfessionalCourseApplicationForm() {
       <div className="rounded-[26px] border border-[#F2EAE2] bg-[linear-gradient(180deg,#ffffff_0%,#fbf9f7_100%)] p-5 shadow-[0_12px_32px_rgba(25,20,16,0.015)] sm:p-7">
         {step === 1 && (
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Step 1 of 4 — Basic information</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Step 1 of 4 — Basic information</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Full name" autoComplete="name" value={form.fullName} onChange={update("fullName")} onBlur={() => markTouched("fullName")} error={touched.fullName ? getFieldError("fullName", form.fullName) : ""} />
               <Field label="Email" type="email" autoComplete="email" value={form.email} onChange={update("email")} onBlur={() => markTouched("email")} error={touched.email ? getFieldError("email", form.email) : ""} />
@@ -291,7 +293,7 @@ export function ProfessionalCourseApplicationForm() {
 
         {step === 2 && (
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Step 2 of 4 — Education</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Step 2 of 4 — Education</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Current education level" value={form.educationLevel} onChange={update("educationLevel")} onBlur={() => markTouched("educationLevel")} error={touched.educationLevel ? getFieldError("educationLevel", form.educationLevel) : ""} placeholder="e.g. Final year, Graduate" />
               <Field label="College / University" value={form.college} onChange={update("college")} onBlur={() => markTouched("college")} error={touched.college ? getFieldError("college", form.college) : ""} />
@@ -305,9 +307,9 @@ export function ProfessionalCourseApplicationForm() {
 
         {step === 3 && (
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Step 3 of 4 — Course information</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Step 3 of 4 — Course information</p>
             <div className="mt-4 rounded-[18px] border border-[#EFE5DA] bg-[#F9F6F2] p-4">
-              <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">Applying for</p>
+              <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">Applying for</p>
               <p className="mt-1 text-base font-medium text-black">{course.title}</p>
             </div>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -322,7 +324,7 @@ export function ProfessionalCourseApplicationForm() {
 
         {step === 4 && (
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Step 4 of 4 — Confirmation</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Step 4 of 4 — Confirmation</p>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               <Summary label="Applicant" value={form.fullName} />
               <Summary label="Course" value={course.title} />
@@ -332,7 +334,7 @@ export function ProfessionalCourseApplicationForm() {
 
             {planOptions.length > 0 && (
               <div className="mt-6">
-                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Choose a payment option</p>
+                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Choose a payment option</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   {planOptions.map((plan) => {
                     const isSelected = selectedPlan === (plan.label === "Full Payment" ? "full" : plan.months);
@@ -379,7 +381,7 @@ export function ProfessionalCourseApplicationForm() {
         )}
       </div>
       <aside className="rounded-[24px] border border-[#F3EBE2] bg-[linear-gradient(180deg,#fffdfb_0%,#f9f6f2_100%)] p-5 lg:sticky lg:top-24">
-        <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-black/40">Your selected program</p>
+        <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-black/60">Your selected program</p>
         <h2 className="mt-3 text-lg font-medium text-black">{course.title}</h2>
         <dl className="mt-5 space-y-4">
           {course.duration && <Summary label="Duration" value={course.duration} />}
@@ -417,7 +419,7 @@ function Field({ label, value, onChange, onBlur, type = "text", inputMode, autoC
 function Summary({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">{label}</dt>
+      <dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">{label}</dt>
       <dd className="mt-1 text-sm text-black/75">{value}</dd>
     </div>
   );

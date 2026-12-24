@@ -22,6 +22,10 @@ export function EngineeringProgram() {
         batch.shortDescription,
         ...batch.highlights,
         ...batch.learningOutcomes,
+        // Curriculum topics and plan features, so searches like "Scratch" or "Python" work (JD_FUNC_025).
+        ...batch.curriculum.flatMap((module) => [module.title, ...module.items]),
+        ...batch.features,
+        `class ${batch.classNumber}`,
       ]
         .join(" ")
         .toLowerCase();
@@ -36,7 +40,7 @@ export function EngineeringProgram() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
-            <span className="mb-4 inline-block text-[0.68rem] font-medium uppercase tracking-[0.28em] text-black/40">
+            <span className="mb-4 inline-block text-[0.68rem] font-medium uppercase tracking-[0.28em] text-black/60">
               Engineering Excellence
             </span>
             <h1 className="m-0 text-4xl font-light leading-tight text-black md:text-5xl">
@@ -107,48 +111,68 @@ export function EngineeringProgram() {
             {filteredBatches.map((batch) => (
               <article
                 key={batch.id}
-                className="group min-w-0 overflow-hidden rounded-[26px] border border-black/10 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)]"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-black/10 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)]"
               >
                 <div className="overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={batch.image}
                     alt={batch.batchLevel}
                     className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
-                <div className="flex h-full flex-col p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <div className="mb-4 flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.15em] text-black/50">
                     <span>Class {batch.classNumber}</span>
                     <span>{batch.batchLevel}</span>
                   </div>
 
                   <h3 className="m-0 text-2xl font-light text-black">{batch.variantLabel}</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.16em] text-black/35">
+                  <p className="mt-2 text-xs uppercase tracking-[0.16em] text-black/55">
                     {batch.customName}
                   </p>
 
                   <p className="mt-4 text-sm leading-6 text-black/65">{batch.shortDescription}</p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  {/* Single row of pills: scrolls sideways when they don't fit, with a fade hinting at more */}
+                  <div
+                    className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 [&::-webkit-scrollbar]:hidden"
+                    style={{
+                      scrollbarWidth: "none",
+                      maskImage: "linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%)",
+                      WebkitMaskImage: "linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%)",
+                    }}
+                  >
                     {batch.highlights.slice(0, 3).map((highlight) => (
                       <span
                         key={highlight}
-                        className="rounded-full border border-black/10 bg-[#F7F7F7] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.08em] text-black/60"
+                        className="shrink-0 whitespace-nowrap rounded-full border border-black/10 bg-[#F7F7F7] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.08em] text-black/60"
                       >
                         {highlight}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-black/10 pt-4 text-xs text-black/55">
-                    <span>Duration</span>
-                    <span>{batch.duration}</span>
+
+                  <div className="mt-auto pt-5">
+                    <div className="flex items-baseline justify-between border-t border-black/10 pt-4">
+                      <span className="text-xs text-black/55">Fee</span>
+                      <span className="text-sm font-medium text-black">
+                        {batch.originalFee && <s className="mr-2 text-xs font-normal text-black/35">{batch.originalFee}</s>}
+                        {batch.fee}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between text-xs text-black/55">
+                      <span>Duration</span>
+                      <span>{batch.duration}</span>
+                    </div>
                   </div>
 
                   <Link
                     to={`/programs/engineering/class-${batch.classNumber}/${batch.id}`}
-                    className="mt-6 inline-flex items-center justify-center rounded-full bg-black px-4 py-3 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-black/90"
+                    className="mt-5 inline-flex items-center justify-center rounded-full bg-black px-4 py-3 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-black/90"
                   >
                     View Details →
                   </Link>

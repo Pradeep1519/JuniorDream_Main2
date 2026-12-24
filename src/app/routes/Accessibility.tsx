@@ -1,4 +1,5 @@
 import { Container } from "@/components/common/Container";
+import { SupportEmail, SupportPhone } from "@/components/common/SiteContact";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 const sans = { fontFamily: "'Inter', Helvetica, Arial, sans-serif" } as const;
@@ -21,7 +22,7 @@ export function Accessibility() {
     <Container className="py-20">
       <div className="max-w-[760px] mx-auto">
         <span
-          className="block uppercase tracking-widest text-black/35 mb-3"
+          className="block uppercase tracking-widest text-black/55 mb-3"
           style={{ ...sans, fontSize: "0.7rem", letterSpacing: "0.15em" }}
         >
           Legal
@@ -65,10 +66,8 @@ export function Accessibility() {
           <p>
             If you experience any difficulty accessing content on our website, or need
             application materials in an alternate format, please contact us at{" "}
-            <a href="mailto:info@juniordream.com" style={{ color: "#000", fontWeight: 500 }}>
-              info@juniordream.com
-            </a>{" "}
-            or +91 8448777696, and we'll do our best to help promptly.
+            <SupportEmail />{" "}
+            or <SupportPhone />, and we'll do our best to help promptly.
           </p>
         </Section>
       </div>

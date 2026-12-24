@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatedStat } from "@/components/common/CountUp";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -175,7 +176,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:py-20 lg:px-20 xl:px-28">
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Junior Dream · Professional Courses</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Junior Dream · Professional Courses</p>
               <h1 className="mt-5 text-4xl font-light leading-[1.05] text-black sm:text-5xl lg:text-[3.4rem]" style={serif}>{course.title}</h1>
               <p className="mt-4 max-w-xl text-xl font-light leading-snug text-black/75" style={serif}>{course.shortDescription}</p>
               <p className="mt-5 max-w-xl text-base leading-8 text-black/65">{course.description}</p>
@@ -205,21 +206,21 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
             {/* Premium Apply Course Card */}
             <div data-course-apply-card className="lg:sticky lg:top-24">
               <div className="rounded-[30px] border border-black/10 bg-[#121212] p-7 text-white shadow-[0_30px_70px_-30px_rgba(0,0,0,0.5)]">
-                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/45">{course.title}</p>
+                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">{course.title}</p>
                 <div className="mt-5 grid grid-cols-2 gap-5">
                   <div>
-                    <p className="m-0 flex items-center gap-1.5 text-[0.6rem] font-medium uppercase tracking-[0.12em] text-white/40"><Clock size={12} aria-hidden="true" /> Duration</p>
+                    <p className="m-0 flex items-center gap-1.5 text-[0.6rem] font-medium uppercase tracking-[0.12em] text-white/65"><Clock size={12} aria-hidden="true" /> Duration</p>
                     <p className="mt-1 text-base font-medium">{course.duration}</p>
                   </div>
                   <div>
-                    <p className="m-0 flex items-center gap-1.5 text-[0.6rem] font-medium uppercase tracking-[0.12em] text-white/40"><Wallet size={12} aria-hidden="true" /> Course fee</p>
+                    <p className="m-0 flex items-center gap-1.5 text-[0.6rem] font-medium uppercase tracking-[0.12em] text-white/65"><Wallet size={12} aria-hidden="true" /> Course fee</p>
                     <p className="mt-1 text-base font-medium">{course.fee?.display ?? "Ask your mentor"}</p>
                   </div>
                 </div>
 
                 {course.emiOptions && course.emiOptions.length > 0 && (
                   <div className="mt-5 border-t border-white/10 pt-5">
-                    <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-white/40">EMI available</p>
+                    <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-white/65">EMI available</p>
                     <div className="mt-3 space-y-3">
                       {course.emiOptions.map((emi) => (
                         <div key={emi.label} className="flex items-center justify-between rounded-[14px] border border-white/10 bg-white/5 px-4 py-3">
@@ -263,7 +264,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
       <section className="border-b border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-6 lg:px-20 xl:px-28">
-          <p className="mb-2 text-center text-[0.58rem] font-medium uppercase tracking-[0.18em] text-black/40">Tools covered in the course curriculum</p>
+          <p className="mb-2 text-center text-[0.58rem] font-medium uppercase tracking-[0.18em] text-black/60">Tools covered in the course curriculum</p>
           <div className="overflow-hidden rounded-[22px] border border-black/10 bg-[#F8F8F6]">
             <p className="sr-only">Curriculum tools include: {platformStack.join(", ")}.</p>
             <div aria-hidden="true" className="course-tools-track flex overflow-hidden">
@@ -301,12 +302,12 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
             <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
               <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                 <div>
-                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">{course.title} · {course.duration}</p>
+                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">{course.title} · {course.duration}</p>
                   <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Try 3 free demo classes. Enroll only if you feel it is right for you.</h2>
                   <p className="mt-4 max-w-xl text-base leading-7 text-black/65">Experience the learning flow, teaching approach, and tools before making a decision. Attend the demo first; there is no pressure to enroll during the classes.</p>
                 </div>
                 <div className="rounded-[24px] border border-black/10 bg-[#F8F8F6] p-5">
-                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">Demo promise</p>
+                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">Demo promise</p>
                   <ul className="mt-4 space-y-3 text-sm leading-6 text-black/70">
                     {demoHighlights.map((item) => (
                       <li key={item} className="flex items-start gap-2"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-black/60" aria-hidden="true" />{item}</li>
@@ -323,7 +324,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
         <Reveal className="mt-10">
           <section id="course-transparency" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Proof you can review before enrolling</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Proof you can review before enrolling</p>
             <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>See the learning plan. Try the teaching. Ask the hard questions.</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-black/60">Make your decision using the course details available today—not job guarantees or unverified success claims.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -345,7 +346,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
         <Reveal className="mt-10">
           <section id="course-comparison" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Choose the learning style that fits you</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Choose the learning style that fits you</p>
             <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Self-learning or a structured course?</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-black/60">Both can work. The difference is how much of the structure, feedback, and accountability you want to arrange yourself.</p>
             <div className="mt-6 overflow-x-auto rounded-[20px] border border-black/10">
@@ -380,7 +381,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">What you'll be able to do</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">What you'll be able to do</p>
             <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {outcomeCards.map((item) => (
                 <div key={item} className="rounded-[20px] border border-black/10 bg-[#F8F8F6] p-5">
@@ -394,7 +395,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">How the course works</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">How the course works</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {courseSteps.map((step) => (
                 <div key={step} className="rounded-[18px] border border-black/10 bg-[#F8F8F6] p-4 text-sm font-medium text-black/75">{step}</div>
@@ -405,7 +406,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
 
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Tools & platforms used</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Tools & platforms used</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {platformStack.map((tool) => (
                 <span key={tool} className="rounded-full border border-black/10 bg-[#F8F8F6] px-3.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.08em] text-black/70">
@@ -427,10 +428,10 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
             </div>
 
             <div className="mt-6 grid gap-4 md:grid-cols-4">
-              {trustStats.map((stat) => (
+              {trustStats.map((stat, i) => (
                 <div key={stat.label} className="rounded-[20px] border border-black/10 bg-[#F8F8F6] p-4">
-                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">{stat.label}</p>
-                  <p className="mt-2 text-2xl font-medium text-black">{stat.value}</p>
+                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{stat.label}</p>
+                  <p className="mt-2 text-2xl font-medium text-black"><AnimatedStat value={stat.value} delay={i * 150} /></p>
                   <p className="mt-2 text-sm leading-6 text-black/60">{stat.detail}</p>
                 </div>
               ))}
@@ -441,7 +442,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Why this track works */}
         <Reveal className="mt-10">
           <section id="course-overview" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-9">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Why this track works</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Why this track works</p>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {[
                 { title: "Career-aligned learning", text: `The course roadmap connects learning to its listed career directions: ${course.targetRoles?.join(", ") ?? course.title}.` },
@@ -467,7 +468,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                 { label: "Skill level", value: "Beginner-friendly" },
               ].map((item) => (
                 <div key={item.label} className="rounded-[18px] border border-black/10 bg-[#F8F8F6] p-4">
-                  <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">{item.label}</p>
+                  <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">{item.label}</p>
                   <p className="mt-1.5 text-sm font-medium text-black/80">{item.value}</p>
                 </div>
               ))}
@@ -479,7 +480,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {course.phases && (
           <Reveal className="mt-10">
             <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Your learning timeline</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Your learning timeline</p>
               <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>A clear, {course.phases.length}-phase path from foundations to a capstone outcome.</h2>
               <div className="relative mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="absolute left-0 right-0 top-[18px] hidden h-px bg-black/10 lg:block" aria-hidden="true" />
@@ -489,7 +490,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-4 text-base font-medium text-black">{phase.title}</h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-black/40">{phase.duration}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-black/60">{phase.duration}</p>
                   </div>
                 ))}
               </div>
@@ -501,7 +502,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {course.phases && (
           <Reveal className="mt-10">
             <section id="curriculum" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-              <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40"><BookOpen size={13} aria-hidden="true" /> Curriculum</p>
+              <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60"><BookOpen size={13} aria-hidden="true" /> Curriculum</p>
               <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>What You'll Learn</h2>
               <div className="mt-6 space-y-3">
                 {course.phases.map((phase, index) => {
@@ -515,7 +516,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
                         aria-expanded={isOpen}
                       >
                         <span>
-                          <span className="block text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">Module {String(index + 1).padStart(2, "0")} · {phase.duration}</span>
+                          <span className="block text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">Module {String(index + 1).padStart(2, "0")} · {phase.duration}</span>
                           <span className="mt-1 block text-lg font-medium text-black">{phase.title}</span>
                         </span>
                         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-black transition-transform ${isOpen ? "rotate-180" : ""}`}>
@@ -540,7 +541,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Skills */}
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Skills you'll build</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Skills you'll build</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {[...course.skills, ...course.technologies].map((item) => (
                 <span key={item} className="rounded-full border border-black/10 px-3.5 py-2 text-xs font-medium uppercase tracking-[0.06em] text-black/70" style={{ backgroundColor: course.accent }}>
@@ -555,7 +556,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {course.projectsDetailed && (
           <Reveal className="mt-10">
             <section id="projects" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Learn by building</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Learn by building</p>
               <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Learn → Practice → Build → Review → Present</h2>
               <div className="mt-7 grid gap-5 lg:grid-cols-3">
                 {course.projectsDetailed.map((project, index) => {
@@ -578,7 +579,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Learning journey */}
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Learning journey</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Learning journey</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {learningJourney.map((step, index) => (
                 <div key={step} className="rounded-[20px] border border-black/10 bg-[#F8F8F6] p-5">
@@ -593,7 +594,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Mentor support */}
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Mentor support</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Mentor support</p>
             <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Your Mentor. Your Questions. Your Direction.</h2>
             <ul className="mt-6 grid gap-3 text-sm leading-6 text-black/65 sm:grid-cols-2 lg:grid-cols-3">
               {["Doubt support", "Project guidance", "Career discussions", "Learning roadmap", "Industry perspective", "Project feedback", "Skill-gap discussion"].map((item) => (
@@ -615,7 +616,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <section className="h-full rounded-[30px] border border-black/10 bg-white p-7 md:p-9">
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Who is this course for?</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Who is this course for?</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {course.whoFor.map((item, index) => {
                   const Icon = whoForIcons[index % whoForIcons.length];
@@ -635,7 +636,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
           </Reveal>
           <Reveal>
             <section className="h-full rounded-[30px] border border-black/10 bg-white p-7 md:p-9">
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Who can join?</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Who can join?</p>
               <h3 className="mt-3 text-lg font-medium text-black">Prerequisites</h3>
               <p className="mt-2 text-sm leading-7 text-black/65">{course.prerequisites}</p>
               <h3 className="mt-5 text-lg font-medium text-black">First phase focus</h3>
@@ -647,7 +648,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Course duration + fee */}
         <Reveal className="mt-10">
           <section id="course-investment" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40"><Wallet size={13} aria-hidden="true" /> Course investment</p>
+            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60"><Wallet size={13} aria-hidden="true" /> Course investment</p>
             <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="m-0 text-2xl font-medium text-black">{course.fee?.display ?? "Ask your mentor"}</p>
@@ -663,7 +664,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {course.emiOptions.map((emi) => (
                   <div key={emi.label} className="rounded-[18px] border border-black/10 bg-[#F8F8F6] p-4">
-                    <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">{emi.label}</p>
+                    <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">{emi.label}</p>
                     <p className="mt-1.5 text-base font-medium text-black/80">{emi.perMonthDisplay} × {emi.months} months</p>
                   </div>
                 ))}
@@ -697,7 +698,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* Career direction */}
         <Reveal className="mt-10">
           <section id="course-faq" className="scroll-mt-32 rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40"><TrendingUp size={13} aria-hidden="true" /> Career direction</p>
+            <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60"><TrendingUp size={13} aria-hidden="true" /> Career direction</p>
             <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Where Can This Track Take You?</h2>
             <div className="mt-6 flex flex-wrap gap-2.5">
               {course.targetRoles?.map((role) => (
@@ -719,7 +720,7 @@ export function DataAnalystCourse({ courseSlug }: DataAnalystCourseProps) {
         {/* FAQ */}
         <Reveal className="mt-10">
           <section className="rounded-[30px] border border-black/10 bg-white p-7 md:p-10">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">FAQ</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">FAQ</p>
             <h2 className="mt-3 text-2xl font-light leading-tight text-black sm:text-3xl" style={serif}>Frequently asked questions.</h2>
             <div className="mt-6 space-y-3">
               {faqItems.map((item, index) => {

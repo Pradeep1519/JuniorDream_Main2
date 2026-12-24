@@ -8,6 +8,7 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { SiteTransitionProvider } from "@/components/layout/SiteTransitionProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { ProfessionalLayout } from "@/components/layout/ProfessionalLayout";
+import { RouteTitle } from "@/components/layout/RouteTitle";
 import { PROFESSIONAL_FORGOT_PASSWORD_ROUTE, PROFESSIONAL_LOGIN_ROUTE, PROFESSIONAL_SIGNUP_ROUTE } from "@/lib/professionalRoutes";
 
 function VercelObservability() {
@@ -25,9 +26,9 @@ const Home = lazy(() => import("@/app/routes/Home").then((module) => ({ default:
 const About = lazy(() => import("@/app/routes/About").then((module) => ({ default: module.About })));
 const Career = lazy(() => import("@/app/routes/Career").then((module) => ({ default: module.Career })));
 const Programs = lazy(() => import("@/app/routes/Programs").then((module) => ({ default: module.Programs })));
-const EngineeringProgram = lazy(() => import("@/app/routes/EngineeringProgram").then((module) => ({ default: module.EngineeringProgram })));
+const ProgramDetail = lazy(() => import("@/app/routes/ProgramDetail").then((module) => ({ default: module.ProgramDetail })));
+const CourseDetail = lazy(() => import("@/app/routes/CourseDetail").then((module) => ({ default: module.CourseDetail })));
 const ClassDetail = lazy(() => import("@/app/routes/ClassDetail").then((module) => ({ default: module.ClassDetail })));
-const ComingSoon = lazy(() => import("@/app/routes/ComingSoon").then((module) => ({ default: module.ComingSoon })));
 const Mentorship = lazy(() => import("@/app/routes/Mentorship").then((module) => ({ default: module.Mentorship })));
 const StudentStories = lazy(() => import("@/app/routes/StudentStories").then((module) => ({ default: module.StudentStories })));
 const FAQ = lazy(() => import("@/app/routes/FAQ").then((module) => ({ default: module.FAQ })));
@@ -60,7 +61,8 @@ const TestWorkspace = lazy(() => import("@/app/routes/TestWorkspace").then((modu
 function App() {
   return (
     <BrowserRouter>
-      <VercelObservability />
+      {__ON_VERCEL__ && <VercelObservability />}
+      <RouteTitle />
       <AuthProvider>
         <ScrollToTop />
         <Splash />
@@ -72,10 +74,10 @@ function App() {
               <Route path="about" element={<About />} />
               <Route path="career" element={<Career />} />
               <Route path="programs" element={<Programs />} />
-              <Route path="programs/engineering" element={<EngineeringProgram />} />
               <Route path="programs/engineering/:classSlug/:batchSlug" element={<ClassDetail />} />
               <Route path="programs/engineering/:batchId" element={<ClassDetail />} />
-              <Route path="programs/:streamId" element={<ComingSoon />} />
+              <Route path="programs/:streamId" element={<ProgramDetail />} />
+              <Route path="courses/:courseSlug" element={<CourseDetail />} />
               <Route path="mentorship" element={<Mentorship />} />
               <Route path="stories" element={<StudentStories />} />
               <Route path="faq" element={<FAQ />} />

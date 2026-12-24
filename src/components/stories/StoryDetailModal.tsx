@@ -28,7 +28,7 @@ export function StoryDetailModal({ story, onClose }: StoryDetailModalProps) {
         <div className="mt-7 grid gap-6 sm:grid-cols-[220px_1fr]">
           <img src={story.image} alt="Student story placeholder" className="aspect-[4/5] w-full rounded-2xl object-cover" />
           <div>
-            <div className="text-sm uppercase tracking-[0.14em] text-black/45">{story.classLabel} · {story.category}</div>
+            <div className="text-sm uppercase tracking-[0.14em] text-black/60">{story.classLabel} · {story.category}</div>
             <p className="mt-5 text-base leading-8 text-black/65">{story.journey}</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-[#F5F5F2] p-4"><div className="stories-eyebrow">Project</div><p className="mt-2 text-sm leading-6 text-black/60">{story.project}</p></div>

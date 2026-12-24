@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /student-portal
+Disallow: /application-success
+Disallow: /professional/dashboard
+Disallow: /test-workspace
+
+Sitemap: https://juniordream.com/sitemap.xml

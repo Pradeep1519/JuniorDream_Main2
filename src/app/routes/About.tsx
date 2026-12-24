@@ -1,25 +1,18 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpen, Brain, Compass, Lightbulb, MessageCircle, Users } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router";
 import { Container } from "@/components/common/Container";
+import { TeamSection } from "@/components/sections/TeamSection/TeamSection";
+import { ApproachTimeline } from "@/components/sections/ApproachTimeline/ApproachTimeline";
+import { LearningJourney } from "@/components/sections/LearningJourney/LearningJourney";
 import { engineeringBatches } from "@/data/engineeringCurriculum";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 const sans = { fontFamily: "'Inter', Helvetica, Arial, sans-serif" } as const;
 
-const approachSteps = [
-  { number: "01", title: "Understand", description: "Start with the learner’s class, current understanding, questions, and interests.", icon: Compass },
-  { number: "02", title: "Build foundations", description: "Strengthen school concepts and the fundamentals needed for the next stage.", icon: BookOpen },
-  { number: "03", title: "Explore", description: "Connect familiar subjects with age-appropriate technology and engineering ideas.", icon: Lightbulb },
-  { number: "04", title: "Practice", description: "Use guided exercises, coding tasks, and projects where they are part of the selected batch.", icon: Brain },
-  { number: "05", title: "Reflect and grow", description: "Notice what is becoming clearer and where a learner may need another explanation or attempt.", icon: Users },
-];
-
-const journeySteps = ["Discover", "Understand", "Learn", "Practice", "Build", "Reflect", "Grow"];
-
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="m-0 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-black/40">{children}</p>;
+  return <p className="m-0 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-black/60">{children}</p>;
 }
 
 function openAICounsellor() {
@@ -117,21 +110,7 @@ export function About() {
             <h2 className="mt-4 text-3xl font-light leading-tight sm:text-4xl" style={serif}>From understanding a concept to using it with confidence.</h2>
             <p className="mt-4 text-sm leading-7 text-black/55 sm:text-base" style={sans}>The emphasis and activities differ by batch; this is the learning direction that connects them.</p>
           </div>
-          <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-            {approachSteps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.number} className="border-t border-black/15 pt-4">
-                  <div className="flex items-center justify-between text-black/35">
-                    <span className="text-xs">{step.number}</span>
-                    <Icon size={17} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-6 text-lg font-medium">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-black/55">{step.description}</p>
-                </div>
-              );
-            })}
-          </div>
+          <ApproachTimeline />
         </Container>
       </section>
 
@@ -151,7 +130,7 @@ export function About() {
               <article key={batch.id} className="min-w-0 overflow-hidden border border-black/10 bg-white">
                 <img src={batch.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                 <div className="p-5 sm:p-6">
-                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/40">Classes {batch.classRange}</p>
+                  <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/60">Classes {batch.classRange}</p>
                   <h3 className="mt-2 text-2xl font-light" style={serif}>{batch.batchLevel}</h3>
                   <p className="mt-3 text-sm leading-6 text-black/60">{batch.shortDescription}</p>
                   <p className="mt-4 border-t border-black/10 pt-4 text-xs leading-5 text-black/55">
@@ -217,23 +196,7 @@ export function About() {
         </Container>
       </section>
 
-      <section className="py-14 md:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>The learning journey</Eyebrow>
-            <h2 className="mt-4 text-3xl font-light leading-tight sm:text-4xl" style={serif}>Small steps make progress easier to see.</h2>
-          </div>
-          <ol className="mt-9 grid list-none gap-0 p-0 sm:grid-cols-2 lg:grid-cols-7">
-            {journeySteps.map((step, index) => (
-              <li key={step} className="relative border-l border-black/15 py-3 pl-5 sm:border-l-0 sm:border-t sm:pl-0 sm:pr-4 sm:pt-5">
-                <span className="absolute -left-[5px] top-4 h-2 w-2 rounded-full bg-black sm:-top-[5px] sm:left-0" aria-hidden="true" />
-                <span className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/35">0{index + 1}</span>
-                <h3 className="mt-2 text-lg font-medium">{step}</h3>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <LearningJourney />
 
       <section className="bg-[#111111] py-14 text-white md:py-20">
         <Container className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
@@ -275,6 +238,8 @@ export function About() {
           </div>
         </Container>
       </section>
+
+      <TeamSection audience="academic" />
 
       <section className="bg-black py-14 text-white md:py-20">
         <Container>

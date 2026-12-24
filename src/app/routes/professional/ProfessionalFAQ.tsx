@@ -140,7 +140,7 @@ export function ProfessionalFAQ() {
         <Container className="py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-end">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Professional FAQ</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Professional FAQ</p>
               <h1 className="mt-4 max-w-4xl text-4xl font-light leading-tight text-black sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Clear answers. Confident decisions.
               </h1>
@@ -198,7 +198,7 @@ export function ProfessionalFAQ() {
         <Container className="py-12 md:py-16">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Next step</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Next step</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Take the time to choose well.</h2>
               <p className="mb-0 mt-3 max-w-xl text-sm leading-6 text-black/55">Compare the syllabi and ask the team to confirm any details that matter to your decision.</p>
             </div>

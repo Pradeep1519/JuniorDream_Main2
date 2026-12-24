@@ -1,0 +1,18 @@
+# Single-page app routing for Apache / Hostinger (JD_FUNC_006).
+# Real files and folders are served as-is; every other path loads index.html,
+# and React Router then shows the right page (or its own 404 page).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Never cache index.html, so a new deploy is picked up straight away.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

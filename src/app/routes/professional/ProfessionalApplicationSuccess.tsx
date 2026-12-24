@@ -36,14 +36,14 @@ export function ProfessionalApplicationSuccess() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-[#F5F5F2] text-black" aria-hidden="true">
           <Check size={26} strokeWidth={2} />
         </div>
-        <p className="mt-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Application confirmation</p>
+        <p className="mt-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Application confirmation</p>
         <h1 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={serif}>Application Submitted Successfully</h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-black/60">
           Course: <span className="font-medium text-black">{summary.courseName}</span>
         </p>
 
         <div className="mx-auto mt-7 max-w-md rounded-[20px] border border-black/10 bg-[#F8F8F6] p-5">
-          <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/40">Application ID</p>
+          <p className="m-0 text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/60">Application ID</p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
             <p className="m-0 break-all text-xl font-medium tracking-[0.06em] text-black">{summary.applicationId}</p>
             <button type="button" onClick={copyId} className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3 py-2 text-xs text-black/70 hover:border-black">
@@ -54,15 +54,15 @@ export function ProfessionalApplicationSuccess() {
 
         <dl className="mx-auto mt-6 grid max-w-md gap-4 text-left sm:grid-cols-2">
           {summary.courseDuration && (
-            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">Duration</dt><dd className="mt-1 text-sm text-black/75">{summary.courseDuration}</dd></div>
+            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">Duration</dt><dd className="mt-1 text-sm text-black/75">{summary.courseDuration}</dd></div>
           )}
           {summary.feeDisplay && (
-            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">Fee</dt><dd className="mt-1 text-sm text-black/75">{summary.feeDisplay}</dd></div>
+            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">Fee</dt><dd className="mt-1 text-sm text-black/75">{summary.feeDisplay}</dd></div>
           )}
           {summary.emiPlan && (
-            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">Payment plan</dt><dd className="mt-1 text-sm text-black/75">{summary.emiPlan}</dd></div>
+            <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">Payment plan</dt><dd className="mt-1 text-sm text-black/75">{summary.emiPlan}</dd></div>
           )}
-          <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/40">Payment status</dt><dd className="mt-1 text-sm capitalize text-black/75">{summary.paymentStatus}</dd></div>
+          <div><dt className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-black/60">Payment status</dt><dd className="mt-1 text-sm capitalize text-black/75">{summary.paymentStatus}</dd></div>
         </dl>
       </section>
 

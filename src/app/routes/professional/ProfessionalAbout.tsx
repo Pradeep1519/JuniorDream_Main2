@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpenText, BrainCircuit, CheckCircle2, Lightbulb, MessageSquareQuote, ShieldCheck, Target, TrendingUp, Users } from "lucide-react";
 import { Link } from "react-router";
 import { Container } from "@/components/common/Container";
+import { TeamSection } from "@/components/sections/TeamSection/TeamSection";
 
 const missionPoints = [
   "Practical skills instead of only theory",
@@ -81,7 +82,7 @@ export function ProfessionalAbout() {
         <Container className="py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Why Junior Dream exists</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Why Junior Dream exists</p>
               <h1 className="mt-4 max-w-4xl text-4xl font-light leading-tight text-black sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Building Skills for the Careers of Tomorrow.
               </h1>
@@ -100,7 +101,7 @@ export function ProfessionalAbout() {
             </div>
 
             <div className="rounded-[30px] border border-black/10 bg-white p-6 shadow-[0_25px_80px_rgba(0,0,0,0.05)] sm:p-7">
-              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">Professional learning built differently</p>
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">Professional learning built differently</p>
               <div className="mt-6 space-y-4">
                 {[
                   { icon: TrendingUp, label: "Structured learning", value: "Career-aligned roadmaps" },
@@ -127,7 +128,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Our mission</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Our mission</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             We help learners move beyond theoretical knowledge into practical, career-relevant capability.
           </h2>
@@ -148,7 +149,7 @@ export function ProfessionalAbout() {
       <section className="border-y border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Our approach</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Our approach</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               Learn. Practice. Build. Get guidance.
             </h2>
@@ -160,7 +161,7 @@ export function ProfessionalAbout() {
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
                   <Icon size={18} aria-hidden="true" />
                 </div>
-                <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">{title}</p>
+                <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{title}</p>
                 <h3 className="mt-3 text-xl font-light text-black">{title}</h3>
                 <p className="mt-2 text-sm leading-7 text-black/65">{text}</p>
               </div>
@@ -171,7 +172,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Industry-relevant learning</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Industry-relevant learning</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             Our professional courses are designed around practical skills and workflows relevant to today&apos;s technology and business environment.
           </h2>
@@ -190,7 +191,7 @@ export function ProfessionalAbout() {
         <div className="rounded-[30px] border border-black/10 bg-[#121212] p-8 text-white shadow-[0_30px_80px_rgba(0,0,0,0.14)] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">Mentorship</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">Mentorship</p>
               <h2 className="mt-3 max-w-xl text-3xl font-light text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Learn with guidance from industry experience.
               </h2>
@@ -221,7 +222,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Professional courses</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Professional courses</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             A career-focused catalog built for real-world relevance.
           </h2>
@@ -230,7 +231,7 @@ export function ProfessionalAbout() {
         <div className="grid gap-5 lg:grid-cols-2">
           {courseOverview.map(({ title, text }) => (
             <div key={title} className="rounded-[28px] border border-black/10 bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
-              <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">Career track</p>
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">Career track</p>
               <h3 className="mt-3 text-2xl font-light text-black">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-black/65">{text}</p>
             </div>
@@ -241,7 +242,7 @@ export function ProfessionalAbout() {
       <section className="border-y border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">What students actually get</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">What students actually get</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               Inside a Junior Dream Professional Course.
             </h2>
@@ -260,7 +261,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Transparency & trust</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Transparency & trust</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             We believe students should know exactly what they are signing up for.
           </h2>
@@ -269,7 +270,7 @@ export function ProfessionalAbout() {
         <div className="grid gap-5 lg:grid-cols-2">
           {promises.map(({ title, text }) => (
             <div key={title} className="rounded-[28px] border border-black/10 bg-[#F8F8F6] p-6">
-              <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">Transparency</p>
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">Transparency</p>
               <h3 className="mt-3 text-2xl font-light text-black">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-black/65">{text}</p>
             </div>
@@ -279,7 +280,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Why students choose Junior Dream</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Why students choose Junior Dream</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             Built around the learner, not just the syllabus.
           </h2>
@@ -298,10 +299,12 @@ export function ProfessionalAbout() {
         </div>
       </section>
 
+      <TeamSection audience="professional" />
+
       <section className="border-y border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Student journey</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Student journey</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               From exploration to professional readiness.
             </h2>
@@ -320,7 +323,7 @@ export function ProfessionalAbout() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">FAQ</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">FAQ</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             Questions students often ask before they begin.
           </h2>
@@ -345,7 +348,7 @@ export function ProfessionalAbout() {
         <div className="rounded-[30px] border border-black/10 bg-white p-8 shadow-[0_20px_60px_rgba(0,0,0,0.03)] sm:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Your career journey starts here</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Your career journey starts here</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Your Career Journey Starts With the Right Skills.
               </h2>

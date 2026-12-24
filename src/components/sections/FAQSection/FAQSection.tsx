@@ -83,7 +83,7 @@ export function FAQSection() {
       <section aria-labelledby="popular-questions-heading">
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
-            <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/40">Start here</p>
+            <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/60">Start here</p>
             <h2 id="popular-questions-heading" className="mt-2 text-2xl font-light text-black">Popular questions</h2>
           </div>
           <span className="hidden text-xs text-black/45 sm:block">Quick answers for families and learners</span>
@@ -105,7 +105,7 @@ export function FAQSection() {
 
       <section aria-labelledby="all-questions-heading">
         <div className="mb-5">
-          <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/40">Browse the knowledge center</p>
+          <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/60">Browse the knowledge center</p>
           <h2 id="all-questions-heading" className="mt-2 text-2xl font-light text-black">Find your answer</h2>
         </div>
 
@@ -160,7 +160,7 @@ export function FAQSection() {
           <Accordion type="multiple" value={openItems} onValueChange={setOpenItems} className="w-full">
             {groups.map((group) => (
               <div key={group.category} className="mb-8 last:mb-0">
-                <h3 className="mb-2 border-b border-black/10 pb-3 text-xs font-medium uppercase tracking-[0.16em] text-black/45">
+                <h3 className="mb-2 border-b border-black/10 pb-3 text-xs font-medium uppercase tracking-[0.16em] text-black/60">
                   {faqCategoryLabels[group.category] ?? group.category}
                 </h3>
                 {group.questions.map((item) => (

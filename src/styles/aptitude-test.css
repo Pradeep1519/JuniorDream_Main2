@@ -1540,3 +1540,23 @@
     animation: none;
   }
 }
+
+/* Inline field errors and required markers (JD_UI_035) */
+.aptitude-required {
+  color: #a3332b;
+}
+
+.aptitude-field-error {
+  display: block;
+  margin-top: 0.35rem;
+  color: #a3332b;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.aptitude-lead-form [aria-invalid="true"] {
+  border-color: #c9473d;
+}

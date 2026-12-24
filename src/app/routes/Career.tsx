@@ -12,7 +12,7 @@ const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 const sans = { fontFamily: "'Inter', Helvetica, Arial, sans-serif" } as const;
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="m-0 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-black/40">{children}</p>;
+  return <p className="m-0 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-black/60">{children}</p>;
 }
 
 export function Career() {
@@ -72,7 +72,7 @@ export function Career() {
   return (
     <div className="bg-white text-black">
       <section className="border-b border-black/10 bg-[#F5F5F2]">
-        <Container className="py-14 md:py-20">
+        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="max-w-2xl">
             <Eyebrow>Career Readiness</Eyebrow>
             <h1 className="mt-4 text-4xl font-light leading-tight sm:text-5xl" style={serif}>
@@ -91,6 +91,18 @@ export function Career() {
                 Our mentoring approach
               </Link>
             </div>
+          </div>
+
+          <div className="overflow-hidden border border-black/10 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+            <img
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80"
+              alt="Two learners working through code together on a laptop"
+              width={1200}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="h-64 w-full object-cover sm:h-80 lg:h-[440px]"
+            />
           </div>
         </Container>
       </section>
@@ -129,7 +141,7 @@ export function Career() {
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {engineeringBatches.map((batch) => (
               <div key={batch.id} className="border border-white/15 bg-white/[0.03] p-6">
-                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/40">
+                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/65">
                   Classes {batch.classRange}
                 </p>
                 <h3 className="mt-2 text-2xl font-light" style={serif}>{batch.batchLevel}</h3>

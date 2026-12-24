@@ -145,7 +145,7 @@ export function ProfessionalSignup() {
             <Link to="/professional/programs" className="mt-6 inline-flex w-fit items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-white/75 no-underline transition-colors hover:text-white">
               Browse professional courses <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <div className="mt-8 hidden items-center gap-2 border-t border-white/10 pt-5 text-[0.65rem] uppercase tracking-[0.12em] text-white/40 lg:mt-auto lg:flex">
+            <div className="mt-8 hidden items-center gap-2 border-t border-white/10 pt-5 text-[0.65rem] uppercase tracking-[0.12em] text-white/65 lg:mt-auto lg:flex">
               <BookOpen size={14} aria-hidden="true" /> Clear information. Thoughtful decisions.
             </div>
           </div>
@@ -217,7 +217,7 @@ export function ProfessionalSignup() {
                 </button>
               </form>
 
-              <div className="my-5 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/30"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
+              <div className="my-5 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/55"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
               <button type="button" disabled={googleSubmitting || submitting} onClick={handleGoogleSignUp} className="auth-google" title="Create an account with Google">
                 <span className="inline-flex items-center gap-3"><GoogleMark /> {googleSubmitting ? "Connecting..." : "Continue with Google"}</span>
               </button>

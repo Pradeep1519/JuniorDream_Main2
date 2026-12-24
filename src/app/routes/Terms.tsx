@@ -1,4 +1,5 @@
 import { Container } from "@/components/common/Container";
+import { SupportEmail, SupportPhone } from "@/components/common/SiteContact";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 const sans = { fontFamily: "'Inter', Helvetica, Arial, sans-serif" } as const;
@@ -21,7 +22,7 @@ export function Terms() {
     <Container className="py-20">
       <div className="max-w-[760px] mx-auto">
         <span
-          className="block uppercase tracking-widest text-black/35 mb-3"
+          className="block uppercase tracking-widest text-black/55 mb-3"
           style={{ ...sans, fontSize: "0.7rem", letterSpacing: "0.15em" }}
         >
           Legal
@@ -64,9 +65,7 @@ export function Terms() {
         <Section title="4. Refunds & Cancellations">
           <p>
             You may cancel your enrollment at any time by notifying us in writing at{" "}
-            <a href="mailto:info@juniordream.com" style={{ color: "#000", fontWeight: 500 }}>
-              info@juniordream.com
-            </a>
+            <SupportEmail />
             . Since fees are billed monthly rather than upfront, no refund is owed for future
             months once cancelled — you simply won't be billed going forward. Fees already paid
             for the current month are non-refundable, as classes for that month are already
@@ -109,10 +108,8 @@ export function Terms() {
         <Section title="9. Contact">
           <p>
             Questions about these terms can be directed to{" "}
-            <a href="mailto:info@juniordream.com" style={{ color: "#000", fontWeight: 500 }}>
-              info@juniordream.com
-            </a>{" "}
-            or +91 8448777696.
+            <SupportEmail />{" "}
+            or <SupportPhone />.
           </p>
         </Section>
       </div>

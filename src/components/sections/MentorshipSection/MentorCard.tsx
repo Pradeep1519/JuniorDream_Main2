@@ -9,7 +9,7 @@ export function MentorCard({ name, currentRole, specialization, image, placehold
   return (
     <div className="bg-white rounded-lg overflow-hidden border border-border group cursor-pointer transition-all hover:shadow-lg">
       <div className="aspect-square overflow-hidden">
-        <img src={image} alt="Mentor network placeholder" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src={image} alt="Mentor network placeholder" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="p-6">
         <h3 className="text-lg font-normal text-black" style={serif}>{name}</h3>

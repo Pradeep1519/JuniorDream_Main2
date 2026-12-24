@@ -23,6 +23,9 @@ pnpm install
 # or
 npm install
 
+# Create your environment file, then fill in the values
+cp .env.example .env
+
 # Start development server
 pnpm run dev
 # or
@@ -33,6 +36,12 @@ pnpm run build
 # or
 npm run build
 ```
+
+### Environment variables
+
+Endpoints and Firebase settings are read from `.env`, which is not committed. `.env.example` lists every name. Set the same names in the hosting dashboard before deploying: the build stops if any are missing.
+
+Everything starting with `VITE_` is visible in the browser, so never put a private secret there. Private secrets belong in the backend `.env`.
 
 ## 🔐 Applicant Accounts
 

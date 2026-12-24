@@ -60,12 +60,12 @@ export function ApplicationSuccess() {
       <div className="mx-auto max-w-3xl">
         <section className="account-enter border border-black/10 bg-white px-5 py-8 text-center sm:px-10 sm:py-11">
           <div className="account-success-mark mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-[#F5F5F2] text-black" aria-hidden="true"><Check size={26} strokeWidth={2} /></div>
-          <p className="mt-5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/40">Application confirmation</p>
+          <p className="mt-5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/60">Application confirmation</p>
           <h1 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{application.interest ? "Interest Registered" : "Application Submitted Successfully"}</h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-black/60">Thank you, {application.applicantName}. {application.interest ? "Your interest has been recorded." : "Your application has been received successfully. Application submission is not course enrollment."}</p>
 
           <div className="mx-auto mt-7 max-w-md border border-black/10 bg-[#F8F8F6] p-5 sm:p-6">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">{application.interest ? "Registration ID" : "Application ID"}</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">{application.interest ? "Registration ID" : "Application ID"}</p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
               <p className="m-0 break-all text-xl font-medium tracking-[0.08em] text-black sm:text-2xl">{application.applicationId}</p>
               <button type="button" onClick={copyId} className="inline-flex min-h-9 items-center gap-1.5 border border-black/15 bg-white px-3 py-2 text-xs text-black/70 hover:border-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" aria-label="Copy application ID">
@@ -115,7 +115,7 @@ export function ApplicationSuccess() {
 }
 
 function Summary({ label, value }: { label: string; value: string }) {
-  return <div><dt className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">{label}</dt><dd className="mb-0 mt-1 text-sm text-black/75">{value}</dd></div>;
+  return <div><dt className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{label}</dt><dd className="mb-0 mt-1 text-sm text-black/75">{value}</dd></div>;
 }
 
 function formatDate(value: unknown) {

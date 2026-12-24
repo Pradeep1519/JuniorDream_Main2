@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatedStat } from "@/components/common/CountUp";
 import { ArrowRight, BriefcaseBusiness, BrainCircuit, Building2, CheckCircle2, Cpu, ShieldCheck, Sparkles, TrendingUp, Users } from "lucide-react";
 import { collection, getDocs } from "firebase/firestore";
 import { Link } from "react-router";
@@ -96,7 +97,7 @@ export function ProfessionalCareer() {
         <Container className="py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Careers built for the AI era</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Careers built for the AI era</p>
               <h1 className="mt-4 max-w-4xl text-4xl font-light leading-tight text-black sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 AI is changing every career. We help you build the right edge.
               </h1>
@@ -116,7 +117,7 @@ export function ProfessionalCareer() {
             </div>
 
             <div className="rounded-[30px] border border-black/10 bg-white p-6 shadow-[0_25px_80px_rgba(0,0,0,0.05)] sm:p-7">
-              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">Why this matters</p>
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">Why this matters</p>
               <div className="mt-6 space-y-4">
                 <div className="rounded-[20px] border border-black/10 bg-[#F8F8F6] p-4">
                   <div className="flex items-center gap-3">
@@ -159,10 +160,10 @@ export function ProfessionalCareer() {
 
       <section className="border-b border-black/10 bg-white">
         <div className="mx-auto grid max-w-[1440px] gap-3 px-4 py-5 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-20 xl:px-28">
-          {careerStats.map((stat) => (
+          {careerStats.map((stat, i) => (
             <div key={stat.label} className="rounded-[20px] border border-black/10 bg-[#F8F8F6] px-4 py-5 text-center">
-              <p className="text-2xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stat.value}</p>
-              <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">{stat.label}</p>
+              <p className="text-2xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}><AnimatedStat value={stat.value} delay={i * 150} /></p>
+              <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -170,7 +171,7 @@ export function ProfessionalCareer() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">What makes the difference</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">What makes the difference</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             A premium learning experience built around career clarity, execution, and confidence.
           </h2>
@@ -192,7 +193,7 @@ export function ProfessionalCareer() {
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Career pathways</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Career pathways</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               Choose the track that matches your next move.
             </h2>
@@ -207,7 +208,7 @@ export function ProfessionalCareer() {
             <div key={category} className="rounded-[30px] border border-black/10 bg-[#F8F8F6] p-6 sm:p-8">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">{category}</p>
+                  <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">{category}</p>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-black/60">{categoryBlurb[category]}</p>
                 </div>
               </div>
@@ -233,7 +234,7 @@ export function ProfessionalCareer() {
 
       <section className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="rounded-[30px] border border-black/10 bg-black p-6 text-white sm:p-8">
-          <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">Hiring &amp; interview drives</p>
+          <p className="text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">Hiring &amp; interview drives</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight sm:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             Junior Dream places its own learners — and opens hiring opportunities for everyone else too.
           </h2>
@@ -254,7 +255,7 @@ export function ProfessionalCareer() {
         <div className="rounded-[30px] border border-black/10 bg-white p-8 shadow-[0_20px_60px_rgba(0,0,0,0.03)] sm:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Next step</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Next step</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Build the skills that make your next move feel intentional.
               </h2>

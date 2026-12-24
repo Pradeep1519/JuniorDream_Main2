@@ -1,4 +1,5 @@
 import { Container } from "@/components/common/Container";
+import { SupportEmail, SupportPhone } from "@/components/common/SiteContact";
 
 const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
 const sans = { fontFamily: "'Inter', Helvetica, Arial, sans-serif" } as const;
@@ -21,7 +22,7 @@ export function Privacy() {
     <Container className="py-20">
       <div className="max-w-[760px] mx-auto">
         <span
-          className="block uppercase tracking-widest text-black/35 mb-3"
+          className="block uppercase tracking-widest text-black/55 mb-3"
           style={{ ...sans, fontSize: "0.7rem", letterSpacing: "0.15em" }}
         >
           Legal
@@ -105,9 +106,7 @@ export function Privacy() {
           <p>
             You may request to review, correct, or delete the information we hold about your
             child at any time by contacting us at{" "}
-            <a href="mailto:info@juniordream.com" style={{ color: "#000", fontWeight: 500 }}>
-              info@juniordream.com
-            </a>
+            <SupportEmail />
             . We will respond within a reasonable timeframe.
           </p>
         </Section>
@@ -123,10 +122,8 @@ export function Privacy() {
         <Section title="8. Contact Us">
           <p>
             For any privacy-related questions, reach out at{" "}
-            <a href="mailto:info@juniordream.com" style={{ color: "#000", fontWeight: 500 }}>
-              info@juniordream.com
-            </a>{" "}
-            or +91 8448777696.
+            <SupportEmail />{" "}
+            or <SupportPhone />.
           </p>
         </Section>
       </div>

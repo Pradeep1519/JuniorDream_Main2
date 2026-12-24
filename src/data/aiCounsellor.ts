@@ -1,4 +1,4 @@
-import { engineeringBatches, engineeringCourseCatalog, EngineeringCourseVariant } from "./engineeringCurriculum";
+import { BATCH_CYCLE, engineeringBatches, engineeringCourseCatalog, EngineeringCourseVariant } from "./engineeringCurriculum";
 import { faqData, FAQItem } from "./faq";
 
 export type UserType = "parent" | "student" | "unknown";
@@ -218,21 +218,45 @@ export function buildKnowledgeReply(question: string, profile: CounsellorProfile
   const relevantFaqs = findRelevantKnowledge(question, pathname, profile);
   const currentClass = profile.classNumber ?? context.classLevel;
 
+  // "...and when does the batch start?" — answered alongside the main reply (JD_FUNC_024).
+  const asksStart = /(when|kab).*(start|begin|shuru)|start date|starting date|batch start|commence/i.test(lower);
+  const startNote = asksStart ? ` Batches start in ${BATCH_CYCLE.startMonth} and run through ${BATCH_CYCLE.endMonth}.` : "";
+
   if (/(fee|fees|price|cost|kitna|kitni|paisa|monthly fee)/i.test(lower)) {
     if (currentCourse) {
       return {
-        answer: `${currentCourse.variantLabel} is currently listed at ${currentCourse.fee}. The program duration is ${currentCourse.duration} and it runs through ${currentCourse.learningMode.toLowerCase()}.`,
+        answer: `${currentCourse.variantLabel} is currently listed at ${currentCourse.fee}. The program duration is ${currentCourse.duration} and it runs through ${currentCourse.learningMode.toLowerCase()}.${startNote}`,
         source: "course",
         shouldUse: true,
       };
     }
 
+    // A class and/or plan named in the question gets a short, specific answer instead of the whole fees FAQ.
+    const askedTier = (["essential", "advantage", "elite"] as const).find((tier) => lower.includes(tier));
+    const askedClass = extractClassNumber(question) ?? currentClass;
+    if (askedClass && askedTier) {
+      const variant = engineeringCourseCatalog.find((course) => course.classNumber === askedClass && course.variantName.toLowerCase() === askedTier);
+      if (variant) {
+        return { answer: `The Class ${askedClass} ${variant.variantName} plan (${variant.batchLevel}) is ${variant.fee}.${startNote}`, source: "course", shouldUse: true };
+      }
+    }
+    if (askedClass) {
+      const plans = engineeringCourseCatalog.filter((course) => course.classNumber === askedClass);
+      if (plans.length > 0) {
+        return { answer: `For Class ${askedClass} (${plans[0].batchLevel}): ${plans.map((plan) => `${plan.variantName} ${plan.fee}`).join(", ")}.${startNote}`, source: "batch", shouldUse: true };
+      }
+    }
+
     const bestMatch = relevantFaqs.find((item) => item.category === "fees" || item.keywords.some((word) => /(fee|fees|price|cost|monthly)/i.test(word)));
     if (bestMatch) {
-      return { answer: bestMatch.answer, source: "faq", shouldUse: true };
+      return { answer: `${bestMatch.answer}${startNote}`, source: "faq", shouldUse: true };
     }
 
     return { answer: "I can help compare the available plan options for the relevant class. Tell me the student’s class and I’ll share the exact fee plan that matches it.", source: "general", shouldUse: true };
+  }
+
+  if (asksStart && !/(duration|how long|months)/i.test(lower)) {
+    return { answer: startNote.trim(), source: "general", shouldUse: true };
   }
 
   if (/(duration|how long|time|months|kitna samay|kitna time)/i.test(lower)) {

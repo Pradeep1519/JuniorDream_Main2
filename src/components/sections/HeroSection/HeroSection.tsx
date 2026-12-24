@@ -142,8 +142,8 @@ export function HeroSection() {
             >
               <Link to="/" className="no-underline">
                 <img
-                  src="/assets/images/logos/logo.png"
-                  alt="Creative Arts Academy"
+                  src="/assets/images/logos/logo-680.webp"
+                  alt="Junior Dream Private Limited"
                   style={{
                     width: sidebarLogoSize,
                     height: "auto",
@@ -167,7 +167,8 @@ export function HeroSection() {
                 style={{
                   fontFamily: "'Space Mono', 'JetBrains Mono', 'Courier New', monospace",
                   writingMode: "vertical-rl",
-                  fontSize: "0.95rem",
+                  // Scales with window height so the whole line always fits (JD_UI_003R).
+                  fontSize: "clamp(0.55rem, 1.4vh, 0.95rem)",
                   fontWeight: 700,
                   letterSpacing: "0.25em",
                   color: `rgba(0, 0, 0, ${textOpacity * 0.99})`,
@@ -266,7 +267,7 @@ export function HeroSection() {
               {heroPanels.map((panel) => (
                 <div
                   key={panel.label}
-                  className="relative overflow-hidden cursor-pointer"
+                  className="relative overflow-hidden"
                   style={{
                     flex: 1,
                     minHeight: 200,
@@ -318,7 +319,7 @@ export function HeroSection() {
               {heroPanels.map((panel, i) => (
                 <div
                   key={panel.label}
-                  className="relative overflow-hidden cursor-pointer group"
+                  className="relative overflow-hidden group"
                   style={{
                     flex: hoveredCard === i ? "1.5 1 0%" : "1 1 0%",
                     transition: "flex 0.4s cubic-bezier(0.4, 0, 0.2, 1)",

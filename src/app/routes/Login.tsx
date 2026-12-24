@@ -135,7 +135,7 @@ export function Login() {
               {[
                 { title: "Application access", text: "Track your progress and stay updated." },
                 { title: "Course guidance", text: "Get matched to the right learning path." },
-                { title: "Secure profile", text: "Your details stay protected with Firebase auth." },
+                { title: "Secure profile", text: "Your details stay protected." },
                 { title: "Student portal", text: "Unlock enrollment updates and learning access." },
               ].map((item) => (
                 <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-4">
@@ -165,10 +165,10 @@ export function Login() {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F2] shadow-inner">
-                <img src="/assets/images/logos/logo.png" alt="Junior Dream" className="h-6 w-auto" />
+                <img src="/assets/images/logos/logo-256.webp" alt="Junior Dream" className="h-6 w-auto" />
               </div>
               <div>
-                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">Junior Dream</p>
+                <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">Junior Dream</p>
                 <p className="m-0 text-xs text-black/60">{getTimeGreeting()}</p>
               </div>
             </div>
@@ -178,7 +178,7 @@ export function Login() {
           {!isForgotPasswordRoute ? (
             <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               <div>
-                <p className="m-0 text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/40">Welcome back</p>
+                <p className="m-0 text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/60">Welcome back</p>
                 <h2 className="mt-3 text-3xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Sign in</h2>
                 <p className="mt-2 text-sm leading-6 text-black/55">Access your application, account details, and learning journey.</p>
               </div>
@@ -266,7 +266,7 @@ export function Login() {
                     <CheckCircle2 size={28} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="m-0 text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/40">Check your email</p>
+                    <p className="m-0 text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/60">Check your email</p>
                     <h2 className="mt-3 text-3xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Reset link sent</h2>
                     <p className="mt-2 text-sm leading-6 text-black/55">Password reset instructions have been sent to <span className="font-medium text-black">{email}</span>.</p>
                   </div>

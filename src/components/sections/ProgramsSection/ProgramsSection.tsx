@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Link } from "react-router";
+import { usePrograms } from "@/lib/catalog";
+
+interface ProgramTab {
+  id: string;
+  icon?: string;
+  title: string;
+  subtitle: string;
+  image?: string;
+  href: string;
+  details?: { target: string; mentors: string; subFields: string[]; curriculum: string[]; outcomes: string };
+}
 
 const programsData = [
   {
@@ -80,14 +91,40 @@ const programsData = [
   },
 ];
 
+const builtInTabs: ProgramTab[] = programsData.map(({ id, icon, title, subtitle, image, ...details }) => ({
+  id,
+  icon,
+  title,
+  subtitle,
+  image,
+  details,
+  href: `/programs/${id}`,
+}));
+
 export function ProgramsSection() {
   const [activeTab, setActiveTab] = useState(0);
+  const programs = usePrograms().body?.data ?? [];
+  // Programs added in the admin panel replace the built-in tabs.
+  const tabs: ProgramTab[] = programs.length > 0
+    ? programs.map((program) => {
+        const builtIn = builtInTabs.find((tab) => tab.id === program.slug);
+        return {
+          id: program.slug,
+          icon: builtIn?.icon,
+          title: program.name,
+          subtitle: program.short_description,
+          image: program.cover_image_url ?? builtIn?.image,
+          href: `/programs/${program.slug}`,
+          details: builtIn?.details,
+        };
+      })
+    : builtInTabs;
 
   const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
   const sans = { fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" } as const;
   const mono = { fontFamily: "'Space Mono', 'JetBrains Mono', 'Courier New', monospace" } as const;
 
-  const active = programsData[activeTab];
+  const active = tabs[activeTab] ?? tabs[0];
 
   return (
     <section className="bg-[#FAFAFA]" style={{ paddingTop: 100, paddingBottom: 120 }}>
@@ -95,7 +132,7 @@ export function ProgramsSection() {
         {/* ─── HEADER ─── */}
         <div className="text-center mb-16">
           <span
-            className="inline-block uppercase tracking-[0.2em] text-black/30 mb-4"
+            className="inline-block uppercase tracking-[0.2em] text-black/55 mb-4"
             style={{ ...mono, fontSize: "0.7rem", letterSpacing: "0.25em" }}
           >
             Our Programs
@@ -124,7 +161,7 @@ export function ProgramsSection() {
 
         {/* ─── TAB BUTTONS ─── */}
         <div className="flex justify-center gap-3 mb-14 flex-wrap">
-          {programsData.map((prog, i) => (
+          {tabs.map((prog, i) => (
             <button
               key={prog.id}
               onClick={() => setActiveTab(i)}
@@ -142,7 +179,7 @@ export function ProgramsSection() {
                 cursor: "pointer",
               }}
             >
-              {prog.icon} {prog.title.split(" ")[0]}
+              {prog.icon} {programs.length > 0 ? prog.title : prog.title.split(" ")[0]}
             </button>
           ))}
         </div>
@@ -150,17 +187,18 @@ export function ProgramsSection() {
         {/* ─── ACTIVE PROGRAM CONTENT ─── */}
         <div
           className="transition-all duration-700 ease-out"
-          key={activeTab}
+          key={active.id}
           style={{ opacity: 1, transform: "translateY(0)" }}
         >
           <div className="grid lg:grid-cols-[1fr_1fr] gap-12 max-w-[1100px] mx-auto">
             {/* Left - Image */}
-            <div className="aspect-[4/3] overflow-hidden">
-              <img
+            <div className="aspect-[4/3] overflow-hidden bg-[#E9E8E3]">
+              {active.image && <img loading="lazy" decoding="async"
                 src={active.image}
                 alt={active.title}
+                onError={(event) => { event.currentTarget.style.display = "none"; }}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
-              />
+              />}
             </div>
 
             {/* Right - Details */}
@@ -189,28 +227,29 @@ export function ProgramsSection() {
                 </p>
               </div>
 
+              {active.details && <>
               {/* Target & Mentors */}
               <div className="space-y-3">
                 <div>
                   <span
-                    className="block uppercase tracking-wider text-black/30 mb-1"
+                    className="block uppercase tracking-wider text-black/55 mb-1"
                     style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                   >
                     Target
                   </span>
                   <span style={{ ...sans, fontSize: "0.85rem", color: "rgba(0,0,0,0.7)" }}>
-                    {active.target}
+                    {active.details.target}
                   </span>
                 </div>
                 <div>
                   <span
-                    className="block uppercase tracking-wider text-black/30 mb-1"
+                    className="block uppercase tracking-wider text-black/55 mb-1"
                     style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                   >
                     Mentors
                   </span>
                   <span style={{ ...sans, fontSize: "0.85rem", color: "rgba(0,0,0,0.7)" }}>
-                    {active.mentors}
+                    {active.details.mentors}
                   </span>
                 </div>
               </div>
@@ -218,13 +257,13 @@ export function ProgramsSection() {
               {/* Sub-fields Tags */}
               <div>
                 <span
-                  className="block uppercase tracking-wider text-black/30 mb-2"
+                  className="block uppercase tracking-wider text-black/55 mb-2"
                   style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                 >
                   Specializations
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {active.subFields.map((field) => (
+                  {active.details.subFields.map((field) => (
                     <span
                       key={field}
                       style={{
@@ -245,13 +284,13 @@ export function ProgramsSection() {
               {/* Curriculum */}
               <div>
                 <span
-                  className="block uppercase tracking-wider text-black/30 mb-2"
+                  className="block uppercase tracking-wider text-black/55 mb-2"
                   style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                 >
                   Curriculum Highlights
                 </span>
                 <ul className="space-y-1.5 m-0 p-0" style={{ listStyle: "none" }}>
-                  {active.curriculum.map((item) => (
+                  {active.details.curriculum.map((item) => (
                     <li
                       key={item}
                       className="flex items-center gap-2"
@@ -273,19 +312,21 @@ export function ProgramsSection() {
                 }}
               >
                 <span
-                  className="block uppercase tracking-wider text-black/30 mb-1"
+                  className="block uppercase tracking-wider text-black/55 mb-1"
                   style={{ ...mono, fontSize: "0.6rem", letterSpacing: "0.15em" }}
                 >
                   Outcomes
                 </span>
                 <span style={{ ...sans, fontSize: "0.8rem", color: "rgba(0,0,0,0.7)", lineHeight: 1.5 }}>
-                  {active.outcomes}
+                  {active.details.outcomes}
                 </span>
               </div>
 
+              </>}
+
               {/* CTA */}
               <Link
-                to={active.id === "engineering" ? "/programs/engineering" : "/programs"}
+                to={active.href}
                 style={{
                   ...sans,
                   fontSize: "0.7rem",
@@ -310,7 +351,7 @@ export function ProgramsSection() {
                   e.currentTarget.style.color = "#FFFFFF";
                 }}
               >
-                Explore {active.title.split(" ")[0]} Program →
+                {programs.length > 0 ? `Explore ${active.title}` : `Explore ${active.title.split(" ")[0]} Program`} →
               </Link>
             </div>
           </div>

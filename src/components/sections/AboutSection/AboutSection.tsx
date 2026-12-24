@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Link } from "react-router";
+import { CountUp } from "@/components/common/CountUp";
 
 // Stats Data
 const stats = [
-  { value: "500+", label: "Active Students" },
-  { value: "92%", label: "Parent NPS Score" },
-  { value: "3", label: "Live Programs" },
-  { value: "25+", label: "MNC Mentors" },
+  { value: 500, suffix: "+", label: "Active Students" },
+  { value: 92, suffix: "%", label: "Parent NPS Score" },
+  { value: 3, suffix: "", label: "Live Programs" },
+  { value: 25, suffix: "+", label: "MNC Mentors" },
 ];
 
 // Programs Data
@@ -36,11 +37,18 @@ export function AboutSection() {
   const [hoveredProgram, setHoveredProgram] = useState<number | null>(null);
 
   const serif = { fontFamily: "'Playfair Display', Georgia, serif" } as const;
-  const sans = { fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" } as const;
-  const mono = { fontFamily: "'Space Mono', 'JetBrains Mono', 'Courier New', monospace" } as const;
+  const sans = {
+    fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  } as const;
+  const mono = {
+    fontFamily: "'Space Mono', 'JetBrains Mono', 'Courier New', monospace",
+  } as const;
 
   return (
-    <section className="bg-white" style={{ paddingTop: 100, paddingBottom: 120 }}>
+    <section
+      className="bg-white"
+      style={{ paddingTop: 100, paddingBottom: 120 }}
+    >
       {/* 🌊 Global Water Ripple Animation Style */}
       <style>{`
         @keyframes ripple-1 {
@@ -65,7 +73,7 @@ export function AboutSection() {
         {/* ─── TOP: Label + Quote ─── */}
         <div className="text-center mb-20">
           <span
-            className="inline-block uppercase tracking-[0.2em] text-black/30 mb-4"
+            className="inline-block uppercase tracking-[0.2em] text-black/55 mb-4"
             style={{ ...mono, fontSize: "0.7rem", letterSpacing: "0.25em" }}
           >
             About Junior Dream
@@ -97,11 +105,15 @@ export function AboutSection() {
                   fontStyle: "italic",
                 }}
               >
-                {stat.value}
+                <CountUp end={stat.value} suffix={stat.suffix} delay={i * 150} />
               </span>
               <span
-                className="block text-black/40 uppercase tracking-wider"
-                style={{ ...sans, fontSize: "0.65rem", letterSpacing: "0.12em" }}
+                className="block text-black/60 uppercase tracking-wider"
+                style={{
+                  ...sans,
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.12em",
+                }}
               >
                 {stat.label}
               </span>
@@ -113,7 +125,7 @@ export function AboutSection() {
         <div className="grid lg:grid-cols-[1fr_1fr] gap-16 max-w-[1100px] mx-auto mb-24">
           {/* Left - Image */}
           <div className="aspect-[4/5] overflow-hidden">
-            <img
+            <img loading="lazy" decoding="async"
               src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=1000&fit=crop&auto=format"
               alt="Students learning at Junior Dream"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
@@ -123,7 +135,7 @@ export function AboutSection() {
           {/* Right - Text */}
           <div className="flex flex-col justify-center gap-6">
             <span
-              className="uppercase tracking-[0.2em] text-black/30"
+              className="uppercase tracking-[0.2em] text-black/55"
               style={{ ...mono, fontSize: "0.65rem", letterSpacing: "0.25em" }}
             >
               Transforming Education Through Precision Mentorship
@@ -134,19 +146,26 @@ export function AboutSection() {
               style={{ ...sans, fontSize: "0.9rem", lineHeight: 1.8 }}
             >
               <p>
-                <strong className="text-black">Junior Dream Private Limited</strong> delivers
-                executive-grade edtech solutions for students in Classes 6–12, bridging the gap
-                between academic learning and professional excellence.
+                <strong className="text-black">
+                  Junior Dream Private Limited
+                </strong>{" "}
+                delivers executive-grade edtech solutions for students in
+                Classes 6–12, bridging the gap between academic learning and
+                professional excellence.
               </p>
               <p>
-                Our proprietary <strong className="text-black">Mentor Precision Matching™</strong>{" "}
-                connects students with domain experts from Amazon, Google, Microsoft, AIIMS, and
-                civil services—professionals with 4+ years of experience who mentor from
-                foundation to mastery.
+                Our proprietary{" "}
+                <strong className="text-black">
+                  Mentor Precision Matching™
+                </strong>{" "}
+                connects students with domain experts from Amazon, Google,
+                Microsoft, AIIMS, and civil services—professionals with 4+ years
+                of experience who mentor from foundation to mastery.
               </p>
               <p>
-                Founded in 2025, headquartered in Gurugram, we've already achieved: 15+ Olympiad
-                qualifiers, 8 MNC internships secured, and 22 students in JEE/NEET top 1000 ranks.
+                Founded in 2025, headquartered in Gurugram, we've already
+                achieved: 15+ Olympiad qualifiers, 8 MNC internships secured,
+                and 22 students in JEE/NEET top 1000 ranks.
               </p>
             </div>
 
@@ -231,16 +250,29 @@ export function AboutSection() {
                   border: "1px solid rgba(0,0,0,0.05)",
                   borderRadius: 2,
                   transition: "all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-                  transform: hoveredProgram === i 
-                    ? "translateY(-8px) scale(1.015)" 
-                    : "translateY(0) scale(1)",
-                  boxShadow: hoveredProgram === i
-                    ? "0 30px 60px rgba(0,0,0,0.06), 0 10px 20px rgba(0,0,0,0.03)"
-                    : "0 1px 2px rgba(0,0,0,0.02)",
+                  transform:
+                    hoveredProgram === i
+                      ? "translateY(-8px) scale(1.015)"
+                      : "translateY(0) scale(1)",
+                  boxShadow:
+                    hoveredProgram === i
+                      ? "0 30px 60px rgba(0,0,0,0.06), 0 10px 20px rgba(0,0,0,0.03)"
+                      : "0 1px 2px rgba(0,0,0,0.02)",
                 }}
                 onMouseEnter={() => setHoveredProgram(i)}
                 onMouseLeave={() => setHoveredProgram(null)}
               >
+                {/* Dark fill that sweeps in from left to right on hover */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    backgroundColor: "#0A0A0A",
+                    transform: hoveredProgram === i ? "scaleX(1)" : "scaleX(0)",
+                    transformOrigin: "left center",
+                    transition: "transform 300ms ease-in",
+                  }}
+                />
+
                 {/* 🌊 Ripple Circles */}
                 <div
                   className="absolute rounded-full pointer-events-none"
@@ -249,8 +281,11 @@ export function AboutSection() {
                     height: "100px",
                     top: "50%",
                     left: "50%",
-                    background: "rgba(0,0,0,0.03)",
-                    animation: hoveredProgram === i ? "ripple-1 1.8s ease-out infinite" : "none",
+                    background: "rgba(255,255,255,0.06)",
+                    animation:
+                      hoveredProgram === i
+                        ? "ripple-1 1.8s ease-out infinite"
+                        : "none",
                   }}
                 />
                 <div
@@ -260,8 +295,11 @@ export function AboutSection() {
                     height: "100px",
                     top: "50%",
                     left: "50%",
-                    background: "rgba(0,0,0,0.02)",
-                    animation: hoveredProgram === i ? "ripple-2 2.2s ease-out 0.3s infinite" : "none",
+                    background: "rgba(255,255,255,0.04)",
+                    animation:
+                      hoveredProgram === i
+                        ? "ripple-2 2.2s ease-out 0.3s infinite"
+                        : "none",
                   }}
                 />
                 <div
@@ -271,8 +309,11 @@ export function AboutSection() {
                     height: "100px",
                     top: "50%",
                     left: "50%",
-                    background: "rgba(0,0,0,0.015)",
-                    animation: hoveredProgram === i ? "ripple-3 2.6s ease-out 0.6s infinite" : "none",
+                    background: "rgba(255,255,255,0.03)",
+                    animation:
+                      hoveredProgram === i
+                        ? "ripple-3 2.6s ease-out 0.6s infinite"
+                        : "none",
                   }}
                 />
 
@@ -288,23 +329,15 @@ export function AboutSection() {
                     style={{
                       width: "60%",
                       height: "100%",
-                      background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.03), transparent)",
-                      animation: hoveredProgram === i ? "shimmer 2s ease-in-out infinite" : "none",
+                      background:
+                        "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)",
+                      animation:
+                        hoveredProgram === i
+                          ? "shimmer 2s ease-in-out infinite"
+                          : "none",
                     }}
                   />
                 </div>
-
-                {/* Glass Overlay */}
-                <div
-                  className="absolute inset-0 transition-all duration-1000 ease-out pointer-events-none"
-                  style={{
-                    background: hoveredProgram === i
-                      ? "rgba(255,255,255,0.5)"
-                      : "transparent",
-                    backdropFilter: hoveredProgram === i ? "blur(1px)" : "blur(0px)",
-                    WebkitBackdropFilter: hoveredProgram === i ? "blur(1px)" : "blur(0px)",
-                  }}
-                />
 
                 {/* Content */}
                 <div className="relative z-10">
@@ -312,12 +345,14 @@ export function AboutSection() {
                   <span
                     className="text-3xl block mb-5 inline-block transition-all duration-700"
                     style={{
-                      transform: hoveredProgram === i 
-                        ? "translateY(-6px) scale(1.15)" 
-                        : "translateY(0) scale(1)",
-                      filter: hoveredProgram === i 
-                        ? "drop-shadow(0 4px 8px rgba(0,0,0,0.1))" 
-                        : "none",
+                      transform:
+                        hoveredProgram === i
+                          ? "translateY(-6px) scale(1.15)"
+                          : "translateY(0) scale(1)",
+                      filter:
+                        hoveredProgram === i
+                          ? "drop-shadow(0 4px 8px rgba(0,0,0,0.1))"
+                          : "none",
                     }}
                   >
                     {program.icon}
@@ -330,8 +365,12 @@ export function AboutSection() {
                       ...serif,
                       fontSize: "clamp(1.1rem, 1.4vw, 1.3rem)",
                       fontStyle: "italic",
-                      color: "#000000",
-                      transform: hoveredProgram === i ? "translateY(-2px)" : "translateY(0)",
+                      color: hoveredProgram === i ? "#FFFFFF" : "#000000",
+                      transition: "transform 0.7s ease, color 300ms ease-in",
+                      transform:
+                        hoveredProgram === i
+                          ? "translateY(-2px)"
+                          : "translateY(0)",
                     }}
                   >
                     {program.title}
@@ -344,8 +383,12 @@ export function AboutSection() {
                       ...sans,
                       fontSize: "0.6rem",
                       letterSpacing: "0.15em",
-                      color: "rgba(0,0,0,0.4)",
-                      transform: hoveredProgram === i ? "translateY(-1px)" : "translateY(0)",
+                      color: hoveredProgram === i ? "rgba(255,255,255,0.65)" : "rgba(0,0,0,0.55)",
+                      transition: "transform 0.7s ease, color 300ms ease-in",
+                      transform:
+                        hoveredProgram === i
+                          ? "translateY(-1px)"
+                          : "translateY(0)",
                     }}
                   >
                     {program.subtitle}
@@ -357,9 +400,13 @@ export function AboutSection() {
                     style={{
                       ...sans,
                       fontSize: "0.8rem",
-                      color: "rgba(0,0,0,0.5)",
+                      color: hoveredProgram === i ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.5)",
+                      transition: "transform 0.7s ease, color 300ms ease-in",
                       lineHeight: 1.7,
-                      transform: hoveredProgram === i ? "translateY(-1px)" : "translateY(0)",
+                      transform:
+                        hoveredProgram === i
+                          ? "translateY(-1px)"
+                          : "translateY(0)",
                     }}
                   >
                     {program.desc}
@@ -370,10 +417,11 @@ export function AboutSection() {
                     className="absolute bottom-6 right-6 text-xl transition-all duration-700"
                     style={{
                       opacity: hoveredProgram === i ? 1 : 0,
-                      transform: hoveredProgram === i 
-                        ? "translateX(4px) translateY(-2px)" 
-                        : "translateX(-16px) translateY(0)",
-                      color: "#000000",
+                      transform:
+                        hoveredProgram === i
+                          ? "translateX(4px) translateY(-2px)"
+                          : "translateX(-16px) translateY(0)",
+                      color: "#FFFFFF",
                     }}
                   >
                     →
@@ -386,23 +434,33 @@ export function AboutSection() {
 
         {/* ─── DIFFERENTIATOR ─── */}
         <div
-          className="mt-24 max-w-[800px] mx-auto text-center p-12"
-          style={{ backgroundColor: "#FAFAFA", border: "1px solid rgba(0,0,0,0.05)" }}
+          className="mt-24 max-w-[800px] mx-auto text-center p-12 "
+          style={{
+            backgroundColor: "#FAFAFA",
+            border: "1px solid rgba(0,0,0,0.10)",
+            boxShadow: "0 10px 25px rgba(0,0,0,0.20)",
+          }}
         >
           <span
-            className="block uppercase tracking-[0.2em] text-black/30 mb-4"
+            className="block uppercase tracking-[0.2em] text-black/70 mb-4"
             style={{ ...mono, fontSize: "0.65rem", letterSpacing: "0.25em" }}
           >
             Mentor Precision Matching™
           </span>
           <p
             className="text-black/70 leading-relaxed m-0"
-            style={{ ...serif, fontSize: "clamp(1rem, 1.5vw, 1.15rem)", fontStyle: "italic", lineHeight: 1.7 }}
+            style={{
+              ...serif,
+              fontSize: "clamp(1rem, 1.5vw, 1.15rem)",
+              fontStyle: "italic",
+              lineHeight: 1.7,
+            }}
           >
-            No generic faculty. A Class 9 student targeting Google Software Engineering receives
-            weekly mentorship from <strong className="text-black">Google Senior Engineers</strong>,
-            not school teachers. This includes custom career roadmaps, live doubt resolution on
-            enterprise tools, and direct referral networks.
+            No generic faculty. A Class 9 student targeting Google Software
+            Engineering receives weekly mentorship from{" "}
+            <strong className="text-black">Google Senior Engineers</strong>, not
+            school teachers. This includes custom career roadmaps, live doubt
+            resolution on enterprise tools, and direct referral networks.
           </p>
         </div>
       </Container>

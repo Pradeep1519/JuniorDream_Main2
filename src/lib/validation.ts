@@ -102,7 +102,7 @@ export async function verifyEmailDomain(value: string) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
   const lookup = async (type: "MX" | "A") => {
-    const response = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${type}`, { signal: controller.signal });
+    const response = await fetch(`${import.meta.env.VITE_DNS_LOOKUP_URL}?name=${encodeURIComponent(domain)}&type=${type}`, { signal: controller.signal });
     if (!response.ok) throw new Error("DNS lookup failed");
     return await response.json() as { Status: number; Answer?: Array<{ type: number; data: string }> };
   };

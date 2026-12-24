@@ -15,7 +15,7 @@ export function TestimonialCard({ name, role, quote, img, alt }: TestimonialCard
     <div className="bg-secondary rounded-lg p-6 border border-border">
       <div className="flex items-center gap-4 mb-4">
         <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
-          <img src={img} alt={alt} className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={img} alt={alt} className="w-full h-full object-cover" />
         </div>
         <div>
           <h4 className="font-medium text-black" style={serif}>{name}</h4>

@@ -44,7 +44,7 @@ export function Dashboard() {
         <header className="rounded-[30px] border border-black/10 bg-white p-5 shadow-[0_18px_60px_rgba(0,0,0,0.04)] sm:p-7">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/40">{isParent ? "Parent dashboard" : "Student dashboard"}</p>
+              <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-black/60">{isParent ? "Parent dashboard" : "Student dashboard"}</p>
               <h1 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{greeting}, {firstName}</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-black/60">Welcome back to Junior Dream. {heroMessage}</p>
             </div>
@@ -75,10 +75,10 @@ export function Dashboard() {
           </section>
 
           <section className="rounded-[28px] border border-black/10 bg-white p-5 shadow-[0_18px_60px_rgba(0,0,0,0.04)] sm:p-6">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/45">Application status</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/60">Application status</p>
             <h2 className="mt-4 text-2xl font-light text-black">{applicationStatus}</h2>
             <div className="mt-5 rounded-2xl bg-[#F8F8F6] p-4">
-              <div className="flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/45">
+              <div className="flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/60">
                 <span>Current stage</span>
                 <span>{applicationStatus}</span>
               </div>
@@ -164,7 +164,7 @@ export function Dashboard() {
 function QuickAction({ href, label, description }: { href: string; label: string; description: string }) {
   return (
     <Link to={href} className="rounded-2xl border border-black/10 bg-[#F8F8F6] p-4 text-left no-underline transition hover:border-black/20 hover:bg-white">
-      <div className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">{description}</div>
+      <div className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{description}</div>
       <div className="mt-3 text-base font-medium text-black">{label}</div>
     </Link>
   );

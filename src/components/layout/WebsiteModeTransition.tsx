@@ -210,10 +210,11 @@ export function WebsiteModeTransition({
       className={`jd-switch-overlay ${stage !== "idle" ? "jd-switch-overlay--active" : ""}`}
       role="status"
       aria-live="polite"
-      aria-label={label ?? "Switching website experience"}
+      // Hidden from screen readers while idle, so the label isn't read on every page (JD_A11Y_033).
+      aria-hidden={stage === "idle"}
     >
-      <canvas ref={canvasRef} className="jd-switch-canvas" />
-      <div className={`jd-switch-label ${stage !== "idle" ? "jd-switch-label--visible" : ""}`}>{label}</div>
+      <canvas ref={canvasRef} className="jd-switch-canvas" aria-hidden="true" />
+      <div className={`jd-switch-label ${stage !== "idle" ? "jd-switch-label--visible" : ""}`}>{stage !== "idle" ? label : null}</div>
     </div>
   );
 }

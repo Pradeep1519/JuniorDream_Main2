@@ -144,7 +144,7 @@ export function AICounsellor() {
     if (classNumber) nextProfile.classNumber = classNumber;
 
     const directKnowledge = buildKnowledgeReply(text, nextProfile, currentCourse, location.pathname);
-    if (directKnowledge.shouldUse && /fee|fees|price|cost|duration|curriculum|compare|course|program|who are you|what is junior dream|what.*learn|what.*teach|difference|syllabus|how long|class [0-9]|batch/i.test(text)) {
+    if (directKnowledge.shouldUse && /fee|fees|price|cost|duration|curriculum|compare|course|program|who are you|what is junior dream|what.*learn|what.*teach|difference|syllabus|how long|class [0-9]|batch|start/i.test(text)) {
       addMessage("assistant", directKnowledge.answer);
       setProfile(nextProfile);
       return;
@@ -266,7 +266,7 @@ export function AICounsellor() {
   return (
     <>
       {!open && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-end gap-3 sm:bottom-7 sm:right-7">
+        <div className="ai-launcher fixed bottom-5 right-5 z-50 flex items-end gap-3 sm:bottom-7 sm:right-7">
           {showIntro && (
             <div className="ai-intro-character pointer-events-none absolute bottom-1 right-11 flex items-end gap-2 sm:right-12">
               <div className="rounded-2xl rounded-br-sm border border-black/10 bg-white px-3 py-2 text-xs text-black shadow-lg">Hi! 👋</div>
@@ -357,7 +357,7 @@ function RecommendationCard({ recommendation }: { recommendation: CourseRecommen
     <article className="overflow-hidden rounded-2xl border border-black/10 bg-white text-black shadow-sm">
       <img src={course.image} alt={course.batchLevel} className="h-24 w-full object-cover" />
       <div className="p-3">
-        <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-black/45">Class {course.classNumber} · {course.batchLevel}</div>
+        <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-black/60">Class {course.classNumber} · {course.batchLevel}</div>
         <h3 className="mt-1 text-sm font-medium">{course.variantLabel}</h3>
         <p className="mt-2 text-xs leading-5 text-black/60">{recommendation.reason}</p>
         <div className="mt-2 text-xs text-black/55">{course.duration} · {course.fee}</div>

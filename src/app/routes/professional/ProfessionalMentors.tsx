@@ -3,6 +3,7 @@ import { ArrowRight, BrainCircuit, BriefcaseBusiness, MessageSquareQuote, Shield
 import { Link } from "react-router";
 import { Container } from "@/components/common/Container";
 import { MentorProfileModal } from "@/components/mentors/MentorProfileModal";
+import { ProfessionalMentorMeetModal } from "@/components/forms/ProfessionalMentorMeetForm";
 import { professionalMentors, type ProfessionalMentorProfile } from "@/data/professionalMentors";
 
 const mentorFocus = [
@@ -28,6 +29,7 @@ const supportModel = [
 
 export function ProfessionalMentors() {
   const [selectedMentor, setSelectedMentor] = useState<ProfessionalMentorProfile | null>(null);
+  const [mentorMeetOpen, setMentorMeetOpen] = useState(false);
 
   return (
     <div className="bg-[#F6F6F3] text-black">
@@ -35,7 +37,7 @@ export function ProfessionalMentors() {
         <Container className="py-14 md:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Mentorship</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Mentorship</p>
               <h1 className="mt-4 max-w-4xl text-4xl font-light leading-tight text-black sm:text-5xl lg:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Learn with guidance from people who understand how real industry work actually happens.
               </h1>
@@ -47,14 +49,14 @@ export function ProfessionalMentors() {
                 <Link to="/professional/programs" className="inline-flex min-h-11 items-center gap-2 bg-black px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white no-underline transition-colors hover:bg-black/80">
                   Explore programs <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-                <Link to="/professional/apply" className="inline-flex min-h-11 items-center border border-black/20 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-black no-underline transition-colors hover:border-black">
+                <button type="button" onClick={() => setMentorMeetOpen(true)} className="inline-flex min-h-11 items-center border border-black/20 bg-transparent px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-black transition-colors hover:border-black">
                   Talk to a mentor
-                </Link>
+                </button>
               </div>
             </div>
 
             <div className="rounded-[30px] border border-black/10 bg-white p-6 shadow-[0_25px_80px_rgba(0,0,0,0.05)] sm:p-7">
-              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">A more complete learning experience</p>
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">A more complete learning experience</p>
               <div className="mt-6 space-y-4">
                 {[
                   { icon: Users, label: "Guidance", value: "Practical learning support" },
@@ -81,7 +83,7 @@ export function ProfessionalMentors() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Mentor support</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Mentor support</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             More than concept teaching — a system that helps learners apply, understand, and advance.
           </h2>
@@ -103,7 +105,7 @@ export function ProfessionalMentors() {
       <section className="border-y border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Focus areas</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Focus areas</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               Expertise across the technologies and roles that matter most today.
             </h2>
@@ -112,7 +114,7 @@ export function ProfessionalMentors() {
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {mentorFocus.map((item) => (
               <div key={item.title} className="rounded-[28px] border border-black/10 bg-[#F8F8F6] p-6 shadow-[0_18px_40px_rgba(0,0,0,0.03)]">
-                <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/40">Mentor track</p>
+                <p className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">Mentor track</p>
                 <h3 className="mt-3 text-2xl font-light text-black">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-black/60">{item.description}</p>
               </div>
@@ -124,7 +126,7 @@ export function ProfessionalMentors() {
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Mentor network</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Mentor network</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
               Learn from people building real-world careers across data, AI, product, and technology.
             </h2>
@@ -151,7 +153,7 @@ export function ProfessionalMentors() {
                 />
               </div>
               <div className="p-5">
-                <div className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">{mentor.courseFocus}</div>
+                <div className="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{mentor.courseFocus}</div>
                 <h3 className="mt-2 text-xl font-medium text-black">{mentor.name}</h3>
                 <p className="mt-2 text-sm text-black/65">{mentor.currentRole}</p>
                 <p className="mt-1 text-sm text-black/55">{mentor.company}</p>
@@ -165,7 +167,7 @@ export function ProfessionalMentors() {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4">
-                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-black/45">{mentor.experience}</span>
+                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-black/60">{mentor.experience}</span>
                   <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-black">
                     View profile <ArrowRight size={12} aria-hidden="true" />
                   </span>
@@ -180,7 +182,7 @@ export function ProfessionalMentors() {
         <div className="rounded-[30px] border border-black/10 bg-[#121212] p-8 text-white shadow-[0_30px_80px_rgba(0,0,0,0.14)] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">How it works</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">How it works</p>
               <h2 className="mt-3 max-w-xl text-3xl font-light text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 A support system that helps students stay clear, consistent, and confident.
               </h2>
@@ -201,7 +203,7 @@ export function ProfessionalMentors() {
         <div className="rounded-[30px] border border-black/10 bg-white p-8 shadow-[0_20px_60px_rgba(0,0,0,0.03)] sm:p-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Start your path</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Start your path</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                 Whether you are starting or switching, the right guidance can change your direction.
               </h2>
@@ -219,6 +221,7 @@ export function ProfessionalMentors() {
       </section>
 
       <MentorProfileModal mentor={selectedMentor} onClose={() => setSelectedMentor(null)} />
+      <ProfessionalMentorMeetModal courseName="General mentorship" isOpen={mentorMeetOpen} onClose={() => setMentorMeetOpen(false)} />
     </div>
   );
 }

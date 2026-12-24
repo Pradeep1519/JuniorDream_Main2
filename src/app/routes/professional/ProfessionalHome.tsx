@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, BookOpenText, BriefcaseBusiness, Building2, CheckCircle2, Cpu, GraduationCap, Quote, ShieldCheck, Sparkles, Star, Target, TrendingUp, Users } from "lucide-react";
 import { professionalCourses } from "@/data/professionalCourses";
 import { ProfessionalHero } from "./ProfessionalHero";
+import { AnimatedStat } from "@/components/common/CountUp";
 
 const highlights = [
   { title: "Career-focused learning", text: "Built for college students and professionals who want practical technology skills with clarity and momentum." },
@@ -10,8 +11,9 @@ const highlights = [
 ];
 
 const trustStats = [
-  { value: "3+", label: "Core professional categories" },
-  { value: "7", label: "Career-driven tracks" },
+  // Counted from the course list so the numbers can't drift from what's shown (JD_CONTENT_029).
+  { value: String(new Set(professionalCourses.map((course) => course.category)).size), label: "Core professional categories" },
+  { value: String(professionalCourses.length), label: "Career-driven tracks" },
   { value: "100%", label: "Project-based structure" },
   { value: "1:1", label: "Mentor guidance available" },
 ];
@@ -68,10 +70,10 @@ export function ProfessionalHome() {
 
       <section className="border-b border-black/10 bg-white">
         <div className="mx-auto grid max-w-[1440px] gap-3 px-4 py-5 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-20 xl:px-28">
-          {trustStats.map((stat) => (
+          {trustStats.map((stat, i) => (
             <div key={stat.label} className="rounded-[20px] border border-black/10 bg-[#F8F8F6] px-4 py-5 text-center">
-              <p className="text-2xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stat.value}</p>
-              <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">{stat.label}</p>
+              <p className="text-2xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}><AnimatedStat value={stat.value} delay={i * 150} /></p>
+              <p className="mt-2 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -80,7 +82,7 @@ export function ProfessionalHome() {
       <section id="professional-highlights" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Why learners choose us</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Why learners choose us</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>A professional learning experience built for momentum.</h2>
           </div>
           <Link to="/professional/programs" className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-black underline underline-offset-4">Explore all programs <ArrowRight size={14} aria-hidden="true" /></Link>
@@ -103,7 +105,7 @@ export function ProfessionalHome() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">Why it feels trustworthy</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">Why it feels trustworthy</p>
               <h2 className="mt-3 text-3xl font-light text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>A structure designed to reduce confusion and build confidence.</h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-white/68">
                 We don’t just list courses — we help learners understand where they are, what they need to learn next, and how each skill connects to a real future path.
@@ -125,7 +127,7 @@ export function ProfessionalHome() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">What makes us different</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">What makes us different</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Built around outcome, clarity, and practical growth.</h2>
         </div>
 
@@ -145,7 +147,7 @@ export function ProfessionalHome() {
       <section className="border-y border-black/10 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">How the journey works</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">How the journey works</p>
             <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>A simple path from confusion to clarity.</h2>
           </div>
 
@@ -164,7 +166,7 @@ export function ProfessionalHome() {
         <div className="rounded-[32px] border border-black/10 bg-[#F8F8F6] px-6 py-8 sm:px-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Built for serious learners</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Built for serious learners</p>
               <h2 className="mt-3 max-w-xl text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>The right kind of learning environment for ambitious students and professionals.</h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-black/68">
                 We believe premium education is not about noise. It is about clarity, trust, and a learning structure that helps people move with intention. Our programs are designed to feel focused, practical, and genuinely useful.
@@ -190,7 +192,7 @@ export function ProfessionalHome() {
         <div className="rounded-[32px] border border-black/10 bg-[#121212] p-8 text-white shadow-[0_30px_80px_rgba(0,0,0,0.14)] sm:p-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">Built like a premium platform</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">Built like a premium platform</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>An ecosystem designed to go beyond basic course delivery.</h2>
             </div>
             <div className="flex flex-wrap gap-3 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-white/65">
@@ -213,7 +215,7 @@ export function ProfessionalHome() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">What learners are saying</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">What learners are saying</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>A more confident path forward.</h2>
         </div>
 
@@ -226,7 +228,7 @@ export function ProfessionalHome() {
               <p className="text-base leading-8 text-black/68">“{quote}”</p>
               <div className="mt-6 border-t border-black/10 pt-4">
                 <p className="text-sm font-medium text-black">{name}</p>
-                <p className="text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/45">{role}</p>
+                <p className="text-[0.62rem] font-medium uppercase tracking-[0.12em] text-black/60">{role}</p>
               </div>
             </div>
           ))}
@@ -235,7 +237,7 @@ export function ProfessionalHome() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Who this is for</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Who this is for</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Learning built for where you are today.</h2>
         </div>
 
@@ -255,7 +257,7 @@ export function ProfessionalHome() {
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
           <div className="mb-8 flex items-end justify-between gap-3">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Professional programs</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Professional programs</p>
               <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Choose your path.</h2>
             </div>
             <Link to="/professional/programs" className="hidden items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-black underline underline-offset-4 sm:inline-flex">View all programs <ArrowRight size={14} aria-hidden="true" /></Link>
@@ -267,7 +269,7 @@ export function ProfessionalHome() {
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-black/10" style={{ backgroundColor: course.accent }}>
                   <Cpu size={18} aria-hidden="true" />
                 </div>
-                <p className="text-[0.62rem] font-medium uppercase tracking-[0.15em] text-black/45">{course.category}</p>
+                <p className="text-[0.62rem] font-medium uppercase tracking-[0.15em] text-black/60">{course.category}</p>
                 <h3 className="mt-3 text-2xl font-light text-black">{course.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-black/60">{course.shortDescription}</p>
                 <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-black">
@@ -283,7 +285,7 @@ export function ProfessionalHome() {
         <div className="rounded-[32px] border border-black/10 bg-[#121212] p-8 text-white shadow-[0_30px_70px_rgba(0,0,0,0.15)] sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/40">Confidence starts here</p>
+              <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/65">Confidence starts here</p>
               <h2 className="mt-3 text-3xl font-light text-white sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Not just courses. A path to better decisions and stronger outcomes.</h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-white/70">
                 Whether you are exploring your first technical path or trying to make a career move, Junior Dream Professional is designed to help you learn with clarity and move with confidence.
@@ -317,7 +319,7 @@ export function ProfessionalHome() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 md:px-8 lg:px-20 xl:px-28">
         <div className="mb-8">
-          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">Built for real-world progress</p>
+          <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">Built for real-world progress</p>
           <h2 className="mt-3 text-3xl font-light text-black sm:text-4xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Learning that feels structured, credible, and motivating.</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-3">

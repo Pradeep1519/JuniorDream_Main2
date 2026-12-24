@@ -3,16 +3,16 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { getFunctions } from "firebase/functions";
 
-// Your web app's Firebase configuration
+// Values come from .env. See .env.example.
 const firebaseConfig = {
-  apiKey: "AIzaSyA_r7FDkVwHxmtGfrIYtcv8RNXi_PfC2VQ",
-  authDomain: "junior-dream.firebaseapp.com",
-  databaseURL: "https://junior-dream-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "junior-dream",
-  storageBucket: "junior-dream.firebasestorage.app",
-  messagingSenderId: "148047251345",
-  appId: "1:148047251345:web:ee9bd9be3811dea222fc30",
-  measurementId: "G-8VSX56Y7W8"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 // Initialize Firebase
@@ -21,7 +21,7 @@ const app = initializeApp(firebaseConfig);
 // Initialize Firestore
 export const db = getFirestore(app);
 export const auth = getAuth(app);
-export const functions = getFunctions(app, "asia-south1");
+export const functions = getFunctions(app, import.meta.env.VITE_FIREBASE_FUNCTIONS_REGION);
 
 // Keep analytics off the initial page-load path.
 if (typeof window !== "undefined") {

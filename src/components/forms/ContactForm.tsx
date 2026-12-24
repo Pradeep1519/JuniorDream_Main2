@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
 import { Link } from "react-router";
 import {
+  ContactAudience,
   ContactInterest,
   ContactSubmissionInput,
   ContactUserType,
@@ -37,7 +38,7 @@ function getFieldError(field: ContactField, value: string) {
   return "";
 }
 
-export function ContactForm() {
+export function ContactForm({ audience }: { audience: ContactAudience }) {
   const [form, setForm] = useState<ContactSubmissionInput>(initialForm);
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
@@ -75,7 +76,7 @@ export function ContactForm() {
         focusFirstInvalid(formElement);
         return;
       }
-      await saveContactSubmission({
+      await saveContactSubmission(audience, {
         ...form,
         name: form.name.trim(),
         email: form.email.trim().toLowerCase(),

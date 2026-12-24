@@ -141,7 +141,7 @@ export function ProfessionalLogin() {
               </div>
             ) : (
               <form onSubmit={handleReset} noValidate className="space-y-6">
-                <div><p className="text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/40">Account recovery</p><h1 className="mt-3 text-3xl font-light" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Reset your password</h1><p className="mt-3 text-sm leading-7 text-black/60">Enter your professional account email and we will send a reset link.</p></div>
+                <div><p className="text-[0.64rem] font-medium uppercase tracking-[0.2em] text-black/60">Account recovery</p><h1 className="mt-3 text-3xl font-light" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Reset your password</h1><p className="mt-3 text-sm leading-7 text-black/60">Enter your professional account email and we will send a reset link.</p></div>
                 <FieldEmail value={email} error={emailTouched ? getEmailError(email) : ""} onBlur={() => setEmailTouched(true)} onChange={(value) => { setEmail(value); setError(""); }} />
                 <ErrorMessage message={error} />
                 <button type="submit" disabled={resetBusy} className="auth-primary">{resetBusy ? "Sending link..." : "Send reset link"}</button>
@@ -196,7 +196,7 @@ export function ProfessionalLogin() {
               </div>
               <ErrorMessage message={error} />
               <button type="submit" disabled={submitting || googleSubmitting} className="auth-primary">{submitting ? "Signing in..." : "Sign in to your account"}</button>
-              <div className="flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/30"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
+              <div className="flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-black/55"><span className="h-px flex-1 bg-black/10" /> or <span className="h-px flex-1 bg-black/10" /></div>
               <button type="button" disabled={googleSubmitting || submitting} onClick={handleGoogleSignIn} className="auth-google" title="Continue with Google">
                 <span className="inline-flex items-center gap-3"><GoogleMark /> {googleSubmitting ? "Connecting..." : "Continue with Google"}</span>
               </button>

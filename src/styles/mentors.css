@@ -4,11 +4,19 @@
   letter-spacing: 0.2em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.42);
+  color: rgba(0, 0, 0, 0.6);
 }
 
-.mentor-hero .eyebrow {
-  color: rgba(255, 255, 255, 0.45);
+/* Match the serif headings used across the rest of the site */
+.mentor-page h1,
+.mentor-page h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.mentor-hero .eyebrow,
+.mentor-page .eyebrow[class*="text-white"] {
+  /* Labels on dark sections: the base rule above would otherwise turn them dark grey on black */
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .mentor-hero-visual::before,
@@ -30,16 +38,6 @@
   animation: mentor-orbit 8s linear infinite reverse;
 }
 
-.mentor-loop-card {
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.mentor-loop-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 0, 0, 0.22);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
-}
-
 @keyframes mentor-orbit {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -47,8 +45,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mentor-hero-visual::before,
-  .mentor-hero-visual::after,
-  .mentor-loop-card {
+  .mentor-hero-visual::after {
     animation: none;
     transition: none;
   }

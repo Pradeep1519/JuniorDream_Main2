@@ -10,7 +10,7 @@ export function SectionTitle({ label, title, description, className }: SectionTi
     <div className={className}>
       {label && (
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-xs tracking-[0.35em] uppercase text-foreground/40" style={{ fontFamily: "'Inter', Helvetica, Arial, sans-serif" }}>
+          <span className="text-xs tracking-[0.35em] uppercase text-foreground/60" style={{ fontFamily: "'Inter', Helvetica, Arial, sans-serif" }}>
             {label}
           </span>
           <span className="w-8 h-px bg-foreground/20" />

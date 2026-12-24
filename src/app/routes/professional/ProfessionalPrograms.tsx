@@ -44,7 +44,7 @@ export function ProfessionalPrograms() {
       />
 
       <header className="relative mb-10">
-        <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/40">
+        <p className="m-0 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-black/60">
           <Sparkles size={12} aria-hidden="true" /> Professional programs
         </p>
         <h1 className="mt-3 max-w-3xl text-4xl font-light leading-[1.1] text-black sm:text-5xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
@@ -73,7 +73,7 @@ export function ProfessionalPrograms() {
             >
               <StatIcon size={16} aria-hidden="true" className="text-black/35" />
               <p className="m-0 mt-2 text-2xl font-light text-black">{value}</p>
-              <p className="m-0 mt-0.5 text-[0.64rem] uppercase tracking-[0.1em] text-black/45">{label}</p>
+              <p className="m-0 mt-0.5 text-[0.64rem] uppercase tracking-[0.1em] text-black/60">{label}</p>
             </div>
           ))}
         </div>
@@ -86,7 +86,7 @@ export function ProfessionalPrograms() {
           { label: "Portfolio ready", text: "Every track is designed around outcomes students can showcase." },
         ].map((item) => (
           <div key={item.label} className="rounded-2xl border border-black/10 bg-white/70 p-4 shadow-[0_10px_30px_rgba(0,0,0,0.04)] backdrop-blur-sm">
-            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/45">{item.label}</p>
+            <p className="m-0 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-black/60">{item.label}</p>
             <p className="mt-2 text-sm leading-6 text-black/65">{item.text}</p>
           </div>
         ))}
@@ -165,7 +165,7 @@ export function ProfessionalPrograms() {
                       <CategoryIcon size={18} aria-hidden="true" className="text-black/70" />
                     </div>
 
-                    <p className="text-[0.62rem] font-medium uppercase tracking-[0.15em] text-black/45">{course.category}</p>
+                    <p className="text-[0.62rem] font-medium uppercase tracking-[0.15em] text-black/60">{course.category}</p>
                     <h3 className="mt-3 text-2xl font-light text-black">{course.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-black/60">{course.shortDescription}</p>
 

@@ -25,7 +25,7 @@ export function StudentPortal() {
   return (
     <Container className="py-12 md:py-20">
       <section className="mx-auto max-w-3xl border border-black/10 bg-white p-6 sm:p-9">
-        <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-black/40">Enrolled learner</p>
+        <p className="m-0 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-black/60">Enrolled learner</p>
         <h1 className="mt-3 text-3xl font-light text-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>Welcome to the Student Portal, {profile.studentName}.</h1>
         <p className="mt-4 text-sm leading-7 text-black/60">Your enrollment is confirmed for {enrollment.courseName ?? "your course"}{enrollment.batchLevel ? ` · ${enrollment.batchLevel}` : ""}.</p>
         <p className="mt-6 border-t border-black/10 pt-5 text-sm leading-6 text-black/50">Class resources and learning tools will appear here when they are available for your enrollment.</p>

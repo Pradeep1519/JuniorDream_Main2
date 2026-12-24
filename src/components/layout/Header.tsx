@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowLeftRight, LayoutDashboard, LockKeyhole, LogOut, MoreVertical } from "lucide-react";
+import { SiteLogo } from "@/components/common/SiteContact";
 import { navLinks } from "@/data/navLinks";
 import { scrollToTop } from "./ScrollToTop";
 import { useSiteTransition } from "./SiteTransitionProvider";
@@ -69,8 +70,11 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    // Lets the AI chat button hide while the mobile menu is open (JD_UI_023).
+    document.body.classList.toggle("jd-menu-open", menuOpen);
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("jd-menu-open");
     };
   }, [menuOpen]);
 
@@ -146,8 +150,7 @@ export function Header() {
                 pointerEvents: logoOpacity > 0.4 ? "auto" : "none",
               }}
             >
-              <img
-                src="/assets/images/logos/logo.png"
+              <SiteLogo
                 alt="Junior Dream"
                 style={{
                   height: isProfessional ? (isMobile ? 42 : 50) : isMobile ? 40 : 62,
@@ -513,7 +516,7 @@ function UserAccountMenu({
           {!isProfessional && enrolled ? (
             <Link role="menuitem" to="/student-portal" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 px-4 text-sm text-black/75 no-underline hover:bg-[#F5F5F2] hover:text-black focus-visible:bg-[#F5F5F2] focus-visible:outline-none">Student Portal</Link>
           ) : !isProfessional ? (
-            <button role="menuitem" type="button" disabled title="Student Portal will become available after you enroll in a course." className="flex min-h-11 w-full cursor-not-allowed items-center gap-3 px-4 text-left text-sm text-black/40" aria-describedby="portal-locked-help"><LockKeyhole size={16} aria-hidden="true" />Student Portal <span className="ml-auto text-[0.62rem] uppercase tracking-[0.1em]">Locked</span></button>
+            <button role="menuitem" type="button" disabled title="Student Portal will become available after you enroll in a course." className="flex min-h-11 w-full cursor-not-allowed items-center gap-3 px-4 text-left text-sm text-black/60" aria-describedby="portal-locked-help"><LockKeyhole size={16} aria-hidden="true" />Student Portal <span className="ml-auto text-[0.62rem] uppercase tracking-[0.1em]">Locked</span></button>
           ) : null}
           {!isProfessional && !enrolled && <p id="portal-locked-help" className="m-0 border-b border-black/10 px-4 pb-3 pl-11 text-[0.68rem] leading-5 text-black/45">Student Portal will become available after you enroll in a course.</p>}
           <button role="menuitem" type="button" onClick={logout} className="flex min-h-11 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-sm text-black/70 hover:bg-[#F5F5F2] hover:text-black focus-visible:bg-[#F5F5F2] focus-visible:outline-none"><LogOut size={16} aria-hidden="true" />Log out</button>

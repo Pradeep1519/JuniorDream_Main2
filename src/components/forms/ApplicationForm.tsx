@@ -16,7 +16,7 @@ const inputClass = "w-full rounded-md border border-border bg-input-background p
 const labelClass = "mb-2 block text-sm font-medium";
 
 type FormStatus = "idle" | "submitting" | "error";
-type FieldName = "applicantName" | "studentName" | "fatherName" | "motherName" | "email" | "password" | "mobile" | "alternateMobile" | "dob" | "gender" | "classApplying" | "address" | "previousSchool" | "location";
+type FieldName = "applicantName" | "studentName" | "fatherName" | "motherName" | "email" | "password" | "mobile" | "alternateMobile" | "dob" | "gender" | "classApplying" | "address" | "previousSchool" | "location" | "referralCode";
 
 const initialForm = {
   userType: "" as ApplicantType | "",
@@ -39,21 +39,33 @@ const initialForm = {
   location: "",
 };
 
-function validateField(name: FieldName, value: string) {
+/** Date picker range matching getStudentDobError: 8 to 25 years old, never a future date. */
+function getDobLimits(now = new Date()) {
+  const shift = (years: number) => new Date(now.getFullYear() - years, now.getMonth(), now.getDate()).toLocaleDateString("en-CA");
+  return { min: shift(26), max: shift(8) };
+}
+
+function validateField(name: FieldName, value: string, form?: { mobile: string }) {
   const cleaned = value.trim();
   if (name === "applicantName") return getNameError(value, "your name");
   if (name === "studentName") return getNameError(value, "the student’s name");
   if (name === "fatherName" || name === "motherName") return getNameError(value, "a name");
-  if (name === "previousSchool" && cleaned) return getTextError(value, "Please enter a valid school name.");
+  if (name === "previousSchool" && cleaned) return getTextError(value, "Please enter a valid school name.", { max: 150 });
   if (name === "location") return getTextError(value, "Please enter your location.", { max: 200 });
   if (name === "email") return getEmailError(value);
   if (name === "password" && value.length < 8) return "Use at least 8 characters for the account password.";
   if (name === "mobile") return getIndianMobileError(value);
-  if (name === "alternateMobile" && value) return getIndianMobileError(value);
+  if (name === "alternateMobile" && value) {
+    const mobileError = getIndianMobileError(value);
+    if (mobileError) return mobileError;
+    if (form && value === form.mobile) return "The alternate number must be different from the mobile number.";
+    return "";
+  }
+  if (name === "referralCode" && cleaned && !/^[A-Za-z0-9-]{3,20}$/.test(cleaned)) return "A referral code has 3-20 letters or numbers.";
   if (name === "classApplying" && !cleaned) return "Please select a class.";
   if (name === "dob") return getStudentDobError(cleaned);
   if (name === "gender" && !cleaned) return "Please select an option.";
-  if (name === "address") return getTextError(value, "Please enter your full residential address.", { min: 10, max: 500 });
+  if (name === "address") return getTextError(value, "Please enter your full residential address.", { min: 10, max: 300 });
   return "";
 }
 
@@ -77,6 +89,7 @@ export function ApplicationForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const submissionLock = useRef(false);
+  const dobLimits = getDobLimits();
 
   const getPasswordStrength = (value: string) => {
     const length = value.length;
@@ -102,7 +115,7 @@ export function ApplicationForm() {
   const fieldError = (name: FieldName) => {
     if (!touched[name] && !attempted) return "";
     if (name === "email" && isInterestRegistration && !formData.email.trim()) return "";
-    return validateField(name, formData[name]);
+    return validateField(name, formData[name], formData);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -121,7 +134,7 @@ export function ApplicationForm() {
     const requiredFields: FieldName[] = isInterestRegistration
       ? ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : []), ...(formData.email.trim() ? ["email" as const] : []), "mobile", "alternateMobile", "classApplying", "location"]
       : ["applicantName", ...(formData.userType === "parent" ? ["studentName" as const] : ["fatherName" as const, "motherName" as const]), "email", "password", "mobile", "alternateMobile", "classApplying", "dob", "gender", "previousSchool", "address"];
-    if (requiredFields.some((field) => validateField(field, formData[field]))) {
+    if ([...requiredFields, "referralCode" as const].some((field) => validateField(field, formData[field], formData))) {
       setErrorMessage("Please correct the highlighted fields.");
       focusFirstInvalid(formElement);
       return;
@@ -263,7 +276,7 @@ export function ApplicationForm() {
       )}
 
       <fieldset className="m-0 border-0 p-0" id="applicant-type">
-        <legend className={labelClass}>Are you a? <span className="text-red-700">*</span></legend>
+        <legend className={labelClass}>I am a <span className="text-red-700">*</span></legend>
         <div className="grid grid-cols-2 gap-3">
           {([
             ["student", "Student", UserRound],
@@ -323,7 +336,7 @@ export function ApplicationForm() {
         </Field>
         {!isInterestRegistration && <>
           <Field label="Date of Birth *" error={fieldError("dob")}>
-            <input type="date" name="dob" value={formData.dob} onChange={(event) => updateField("dob", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, dob: true }))} className={inputClass} />
+            <input type="date" name="dob" min={dobLimits.min} max={dobLimits.max} value={formData.dob} onChange={(event) => updateField("dob", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, dob: true }))} className={inputClass} />
           </Field>
           <Field label="Gender *" error={fieldError("gender")}>
             <select name="gender" value={formData.gender} onChange={(event) => updateField("gender", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, gender: true }))} className={inputClass}>
@@ -339,7 +352,7 @@ export function ApplicationForm() {
             </Field>
           </>}
           <Field label="Previous School" error={fieldError("previousSchool")}>
-            <input name="previousSchool" value={formData.previousSchool} onChange={(event) => updateField("previousSchool", event.target.value)} className={inputClass} />
+            <input name="previousSchool" value={formData.previousSchool} onChange={(event) => updateField("previousSchool", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, previousSchool: true }))} className={inputClass} maxLength={150} />
           </Field>
         </>}
         <Field label="Alternate Number" error={fieldError("alternateMobile")}>
@@ -356,7 +369,7 @@ export function ApplicationForm() {
         </Field>
       ) : <>
         <Field label="Full Residential Address *" error={fieldError("address")}>
-          <textarea name="address" rows={3} value={formData.address} onChange={(event) => updateField("address", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, address: true }))} className={`${inputClass} resize-y`} />
+          <textarea name="address" rows={3} value={formData.address} onChange={(event) => updateField("address", event.target.value)} onBlur={() => setTouched((previous) => ({ ...previous, address: true }))} className={`${inputClass} resize-y`} maxLength={300} />
         </Field>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="How did you hear about us?" error={undefined}>
@@ -364,8 +377,8 @@ export function ApplicationForm() {
               <option value="">Select</option><option value="social_media">Social Media</option><option value="friend_family">Friend/Family</option><option value="newspaper">Newspaper</option><option value="other">Other</option>
             </select>
           </Field>
-          <Field label="Referral Code (if any)" error={undefined}>
-            <input name="referralCode" value={formData.referralCode} onChange={(event) => updateField("referralCode", event.target.value)} placeholder="Optional" className={inputClass} />
+          <Field label="Referral Code (if any)" error={fieldError("referralCode")}>
+            <input name="referralCode" value={formData.referralCode} onChange={(event) => updateField("referralCode", event.target.value.slice(0, 20))} onBlur={() => setTouched((previous) => ({ ...previous, referralCode: true }))} placeholder="Optional" className={inputClass} maxLength={20} />
           </Field>
         </div>
       </>}

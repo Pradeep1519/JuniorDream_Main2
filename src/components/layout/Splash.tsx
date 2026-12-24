@@ -52,7 +52,7 @@ export function Splash() {
       aria-hidden="true"
     >
       <img
-        src="/assets/images/logos/logo.png"
+        src="/assets/images/logos/logo-256.webp"
         alt=""
         className="jd-splash-logo"
         style={{ width: 96, height: "auto" }}

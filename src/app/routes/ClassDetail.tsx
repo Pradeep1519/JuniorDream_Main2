@@ -31,7 +31,7 @@ export function ClassDetail() {
   return (
     <Container className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-7 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-black/45">
+        <div className="mb-7 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-black/60">
           <Link to="/programs/engineering" className="inline-flex items-center gap-2 text-current no-underline">
             ← Back to Engineering
           </Link>
@@ -50,7 +50,7 @@ export function ClassDetail() {
                 </div>
 
                 <div className="p-6 md:p-8">
-                  <div className="mb-3 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/45">
+                  <div className="mb-3 flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">
                     <span>Class {resolvedBatch.classNumber}</span>
                     <span>•</span>
                     <span>{resolvedBatch.customName}</span>
@@ -83,13 +83,13 @@ export function ClassDetail() {
 
                   <div className="mt-8 grid gap-4 sm:grid-cols-2">
                     <div className="rounded-2xl border border-black/10 bg-[#F9F9F9] p-4">
-                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/40">
+                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/60">
                         Duration
                       </div>
                       <div className="mt-2 text-lg font-medium text-black">{resolvedBatch.duration}</div>
                     </div>
                     <div className="rounded-2xl border border-black/10 bg-[#F9F9F9] p-4">
-                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/40">
+                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/60">
                         Learning mode
                       </div>
                       <div className="mt-2 text-base text-black/75">{resolvedBatch.learningMode}</div>
@@ -101,14 +101,14 @@ export function ClassDetail() {
 
             <div className="mt-10 space-y-10">
               <section id="about" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   About this batch
                 </div>
                 <p className="m-0 text-base leading-7 text-black/65">{resolvedBatch.description}</p>
               </section>
 
               <section id="learning" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   What students will learn
                 </div>
 
@@ -123,7 +123,7 @@ export function ClassDetail() {
               </section>
 
               <section id="curriculum" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   Complete curriculum
                 </div>
 
@@ -147,7 +147,7 @@ export function ClassDetail() {
               </section>
 
               <section id="roadmap" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   Learning roadmap
                 </div>
 
@@ -164,7 +164,7 @@ export function ClassDetail() {
                       </div>
 
                       <div className="flex-1 rounded-2xl border border-black/10 bg-[#F9F9F9] p-4">
-                        <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/45">
+                        <div className="text-[0.6rem] font-medium uppercase tracking-[0.18em] text-black/60">
                           {step.phase}
                         </div>
                         <h3 className="mt-2 text-lg font-medium text-black">{step.title}</h3>
@@ -176,14 +176,14 @@ export function ClassDetail() {
               </section>
 
               <section id="strategy" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   Our teaching strategy
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
                   {resolvedBatch.teachingStrategy.map((step) => (
                     <div key={step.title} className="rounded-2xl border border-black/10 bg-[#F9F9F9] p-5">
-                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-black/45">
+                      <div className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-black/60">
                         {step.title}
                       </div>
                       <p className="mt-3 text-sm leading-6 text-black/65">{step.description}</p>
@@ -193,7 +193,7 @@ export function ClassDetail() {
               </section>
 
               <section id="experience" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   Learning experience
                 </div>
 
@@ -208,7 +208,7 @@ export function ClassDetail() {
               </section>
 
               <section id="faqs" className="rounded-[28px] border border-black/10 bg-white p-6 md:p-8">
-                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/40">
+                <div className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-black/60">
                   FAQs
                 </div>
 
@@ -240,7 +240,7 @@ export function ClassDetail() {
                 className="h-44 w-full rounded-[20px] object-cover"
               />
 
-              <div className="mt-5 flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/45">
+              <div className="mt-5 flex items-center justify-between text-[0.62rem] font-medium uppercase tracking-[0.14em] text-black/60">
                 <span>Class {resolvedBatch.classNumber}</span>
                 <span>{resolvedBatch.duration}</span>
               </div>
@@ -258,7 +258,7 @@ export function ClassDetail() {
               </div>
 
               <div className="mt-6 rounded-2xl bg-[#F9F9F9] p-4">
-                <div className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/40">
+                <div className="text-[0.62rem] font-medium uppercase tracking-[0.18em] text-black/60">
                   Batch fee
                 </div>
                 <div className="mt-2 text-2xl font-medium text-black">{resolvedBatch.fee}</div>

@@ -66,3 +66,8 @@
 .ai-chat-panel .overflow-y-auto {
   overscroll-behavior: contain;
 }
+
+/* Hide the chat button behind the open mobile menu (JD_UI_023) */
+body.jd-menu-open .ai-launcher {
+  display: none;
+}
